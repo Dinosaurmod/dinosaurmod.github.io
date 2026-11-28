@@ -232,8 +232,7 @@ const CustomProcedures = props => {
                                     <select
                                         id={"inputOptions"}
                                         onChange={async (e) => {
-                                            setSelectedInput(e.target.value);
-                                            console.log(e.target.value);
+                                            await setSelectedInput(e.target.value);
                                             switch (selectedInput) {
                                                 case "text":
                                                     props.onAddTextNumber();
