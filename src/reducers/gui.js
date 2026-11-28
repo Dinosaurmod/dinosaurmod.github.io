@@ -62,7 +62,6 @@ const guiInitialState = {
     restoreDeletion: restoreDeletionInitialState,
     spriteInfoDisabled: spriteInfoDisabledInitialState,
     targets: targetsInitialState,
-    theme: themeInitialState,
     timeout: timeoutInitialState,
     toolbox: toolboxInitialState,
     tw: twInitialState,
