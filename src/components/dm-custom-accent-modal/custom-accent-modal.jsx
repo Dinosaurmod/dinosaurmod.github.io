@@ -248,8 +248,8 @@ const CustomAccentModalComponent = function (props) {
 
     function setCustomAccentComponents(newValue) {
         if (typeof newValue === 'function') {
-            customAccentComponents = newValue()
-            nSetCustomAccentComponents(newValue())
+            customAccentComponents = newValue(customAccentComponents)
+            nSetCustomAccentComponents(customAccentComponents)
         } else {
             customAccentComponents = newValue
             nSetCustomAccentComponents(newValue)
@@ -257,8 +257,8 @@ const CustomAccentModalComponent = function (props) {
     }
     function setCustomAccentComponents2(newValue) {
         if (typeof newValue === 'function') {
-            customAccentComponents2 = newValue()
-            nSetCustomAccentComponents2(newValue())
+            customAccentComponents2 = newValue(customAccentComponents2)
+            nSetCustomAccentComponents2(customAccentComponents2)
         } else {
             customAccentComponents2 = newValue
             nSetCustomAccentComponents2(newValue)
