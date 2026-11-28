@@ -15,6 +15,7 @@ import deleteIcon from './delete.svg';
 
 import {isUnsupported} from './unsupported-browsers.js';
 import SavedAccentTemplate, {CUSTOM_ACCENTS_KEY} from './saved-accent-template.js';
+import {customAccentComponents, customAccentComponents2, changeCAC, changeCAC2} from './storage.js';
 import {hasChromium157FilePickerBug} from '../../lib/tw-file-system-access';
 
 /* eslint-disable react/no-multi-comp */
@@ -55,9 +56,6 @@ const Header = props => (
 Header.propTypes = {
     children: PropTypes.node
 };
-
-let customAccentComponents = [];
-let customAccentComponents2 = [];
 
 const CustomAccentComponent = props => {
     const [isEnabled, setEnabled] = useState(false);
@@ -264,19 +262,19 @@ const CustomAccentModalComponent = function (props) {
 
     function setCustomAccentComponents(newValue) {
         if (typeof newValue === 'function') {
-            customAccentComponents = newValue(customAccentComponents)
+            changeCAC(newValue(customAccentComponents))
             nSetCustomAccentComponents(customAccentComponents)
         } else {
-            customAccentComponents = newValue
+            changeCAC(newValue)
             nSetCustomAccentComponents(newValue)
         }
     }
     function setCustomAccentComponents2(newValue) {
         if (typeof newValue === 'function') {
-            customAccentComponents2 = newValue(customAccentComponents2)
+            changeCAC2(newValue(customAccentComponents2))
             nSetCustomAccentComponents2(customAccentComponents2)
         } else {
-            customAccentComponents2 = newValue
+            changeCAC2(newValue)
             nSetCustomAccentComponents2(newValue)
         }
     }
