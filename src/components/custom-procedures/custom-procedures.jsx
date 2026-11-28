@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import React from 'react';
+import React, { useState } from 'react';
 import Modal from '../../containers/modal.jsx';
 import Box from '../box/box.jsx';
 import { defineMessages, injectIntl, intlShape, FormattedMessage } from 'react-intl';
@@ -173,96 +173,229 @@ const BlockColorSection = props => (
 
 setIsHat(false)
 
-const CustomProcedures = props => (
-    <Modal
-        scrollable={true}
-        className={styles.modalContent}
-        contentLabel={props.intl.formatMessage(messages.myblockModalTitle)}
-        onRequestClose={props.onCancel}
-    >
-        <Box
-            className={styles.workspace}
-            componentRef={props.componentRef}
-        />
-        <Box className={styles.body}>
-            <div className={styles.optionsRow}>
-                {!isHat && 
-                    <>
-                        <div
-                            className={styles.optionCard}
-                            role="button"
-                            tabIndex="0"
-                            onClick={() => {}}
-                        >
-                            <img
-                                className={styles.optionIcon}
-                                src={newTextInputIcon}
-                            />
-                            <div className={styles.optionTitle}>
-                                <FormattedMessage
-                                    defaultMessage="Add an input"
-                                    description="Label for button to add a text input"
-                                    id="gui.customProcedures.addAnInputNumberText"
-                                />
-                            </div>
-                            <div className={styles.optionDescription}>
-                                {/*<FormattedMessage
-                                    defaultMessage="text"
-                                    description="Description of the text input type"
-                                    id="gui.customProcedures.numberTextType"
-                                />*/}
-                                <select
-                                    id={"inputOptions"}
-                                    onChange={(e) => {
-                                        const selectedItem = e.target.value;
-                                        switch (selectedItem) {
+const CustomProcedures = props => {
+    const [selectedInput, setSelectedInput] = useState(false);
+
+    return (
+        <Modal
+            scrollable={true}
+            className={styles.modalContent}
+            contentLabel={props.intl.formatMessage(messages.myblockModalTitle)}
+            onRequestClose={props.onCancel}
+        >
+            <Box
+                className={styles.workspace}
+                componentRef={props.componentRef}
+            />
+            <Box className={styles.body}>
+                <div className={styles.optionsRow}>
+                    {!isHat && 
+                        <>
+                            <div
+                                className={styles.optionCard}
+                                role="button"
+                                tabIndex="0"
+                                onClick={() => {}}
+                            >
+                                <img
+                                    className={styles.optionIcon}
+                                    src={() => {
+                                        switch (selectedInput) {
                                             case "text":
-                                                props.onAddTextNumber();
-                                                break;
+                                                return newTextInputIcon;
                                             case "number":
-                                                props.onAddNumber();
-                                                break;
+                                                return textInputIcon;
                                             case "color":
-                                                props.onAddColor();
-                                                break;
+                                                return colorInputIcon;
                                             case "boolean":
-                                                props.onAddBoolean();
-                                                break;
+                                                return booleanInputIcon;
                                             default:
-                                                props.onAddTextNumber();
-                                                break;
+                                                return newTextInputIcon;
                                         }
-                                    }
-                                }>
-                                    <option value={"text"}>text</option>
-                                    <option value={"number"}>number</option>
-                                    <option value={"color"}>color</option>
-                                    <option value={"boolean"}>boolean</option>
-                                </select>
+                                    }}
+                                />
+                                <div className={styles.optionTitle}>
+                                    <FormattedMessage
+                                        defaultMessage="Add an input"
+                                        description="Label for button to add a text input"
+                                        id="gui.customProcedures.addAnInputNumberText"
+                                    />
+                                </div>
+                                <div className={styles.optionDescription}>
+                                    {/*<FormattedMessage
+                                        defaultMessage="text"
+                                        description="Description of the text input type"
+                                        id="gui.customProcedures.numberTextType"
+                                    />*/}
+                                    <select
+                                        id={"inputOptions"}
+                                        onChange={(e) => {
+                                            setSelectedInput(e.target.value);
+                                            switch (selectedInput) {
+                                                case "text":
+                                                    props.onAddTextNumber();
+                                                    break;
+                                                case "number":
+                                                    props.onAddNumber();
+                                                    break;
+                                                case "color":
+                                                    props.onAddColor();
+                                                    break;
+                                                case "boolean":
+                                                    props.onAddBoolean();
+                                                    break;
+                                                default:
+                                                    props.onAddTextNumber();
+                                                    break;
+                                            }
+                                        }
+                                    }>
+                                        <option value={"text"}>text</option>
+                                        <option value={"number"}>number</option>
+                                        <option value={"color"}>color</option>
+                                        <option value={"boolean"}>boolean</option>
+                                    </select>
+                                </div>
                             </div>
+                            {/*<div
+                                className={styles.optionCard}
+                                role="button"
+                                tabIndex="0"
+                                onClick={props.onAddNumber}
+                            >
+                                <img
+                                    className={styles.optionIcon}
+                                    src={textInputIcon}
+                                />
+                                <div className={styles.optionTitle}>
+                                    <FormattedMessage
+                                        defaultMessage="Add an input"
+                                        description="Label for button to add a number input"
+                                        id="gui.customProcedures.addAnInputNumber"
+                                    />
+                                </div>
+                                <div className={styles.optionDescription}>
+                                    <FormattedMessage
+                                        defaultMessage="number"
+                                        description="Description of the number input type"
+                                        id="gui.customProcedures.numberType"
+                                    />
+                                </div>
+                            </div>
+                            <div
+                                className={styles.optionCard}
+                                role="button"
+                                tabIndex="0"
+                                onClick={props.onAddColor}
+                            >
+                                <img
+                                    className={styles.optionIcon}
+                                    src={colorInputIcon}
+                                />
+                                <div className={styles.optionTitle}>
+                                    <FormattedMessage
+                                        defaultMessage="Add a color input"
+                                        description="Label for button to add a color input"
+                                        id="gui.customProcedures.addAColor"
+                                    />
+                                </div>
+                                <div className={styles.optionDescription}>
+                                    <FormattedMessage
+                                        defaultMessage="color"
+                                        description="Description of the color input type"
+                                        id="gui.customProcedures.colorType"
+                                    />
+                                </div>
+                            </div>
+                            <div
+                                className={styles.optionCard}
+                                role="button"
+                                tabIndex="0"
+                                onClick={props.onAddBoolean}
+                            >
+                                <img
+                                    className={styles.optionIcon}
+                                    src={booleanInputIcon}
+                                />
+                                <div className={styles.optionTitle}>
+                                    <FormattedMessage
+                                        defaultMessage="Add an input"
+                                        description="Label for button to add a boolean input"
+                                        id="gui.customProcedures.addAnInputBoolean"
+                                    />
+                                </div>
+                                <div className={styles.optionDescription}>
+                                    <FormattedMessage
+                                        defaultMessage="boolean"
+                                        description="Description of the boolean input type"
+                                        id="gui.customProcedures.booleanType"
+                                    />
+                                </div>
+                            </div>*/}
+                            <div
+                                className={styles.optionCard}
+                                role="button"
+                                tabIndex="0"
+                                onClick={props.onAddCommand}
+                            >
+                                <img
+                                    className={styles.optionIcon}
+                                    src={stackBlockIcon}
+                                    src={branchInputIcon}
+                                />
+                                <div className={styles.optionTitle}>
+                                    <FormattedMessage
+                                        defaultMessage="Add an input"
+                                        description="Label for button to add a command input"
+                                        id="gui.customProcedures.addAnInputCommand"
+                                    />
+                                </div>
+                                <div className={styles.optionDescription}>
+                                    <FormattedMessage
+                                        defaultMessage="branch"
+                                        description="Description of the command input type"
+                                        id="gui.customProcedures.commandType"
+                                    />
+                                </div>
+                            </div>
+                        </>
+                    }
+                    <div
+                        className={styles.optionCard}
+                        role="button"
+                        tabIndex="0"
+                        onClick={props.onAddLabel}
+                    >
+                        <img
+                            className={styles.optionIcon}
+                            src={labelIcon}
+                        />
+                        <div className={styles.optionTitle}>
+                            <FormattedMessage
+                                defaultMessage="Add a label"
+                                description="Label for button to add a label"
+                                id="gui.customProcedures.addALabel"
+                            />
                         </div>
-                        {/*<div
+                    </div>
+                </div>
+                {!props.editing && <div className={styles.optionsRow} style={{ marginTop: '1em' }}>
+                    {props.returns ? <>
+                        <div
                             className={styles.optionCard}
                             role="button"
                             tabIndex="0"
-                            onClick={props.onAddNumber}
+                            onClick={() => props.onOutputTypeChanged('string')}
                         >
                             <img
-                                className={styles.optionIcon}
-                                src={textInputIcon}
+                                className={styles.optionIcon, styles.optionSquareReporterIcon}
+                                src={squareReporterBlockIcon}
                             />
                             <div className={styles.optionTitle}>
                                 <FormattedMessage
-                                    defaultMessage="Add an input"
-                                    description="Label for button to add a number input"
-                                    id="gui.customProcedures.addAnInputNumber"
-                                />
-                            </div>
-                            <div className={styles.optionDescription}>
-                                <FormattedMessage
-                                    defaultMessage="number"
-                                    description="Description of the number input type"
-                                    id="gui.customProcedures.numberType"
+                                    defaultMessage="Return Text"
+                                    description="Label for block to return text"
+                                    id="gui.customProcedures.returnText"
                                 />
                             </div>
                         </div>
@@ -270,309 +403,193 @@ const CustomProcedures = props => (
                             className={styles.optionCard}
                             role="button"
                             tabIndex="0"
-                            onClick={props.onAddColor}
+                            onClick={() => props.onOutputTypeChanged('number')}
                         >
                             <img
                                 className={styles.optionIcon}
-                                src={colorInputIcon}
+                                src={reporterBlockIcon}
                             />
                             <div className={styles.optionTitle}>
                                 <FormattedMessage
-                                    defaultMessage="Add a color input"
-                                    description="Label for button to add a color input"
-                                    id="gui.customProcedures.addAColor"
-                                />
-                            </div>
-                            <div className={styles.optionDescription}>
-                                <FormattedMessage
-                                    defaultMessage="color"
-                                    description="Description of the color input type"
-                                    id="gui.customProcedures.colorType"
-                                />
-                            </div>
-                        </div>
-                        <div
-                            className={styles.optionCard}
-                            role="button"
-                            tabIndex="0"
-                            onClick={props.onAddBoolean}
-                        >
-                            <img
-                                className={styles.optionIcon}
-                                src={booleanInputIcon}
-                            />
-                            <div className={styles.optionTitle}>
-                                <FormattedMessage
-                                    defaultMessage="Add an input"
-                                    description="Label for button to add a boolean input"
-                                    id="gui.customProcedures.addAnInputBoolean"
-                                />
-                            </div>
-                            <div className={styles.optionDescription}>
-                                <FormattedMessage
-                                    defaultMessage="boolean"
-                                    description="Description of the boolean input type"
-                                    id="gui.customProcedures.booleanType"
-                                />
-                            </div>
-                        </div>*/}
-                        <div
-                            className={styles.optionCard}
-                            role="button"
-                            tabIndex="0"
-                            onClick={props.onAddCommand}
-                        >
-                            <img
-                                className={styles.optionIcon}
-                                src={stackBlockIcon}
-                                src={branchInputIcon}
-                            />
-                            <div className={styles.optionTitle}>
-                                <FormattedMessage
-                                    defaultMessage="Add an input"
-                                    description="Label for button to add a command input"
-                                    id="gui.customProcedures.addAnInputCommand"
-                                />
-                            </div>
-                            <div className={styles.optionDescription}>
-                                <FormattedMessage
-                                    defaultMessage="branch"
-                                    description="Description of the command input type"
-                                    id="gui.customProcedures.commandType"
+                                    defaultMessage="Return a Number"
+                                    description="Label for block to return a number"
+                                    id="gui.customProcedures.returnANumber"
                                 />
                             </div>
                         </div>
                     </>
-                }
-                <div
-                    className={styles.optionCard}
-                    role="button"
-                    tabIndex="0"
-                    onClick={props.onAddLabel}
-                >
-                    <img
-                        className={styles.optionIcon}
-                        src={labelIcon}
-                    />
-                    <div className={styles.optionTitle}>
-                        <FormattedMessage
-                            defaultMessage="Add a label"
-                            description="Label for button to add a label"
-                            id="gui.customProcedures.addALabel"
-                        />
-                    </div>
-                </div>
-            </div>
-            {!props.editing && <div className={styles.optionsRow} style={{ marginTop: '1em' }}>
-                {props.returns ? <>
-                    <div
-                        className={styles.optionCard}
-                        role="button"
-                        tabIndex="0"
-                        onClick={() => props.onOutputTypeChanged('string')}
-                    >
-                        <img
-                            className={styles.optionIcon, styles.optionSquareReporterIcon}
-                            src={squareReporterBlockIcon}
-                        />
-                        <div className={styles.optionTitle}>
-                            <FormattedMessage
-                                defaultMessage="Return Text"
-                                description="Label for block to return text"
-                                id="gui.customProcedures.returnText"
-                            />
-                        </div>
-                    </div>
-                    <div
-                        className={styles.optionCard}
-                        role="button"
-                        tabIndex="0"
-                        onClick={() => props.onOutputTypeChanged('number')}
-                    >
-                        <img
-                            className={styles.optionIcon}
-                            src={reporterBlockIcon}
-                        />
-                        <div className={styles.optionTitle}>
-                            <FormattedMessage
-                                defaultMessage="Return a Number"
-                                description="Label for block to return a number"
-                                id="gui.customProcedures.returnANumber"
-                            />
-                        </div>
-                    </div>
-                </>
-                : <>
-                    <div
-                        className={styles.optionCard}
-                        role="button"
-                        tabIndex="0"
-                        onClick={() => {
-                            props.onOutputTypeChanged('statement');
-                            setIsHat(false);
-                        }}
-                    >
-                        <img
-                            className={styles.optionIcon}
-                            src={stackBlockIcon}
-                        />
-                        <div className={styles.optionTitle}>
-                            <FormattedMessage
-                                defaultMessage="Normal block"
-                                description="Label for block to be a normal stack block"
-                                id="gui.customProcedures.normalBlock"
-                            />
-                        </div>
-                    </div>
-                    <div
-                        className={styles.optionCard}
-                        role="button"
-                        tabIndex="0"
-                        onClick={() => {
-                            props.onOutputTypeChanged('end');
-                            setIsHat(false);
-                        }}
-                    >
-                        <img
-                            className={styles.optionIcon}
-                            src={terminalBlockIcon}
-                        />
-                        <div className={styles.optionTitle}>
-                            <FormattedMessage
-                                defaultMessage="Ending block"
-                                description="Label for block to be an ending block for a stack"
-                                id="gui.customProcedures.endingBlock"
-                            />
-                        </div>
-                    </div>
-                    {new URLSearchParams(window.location.search).has('livetests') &&
+                    : <>
                         <div
                             className={styles.optionCard}
                             role="button"
                             tabIndex="0"
                             onClick={() => {
-                                props.onOutputTypeChanged('hat');
-                                setIsHat(true);
-                                props.onRemoveAllInputs();
+                                props.onOutputTypeChanged('statement');
+                                setIsHat(false);
                             }}
                         >
                             <img
                                 className={styles.optionIcon}
-                                src={hatBlockIcon}
+                                src={stackBlockIcon}
                             />
                             <div className={styles.optionTitle}>
                                 <FormattedMessage
-                                    defaultMessage="Hat block"
-                                    description="Label for block to be an hat block for a stack"
-                                    id="gui.customProcedures.hatBlock"
+                                    defaultMessage="Normal block"
+                                    description="Label for block to be a normal stack block"
+                                    id="gui.customProcedures.normalBlock"
                                 />
                             </div>
                         </div>
-                    }
-                </>}
-                {props.returns && <>
-                    <div
-                        className={styles.optionCard}
-                        role="button"
-                        tabIndex="0"
-                        onClick={() => props.onOutputTypeChanged('boolean')}
-                    >
-                        <img
-                            className={styles.optionIcon}
-                            src={booleanBlockIcon}
-                        />
-                        <div className={styles.optionTitle}>
-                            <FormattedMessage
-                                defaultMessage="Return a Boolean"
-                                description="Label for block to return a boolean"
-                                id="gui.customProcedures.returnABoolean"
+                        <div
+                            className={styles.optionCard}
+                            role="button"
+                            tabIndex="0"
+                            onClick={() => {
+                                props.onOutputTypeChanged('end');
+                                setIsHat(false);
+                            }}
+                        >
+                            <img
+                                className={styles.optionIcon}
+                                src={terminalBlockIcon}
                             />
+                            <div className={styles.optionTitle}>
+                                <FormattedMessage
+                                    defaultMessage="Ending block"
+                                    description="Label for block to be an ending block for a stack"
+                                    id="gui.customProcedures.endingBlock"
+                                />
+                            </div>
                         </div>
-                    </div>
-                    {<div
-                        className={styles.optionCard}
-                        role="button"
-                        tabIndex="0"
-                        onClick={() => props.onOutputTypeChanged('leaf')}
-                    >
-                        <img
-                            className={styles.optionIcon, styles.optionSquareReporterIcon}
-                            src={leafBlockIcon}
-                        />
-                        <div className={styles.optionTitle}>
-                            <FormattedMessage
-                                defaultMessage="Return Vector"
-                                description="Label for block to return vector"
-                                id="gui.customProcedures.returnVector"
+                        {new URLSearchParams(window.location.search).has('livetests') &&
+                            <div
+                                className={styles.optionCard}
+                                role="button"
+                                tabIndex="0"
+                                onClick={() => {
+                                    props.onOutputTypeChanged('hat');
+                                    setIsHat(true);
+                                    props.onRemoveAllInputs();
+                                }}
+                            >
+                                <img
+                                    className={styles.optionIcon}
+                                    src={hatBlockIcon}
+                                />
+                                <div className={styles.optionTitle}>
+                                    <FormattedMessage
+                                        defaultMessage="Hat block"
+                                        description="Label for block to be an hat block for a stack"
+                                        id="gui.customProcedures.hatBlock"
+                                    />
+                                </div>
+                            </div>
+                        }
+                    </>}
+                    {props.returns && <>
+                        <div
+                            className={styles.optionCard}
+                            role="button"
+                            tabIndex="0"
+                            onClick={() => props.onOutputTypeChanged('boolean')}
+                        >
+                            <img
+                                className={styles.optionIcon}
+                                src={booleanBlockIcon}
                             />
+                            <div className={styles.optionTitle}>
+                                <FormattedMessage
+                                    defaultMessage="Return a Boolean"
+                                    description="Label for block to return a boolean"
+                                    id="gui.customProcedures.returnABoolean"
+                                />
+                            </div>
                         </div>
-                    </div>}
-                </>}
-            </div>}
+                        {<div
+                            className={styles.optionCard}
+                            role="button"
+                            tabIndex="0"
+                            onClick={() => props.onOutputTypeChanged('leaf')}
+                        >
+                            <img
+                                className={styles.optionIcon, styles.optionSquareReporterIcon}
+                                src={leafBlockIcon}
+                            />
+                            <div className={styles.optionTitle}>
+                                <FormattedMessage
+                                    defaultMessage="Return Vector"
+                                    description="Label for block to return vector"
+                                    id="gui.customProcedures.returnVector"
+                                />
+                            </div>
+                        </div>}
+                    </>}
+                </div>}
 
-            <BlockColorSection {...props} />
-            <div className={styles.checkboxRow}>
-                <label>
-                    <input
-                        checked={props.warp}
-                        type="checkbox"
-                        onChange={props.onToggleWarp}
-                    />
-                    <FormattedMessage
-                        defaultMessage="Run without screen refresh"
-                        description="Label for checkbox to run without screen refresh"
-                        id="gui.customProcedures.runWithoutScreenRefresh"
-                    />
-                </label>
-                <br />
-                {!props.editing ? (<div>
+                <BlockColorSection {...props} />
+                <div className={styles.checkboxRow}>
                     <label>
                         <input
-                            checked={props.returns}
+                            checked={props.warp}
                             type="checkbox"
-                            onChange={props.onToggleReturns}
+                            onChange={props.onToggleWarp}
                         />
-                        Returns a value
+                        <FormattedMessage
+                            defaultMessage="Run without screen refresh"
+                            description="Label for checkbox to run without screen refresh"
+                            id="gui.customProcedures.runWithoutScreenRefresh"
+                        />
                     </label>
                     <br />
-                </div>) : null}
-                {!!(new URLSearchParams(location.search)).has('livetests') ? (<div>
-                    <label>
-                        <input
-                            checked={props.isglobal}
-                            type="checkbox"
-                            onChange={props.onToggleIsGlobal}
+                    {!props.editing ? (<div>
+                        <label>
+                            <input
+                                checked={props.returns}
+                                type="checkbox"
+                                onChange={props.onToggleReturns}
+                            />
+                            Returns a value
+                        </label>
+                        <br />
+                    </div>) : null}
+                    {!!(new URLSearchParams(location.search)).has('livetests') ? (<div>
+                        <label>
+                            <input
+                                checked={props.isglobal}
+                                type="checkbox"
+                                onChange={props.onToggleIsGlobal}
+                            />
+                            Global custom block
+                        </label>
+                        <br />
+                    </div>) : null}
+                </div>
+                <Box className={styles.buttonRow}>
+                    <button
+                        className={styles.cancelButton}
+                        onClick={props.onCancel}
+                    >
+                        <FormattedMessage
+                            defaultMessage="Cancel"
+                            description="Label for button to cancel custom procedure edits"
+                            id="gui.customProcedures.cancel"
                         />
-                        Global custom block
-                    </label>
-                    <br />
-                </div>) : null}
-            </div>
-            <Box className={styles.buttonRow}>
-                <button
-                    className={styles.cancelButton}
-                    onClick={props.onCancel}
-                >
-                    <FormattedMessage
-                        defaultMessage="Cancel"
-                        description="Label for button to cancel custom procedure edits"
-                        id="gui.customProcedures.cancel"
-                    />
-                </button>
-                <button
-                    className={styles.okButton}
-                    onClick={props.onOk}
-                >
-                    <FormattedMessage
-                        defaultMessage="OK"
-                        description="Label for button to save new custom procedure"
-                        id="gui.customProcedures.ok"
-                    />
-                </button>
+                    </button>
+                    <button
+                        className={styles.okButton}
+                        onClick={props.onOk}
+                    >
+                        <FormattedMessage
+                            defaultMessage="OK"
+                            description="Label for button to save new custom procedure"
+                            id="gui.customProcedures.ok"
+                        />
+                    </button>
+                </Box>
             </Box>
-        </Box>
-    </Modal>
-);
+        </Modal>
+    );
+};
 
 CustomProcedures.propTypes = {
     componentRef: PropTypes.func.isRequired,
