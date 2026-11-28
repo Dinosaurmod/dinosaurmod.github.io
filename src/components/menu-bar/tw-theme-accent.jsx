@@ -163,7 +163,7 @@ AccentThemeMenu.propTypes = {
 const mapStateToProps = state => ({
     isOpen: accentMenuOpen(state),
     isRtl: state.locales.isRtl,
-    accent: state.scratchGui.accent.accent
+    theme: state.scratchGui.accent.accent
 });
 
 const mapDispatchToProps = dispatch => ({

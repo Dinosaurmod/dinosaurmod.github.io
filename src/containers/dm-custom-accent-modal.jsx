@@ -174,7 +174,7 @@ CustomAccentModal.propTypes = {
 };
 
 const mapStateToProps = state => ({
-    accent: state.scratchGui.accent.accent
+    theme: state.scratchGui.accent.accent
 })
 
 const mapDispatchToProps = dispatch => ({
