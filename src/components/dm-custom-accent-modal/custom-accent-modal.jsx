@@ -1,6 +1,6 @@
 import { defineMessages, FormattedMessage, intlShape, injectIntl } from 'react-intl';
 import PropTypes from 'prop-types';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import classNames from 'classnames';
 import bindAll from 'lodash.bindall';
 import Box from '../box/box.jsx';
@@ -230,8 +230,8 @@ CustomAccentComponent.propTypes = {
 };
 
 const CustomAccentModalComponent = function (props) {
-    const [customAccentComponents, setCustomAccentComponents] = useState([]);
-    const [customAccentComponents2, setCustomAccentComponents2] = useState([]);
+    const [nCustomAccentComponents, setCustomAccentComponents] = useState([]);
+    const [nCustomAccentComponents2, setCustomAccentComponents2] = useState([]);
     const [_, setTick] = useState(0);
     const [isNewAccUIOpen, setIsNewAccUIOpen] = useState(false);
     const [hasAccentsBeenRendered, setHasAccentsBeenRendered] = useState(false);
@@ -243,7 +243,16 @@ const CustomAccentModalComponent = function (props) {
         }, false)
     );
 
-    if (localStorage.getItem(CUSTOM_ACCENTS_KEY) == null) localStorage.setItem(CUSTOM_ACCENTS_KEY, JSON.stringify([]));
+    let customAccentComponents = [];
+    let customAccentComponents2 = [];
+    useEffect(() => {
+        customAccentComponents = nCustomAccentComponents
+    }, [nCustomAccentComponents]);
+    useEffect(() => {
+        customAccentComponents2 = nCustomAccentComponents2
+    }, [nCustomAccentComponents2]);
+
+    if (localStorage.getItem(CUSTOM_ACCENTS_KEY) === null) localStorage.setItem(CUSTOM_ACCENTS_KEY, JSON.stringify([]));
 
     function refreshUI() {
         //setCustomAccentComponents((prev) => [...prev]);
