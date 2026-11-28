@@ -192,7 +192,7 @@ const CustomProcedures = props => (
                             className={styles.optionCard}
                             role="button"
                             tabIndex="0"
-                            onClick={props.onAddTextNumber}
+                            onClick={() => {}}
                         >
                             <img
                                 className={styles.optionIcon}
@@ -206,14 +206,42 @@ const CustomProcedures = props => (
                                 />
                             </div>
                             <div className={styles.optionDescription}>
-                                <FormattedMessage
+                                {/*<FormattedMessage
                                     defaultMessage="text"
                                     description="Description of the text input type"
                                     id="gui.customProcedures.numberTextType"
-                                />
+                                />*/}
+                                <select
+                                    id={"inputOptions"}
+                                    onChange={(e) => {
+                                        const selectedItem = e.target.value;
+                                        switch (selectedItem) {
+                                            case "text":
+                                                props.onAddTextNumber();
+                                                break;
+                                            case "number":
+                                                props.onAddNumber();
+                                                break;
+                                            case "color":
+                                                props.onAddColor();
+                                                break;
+                                            case "boolean":
+                                                props.onAddBoolean();
+                                                break;
+                                            default:
+                                                props.onAddTextNumber();
+                                                break;
+                                        }
+                                    }
+                                }>
+                                    <option value={"text"}>text</option>
+                                    <option value={"number"}>number</option>
+                                    <option value={"color"}>color</option>
+                                    <option value={"boolean"}>boolean</option>
+                                </select>
                             </div>
                         </div>
-                        <div
+                        {/*<div
                             className={styles.optionCard}
                             role="button"
                             tabIndex="0"
@@ -238,7 +266,7 @@ const CustomProcedures = props => (
                                 />
                             </div>
                         </div>
-                        {<div
+                        <div
                             className={styles.optionCard}
                             role="button"
                             tabIndex="0"
@@ -262,7 +290,7 @@ const CustomProcedures = props => (
                                     id="gui.customProcedures.colorType"
                                 />
                             </div>
-                        </div>}
+                        </div>
                         <div
                             className={styles.optionCard}
                             role="button"
@@ -287,7 +315,7 @@ const CustomProcedures = props => (
                                     id="gui.customProcedures.booleanType"
                                 />
                             </div>
-                        </div>
+                        </div>*/}
                         <div
                             className={styles.optionCard}
                             role="button"
