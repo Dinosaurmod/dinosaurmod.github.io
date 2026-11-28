@@ -1,9 +1,9 @@
-import {detectAccent} from '../lib/themes/accentPersistance';
+import {detectTheme} from '../lib/themes/themePersistance';
 
 const SET_THEME = 'scratch-gui/theme/SET_THEME';
 
 const initialState = {
-    theme: detectAccent()
+    theme: detectTheme()
 };
 
 const reducer = (state = initialState, action) => {

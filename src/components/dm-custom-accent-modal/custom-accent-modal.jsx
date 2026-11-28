@@ -15,7 +15,6 @@ import deleteIcon from './delete.svg';
 
 import {isUnsupported} from './unsupported-browsers.js';
 import SavedAccentTemplate, {CUSTOM_ACCENTS_KEY} from './saved-accent-template.js';
-import {hasChromium157FilePickerBug} from '../../lib/tw-file-system-access';
 
 /* eslint-disable react/no-multi-comp */
 
@@ -76,7 +75,7 @@ const CustomAccentComponent = props => {
         }
     }, 500)
 
-    const setEnabled2 = (name, value) => {
+    const setEnabled2 = (value) => {
         if (!!upForDeletion) {
             setEnabled(false)
         } else {
@@ -84,7 +83,7 @@ const CustomAccentComponent = props => {
             let NEW_CUSTOM_ACCENTS_ARRAY = (CUSTOM_ACCENTS_ARRAY == [] ? [{ nothing: true }] : CUSTOM_ACCENTS_ARRAY)
             for (const accentData of NEW_CUSTOM_ACCENTS_ARRAY) {
                 if (accentData.nothing) continue;
-                if (accentData.name == name) {
+                if (accentData.name == props.name) {
                     accentData.enabled = value
                 } else {
                     accentData.enabled = false
@@ -130,19 +129,19 @@ const CustomAccentComponent = props => {
             onClick={() => {
                 if (!upForDeletion) {
                     if (!!isEnabled) {
+                        setEnabled2(false)
                         props.onDeactivated({
                             name: props.name,
                             primaryColor: props.primaryColor,
                             primaryColorDark: props.primaryColorDark
                         }, props.refreshUI)
-                        setEnabled2(props.name, false)
                     } else {
+                        setEnabled2(true)
                         props.onActivated({
                             name: props.name,
                             primaryColor: props.primaryColor,
                             primaryColorDark: props.primaryColorDark
                         }, props.refreshUI)
-                        setEnabled2(props.name, true)
                     }
                 }
             }}
@@ -191,7 +190,7 @@ const CustomAccentComponent = props => {
                     onClick={async () => {
                         setUpForDeletion(true)
                         await new Promise(r => setTimeout(r, 150))
-                        setEnabled2(props.name, false)
+                        setEnabled2(false)
                         props.onDeactivated({
                             name: props.name,
                             primaryColor: props.primaryColor,
@@ -401,13 +400,6 @@ const CustomAccentModalComponent = function (props) {
                         onEditClicked={props.onEditClicked}
                         onDeleteClicked={props.onDeleteClicked}
                     />*/}
-                    {hasChromium157FilePickerBug() ? (
-                        <div className={styles.nothingText}>
-                            The 'showOpenFilePicker' function/dialog, which is required to import Accents, may be broken in your browser. (Chromium 157)
-                        </div>
-                    ) : (<Gap
-                        height="0.01px"
-                    />)}
                     {isUnsupported() ? (
                         <div className={styles.nothingText}>
                             Your browser does not support the 'showOpenFilePicker' function, which is required to import Accents.

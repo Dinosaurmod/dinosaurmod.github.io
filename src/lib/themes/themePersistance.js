@@ -4,13 +4,13 @@ const matchMedia = query => (window.matchMedia ? window.matchMedia(query) : null
 const PREFERS_HIGH_CONTRAST_QUERY = matchMedia('(prefers-contrast: more)');
 const PREFERS_DARK_QUERY = matchMedia('(prefers-color-scheme: dark)');
 
-const THEME_KEY = 'tw:theme';
+const STORAGE_KEY = 'tw:theme';
 const ACCENT_KEY = 'tw:accent';
 const CUSTOM_ACCENTS_KEY = "tw:accent:customAccents";
 
 if (localStorage && localStorage.getItem(ACCENT_KEY) === null) {
     localStorage.setItem(ACCENT_KEY, 'Lime Green')
-    window.Recolor = {primary: (new Theme().set('accent', 'Lime Green')).accentData['motion-primary']}
+    window.Recolor = {primary: (new Theme().set('Lime Green')).accentData['motion-primary']}
 }
 
 window.Recolor = {primary: new Theme(localStorage.getItem(ACCENT_KEY)).accentData['motion-primary']}
@@ -24,24 +24,23 @@ const recolorEvent = new CustomEvent("RecolorEvent", {
  */
 const systemPreferencesTheme = () => {
     if (PREFERS_HIGH_CONTRAST_QUERY && PREFERS_HIGH_CONTRAST_QUERY.matches) {
-        return 'light'; //Theme.highContrast
+        return Theme.highContrast;
     }
     if (PREFERS_DARK_QUERY && PREFERS_DARK_QUERY.matches) {
-        return 'dark'; //Theme.dark
+        return Theme.dark;
     }
-    return 'light'; //Theme.light
+    return Theme.light;
 };
 
 /**
  * @returns {Theme} the theme
  */
-const detectAccent = () => {
+const detectTheme = () => {
     try {
-        const local = localStorage.getItem(THEME_KEY) || systemPreferencesTheme();
-        const local2 = localStorage.getItem(ACCENT_KEY) || 'lime green';
+        const local = localStorage.getItem(ACCENT_KEY);
 
         return new Theme(
-            local2, local
+            local || new Theme('lime green')
         );
     } catch (e) {
         // ignore
@@ -51,8 +50,7 @@ const detectAccent = () => {
 /**
  * @param {Theme} theme the theme
  */
-const persistAccent = theme => {
-    console.log(theme) // debug
+const persistTheme = theme => {
     if (localStorage) localStorage.setItem(ACCENT_KEY, theme.accent);
 
     const local = localStorage.getItem(ACCENT_KEY)
@@ -73,9 +71,9 @@ const persistAccent = theme => {
 };
 
 /**
- * @param {any} colors the colors of the custom accent
+ * @param {any} colors the colors of the custom theme
  */
-const persistAccentCustom = colors => {
+const persistThemeCustom = colors => {
     function evaluateCss (css) {
         const variableMatch = css.match(/^var\(([\w-]+)\)$/);
         if (variableMatch) {
@@ -108,9 +106,10 @@ const persistAccentCustom = colors => {
 if (localStorage) {
     const CUSTOM_ACCENTS_ARRAY = JSON.parse(localStorage.getItem(CUSTOM_ACCENTS_KEY)) == 1 ? [] : JSON.parse(localStorage.getItem(CUSTOM_ACCENTS_KEY))
     
-    for (const accentData of CUSTOM_ACCENTS_ARRAY) {
+    for (const accentData of (CUSTOM_ACCENTS_ARRAY == [] ? [{ nothing: true }] : CUSTOM_ACCENTS_ARRAY)) {
+        if (accentData.nothing) continue;
         if (accentData.enabled == true) {
-            persistAccentCustom({
+            persistThemeCustom({
                 primaryColor: accentData.colors.primary,
                 primaryColorDark: accentData.colors.primaryDark
             })
@@ -119,10 +118,8 @@ if (localStorage) {
 }
 
 export {
-    detectAccent,
-    persistAccent,
-    persistAccentCustom,
-    CUSTOM_ACCENTS_KEY,
-    ACCENT_KEY,
-    THEME_KEY
+    detectTheme,
+    persistTheme,
+    persistThemeCustom,
+    ACCENT_KEY
 }

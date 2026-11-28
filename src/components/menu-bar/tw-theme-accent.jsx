@@ -11,7 +11,7 @@ import {ACCENT_LIGHTBLUE, ACCENT_MAP, ACCENT_RED, ACCENT_LIME, ACCENT_BLUE, ACCE
 import {openAccentMenu, accentMenuOpen, closeSettingsMenu} from '../../reducers/menus.js';
 import {openCustomAccentModal} from '../../reducers/modals';
 import {setTheme} from '../../reducers/theme.js';
-import {persistAccent} from '../../lib/themes/accentPersistance.js';
+import {persistTheme} from '../../lib/themes/themePersistance.js';
 import rainbowIcon from './tw-accent-rainbow.svg';
 import styles from './settings-menu.css';
 
@@ -144,10 +144,7 @@ const AccentThemeMenu = ({
                     isSelected={item == "custom" ? (localStorage ? localStorage.getItem("tw:accent:isCustom") == true : false) : theme.accent === item}
                     hasIcon={item == "custom" ? false : true}
                     // eslint-disable-next-line react/jsx-no-bind
-                    onClick={item == "custom" ? () => {onCustomAccent()} : () => {onChangeTheme(theme
-                        .set('accent', item)
-                        .set('gui', localStorage.getItem("tw:theme"))
-                    )}}
+                    onClick={item == "custom" ? () => {onCustomAccent()} : () => {onChangeTheme(theme.set(item))}}
                 />
             ))}
         </Submenu>
@@ -173,7 +170,7 @@ const mapDispatchToProps = dispatch => ({
     onChangeTheme: theme => {
         dispatch(setTheme(theme));
         dispatch(closeSettingsMenu());
-        persistAccent(theme);
+        persistTheme(theme);
     },
     onOpen: () => dispatch(openAccentMenu()),
     onCustomAccent: () => {
