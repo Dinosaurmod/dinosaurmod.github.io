@@ -252,10 +252,11 @@ const CustomProcedures = props => {
                                     <select
                                         id={"inputOptions"}
                                         onClick={(e) => {
-                                            e.stopPropagation()
+                                            e.stopPropagation();
                                         }}
                                         onChange={(e) => {
                                             setSelectedInput(e.target.value);
+                                            getInputFunc(selectedInput);
                                         }
                                     }>
                                         <option value={"text"}>text</option>
