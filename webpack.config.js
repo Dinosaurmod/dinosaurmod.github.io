@@ -119,6 +119,16 @@ const base = {
                         }
                     }
                 ]
+            },
+            {
+                test: /\.js$/,
+                include: /node_modules[\\/]pmp-protobuf/,
+                use: {
+                    loader: 'babel-loader',
+                    options: {
+                        presets: ['@babel/preset-env']
+                    }
+                }
             }
         ]
     },
