@@ -176,6 +176,21 @@ setIsHat(false)
 const CustomProcedures = props => {
     const [selectedInput, setSelectedInput] = useState(false);
 
+    const getIcon = function (SelectedInput) {
+        switch (SelectedInput) {
+            case "text":
+                return newTextInputIcon;
+            case "number":
+                return textInputIcon;
+            case "color":
+                return colorInputIcon;
+            case "boolean":
+                return booleanInputIcon;
+            default:
+                return newTextInputIcon;
+        }
+    }
+
     return (
         <Modal
             scrollable={true}
@@ -199,20 +214,7 @@ const CustomProcedures = props => {
                             >
                                 <img
                                     className={styles.optionIcon}
-                                    src={(() => {
-                                        switch (selectedInput) {
-                                            case "text":
-                                                return newTextInputIcon;
-                                            case "number":
-                                                return textInputIcon;
-                                            case "color":
-                                                return colorInputIcon;
-                                            case "boolean":
-                                                return booleanInputIcon;
-                                            default:
-                                                return newTextInputIcon;
-                                        }
-                                    })()}
+                                    src={getIcon(selectedInput)}
                                 />
                                 <div className={styles.optionTitle}>
                                     <FormattedMessage
