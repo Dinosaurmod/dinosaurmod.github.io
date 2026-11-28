@@ -232,16 +232,8 @@ const CustomProcedures = props => {
                                     <select
                                         id={"inputOptions"}
                                         onChange={async (e) => {
-                                            let oldSelectedInput = selectedInput;
                                             setSelectedInput(e.target.value);
-                                            await new Promise(r => {
-                                                let x = setInterval(() => {
-                                                    if (oldSelectedInput !== selectedInput) {
-                                                        clearInterval(x);
-                                                        resolve()
-                                                    }
-                                                }, 10)
-                                            });
+                                            await new Promise(resolve => setTimeout(resolve, 10));
                                             switch (selectedInput) {
                                                 case "text":
                                                     props.onAddTextNumber();
