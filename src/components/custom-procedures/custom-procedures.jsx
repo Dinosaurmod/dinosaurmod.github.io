@@ -256,7 +256,7 @@ const CustomProcedures = props => {
                                         }}
                                         onChange={(e) => {
                                             setSelectedInput(e.target.value);
-                                            getInputFunc(selectedInput);
+                                            getInputFunc(e.target.value);
                                         }
                                     }>
                                         <option value={"text"}>text</option>
