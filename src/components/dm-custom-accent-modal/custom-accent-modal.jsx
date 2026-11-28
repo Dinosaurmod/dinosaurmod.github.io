@@ -1,6 +1,6 @@
 import { defineMessages, FormattedMessage, intlShape, injectIntl } from 'react-intl';
 import PropTypes from 'prop-types';
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import classNames from 'classnames';
 import bindAll from 'lodash.bindall';
 import Box from '../box/box.jsx';
@@ -229,9 +229,12 @@ CustomAccentComponent.propTypes = {
     refreshUI: PropTypes.func.isRequired,
 };
 
+let customAccentComponents = [];
+let customAccentComponents2 = [];
+
 const CustomAccentModalComponent = function (props) {
-    const [nCustomAccentComponents, setCustomAccentComponents] = useState([]);
-    const [nCustomAccentComponents2, setCustomAccentComponents2] = useState([]);
+    const [nCustomAccentComponents, nSetCustomAccentComponents] = useState([]);
+    const [nCustomAccentComponents2, nSetCustomAccentComponents2] = useState([]);
     const [_, setTick] = useState(0);
     const [isNewAccUIOpen, setIsNewAccUIOpen] = useState(false);
     const [hasAccentsBeenRendered, setHasAccentsBeenRendered] = useState(false);
@@ -243,14 +246,24 @@ const CustomAccentModalComponent = function (props) {
         }, false)
     );
 
-    let customAccentComponents = [];
-    let customAccentComponents2 = [];
-    useEffect(() => {
-        customAccentComponents = nCustomAccentComponents
-    }, [nCustomAccentComponents]);
-    useEffect(() => {
-        customAccentComponents2 = nCustomAccentComponents2
-    }, [nCustomAccentComponents2]);
+    function setCustomAccentComponents(newValue) {
+        if (typeof newValue === 'function') {
+            customAccentComponents = newValue()
+            nSetCustomAccentComponents(newValue())
+        } else {
+            customAccentComponents = newValue
+            nSetCustomAccentComponents(newValue)
+        }
+    }
+    function setCustomAccentComponents2(newValue) {
+        if (typeof newValue === 'function') {
+            customAccentComponents2 = newValue()
+            nSetCustomAccentComponents2(newValue())
+        } else {
+            customAccentComponents2 = newValue
+            nSetCustomAccentComponents2(newValue)
+        }
+    }
 
     if (localStorage.getItem(CUSTOM_ACCENTS_KEY) === null) localStorage.setItem(CUSTOM_ACCENTS_KEY, JSON.stringify([]));
 
