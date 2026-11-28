@@ -6,10 +6,9 @@ var webpack = require('webpack');
 var CopyWebpackPlugin = require('copy-webpack-plugin');
 var HtmlWebpackPlugin = require('html-webpack-plugin');
 var TWGenerateServiceWorkerPlugin = require('./src/playground/generate-service-worker-plugin');
-var defaultsdeep = require('lodash.defaultsdeep');
-//var GhPagesWebpackPlugin = require('gh-pages-webpack-plugin');
-var {EDITOR_TITLE, FULLSCREEN_TITLE, PLAYGROUND_TITLE, PLAYER_TITLE, EMBED_TITLE, ADDONS_TITLE, CREDITS_TITLE} = require('./src/lib/app_titles.js');
+var HardSourceWebpackPlugin = require('hard-source-webpack-plugin');
 
+var {EDITOR_TITLE, FULLSCREEN_TITLE, PLAYGROUND_TITLE, PLAYER_TITLE, EMBED_TITLE, ADDONS_TITLE, CREDITS_TITLE} = require('./src/lib/app_titles.js');
 
 // PostCss
 var autoprefixer = require('autoprefixer');
@@ -36,7 +35,6 @@ const base = {
         host: '0.0.0.0',
         compress: true,
         port: process.env.PORT || 8601,
-        // allows ROUTING_STYLE=wildcard to work properly
         historyApiFallback: {
             rewrites: [
                 { from: /^\/\d+\/?$/, to: '/index.html' },
@@ -62,67 +60,78 @@ const base = {
             '@turbowarp/scratch-storage': path.resolve(__dirname, 'node_modules/scratch-storage')
         }
     },
-    node: {
-        fs: 'empty'
-    },
+    node: { fs: 'empty' },
     module: {
-        rules: [{
-            test: /\.jsx?$/,
-            loader: 'babel-loader',
-            include: [
-                path.resolve(__dirname, 'src'),
-                /node_modules[\\/]scratch-[^\\/]+[\\/]src/,
-                /node_modules[\\/]pify/,
-                /node_modules[\\/]@vernier[\\/]godirect/
-            ],
-            options: {
-                // Explicitly disable babelrc so we don't catch various config
-                // in much lower dependencies.
-                babelrc: false,
-                plugins: [
-                    ['react-intl', {
-                        messagesDir: './translations/messages/'
-                    }]],
-                presets: ['@babel/preset-env', '@babel/preset-react']
-            }
-        },
-        {
-            test: /\.css$/,
-            use: [{
-                loader: 'style-loader'
-            }, {
-                loader: 'css-loader',
-                options: {
-                    modules: true,
-                    importLoaders: 1,
-                    localIdentName: '[name]_[local]_[hash:base64:5]',
-                    camelCase: true
-                }
-            }, {
-                loader: 'postcss-loader',
-                options: {
-                    ident: 'postcss',
-                    plugins: function () {
-                        return [
-                            postcssImport,
-                            postcssVars,
-                            autoprefixer
-                        ];
+        rules: [
+            {
+                test: /\.jsx?$/,
+                include: [
+                    path.resolve(__dirname, 'src'),
+                    /node_modules[\\/]scratch-[^\\/]+[\\/]src/,
+                    /node_modules[\\/]pify/,
+                    /node_modules[\\/]@vernier[\\/]godirect/
+                ],
+                use: [
+                    {
+                        loader: 'cache-loader',
+                        options: {
+                            cacheDirectory: path.resolve(__dirname, '.webpack/cache1-babel')
+                        }
+                    },
+                    {
+                        loader: 'babel-loader',
+                        options: {
+                            babelrc: false,
+                            plugins: [
+                                ['react-intl', {
+                                    messagesDir: './translations/messages/'
+                                }]
+                            ],
+                            presets: ['@babel/preset-env', '@babel/preset-react']
+                        }
                     }
-                }
-            }]
-        }]
+                ]
+            },
+            {
+                test: /\.css$/,
+                use: [
+                    { loader: 'style-loader' },
+                    { 
+                        loader: 'cache-loader',
+                        options: {
+                            cacheDirectory: path.resolve(__dirname, '.webpack/cache2-postcss')
+                        }
+                    },
+                    { 
+                        loader: 'css-loader', 
+                        options: {
+                            modules: true,
+                            importLoaders: 1,
+                            localIdentName: '[name]_[local]_[hash:base64:5]',
+                            camelCase: true
+                        }
+                    },
+                    { 
+                        loader: 'postcss-loader',
+                        options: {
+                            ident: 'postcss',
+                            plugins: () => [postcssImport, postcssVars, autoprefixer]
+                        }
+                    }
+                ]
+            }
+        ]
     },
     plugins: [
+        new HardSourceWebpackPlugin({
+            cacheDirectory: path.resolve(__dirname, '.webpack/cache3-hard-source')
+        })
     ],
 };
 
-if (!process.env.CI) {
-    base.plugins.push(new webpack.ProgressPlugin());
-}
+if (!process.env.CI) base.plugins.push(new webpack.ProgressPlugin());
 
 module.exports = [
-    // to run editor examples
     defaultsDeep({}, base, {
         entry: {
             'editor': './src/playground/editor.jsx',
@@ -133,17 +142,13 @@ module.exports = [
             'addon-settings': './src/playground/addon-settings.jsx',
             'credits': './src/playground/credits/credits.jsx'
         },
-        output: {
-            path: path.resolve(__dirname, 'build')
-        },
+        output: { path: path.resolve(__dirname, 'build') },
         module: {
             rules: base.module.rules.concat([
                 {
                     test: /\.(svg|png|wav|gif|jpg|mp3|ttf|otf|ico)$/,
                     loader: 'file-loader',
-                    options: {
-                        outputPath: 'static/assets/'
-                    }
+                    options: { outputPath: 'static/assets/' }
                 }
             ])
         },
@@ -157,7 +162,7 @@ module.exports = [
         },
         plugins: base.plugins.concat([
             new webpack.DefinePlugin({
-                'process.env.NODE_ENV': '"' + process.env.NODE_ENV + '"',
+                'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV),
                 'process.env.DEBUG': Boolean(process.env.DEBUG),
                 'process.env.ANNOUNCEMENT': JSON.stringify(process.env.ANNOUNCEMENT || ''),
                 'process.env.ENABLE_SERVICE_WORKER': JSON.stringify(process.env.ENABLE_SERVICE_WORKER || ''),
@@ -165,83 +170,38 @@ module.exports = [
                 'process.env.ROUTING_STYLE': JSON.stringify(process.env.ROUTING_STYLE || 'filehash')
             }),
             new HtmlWebpackPlugin({
-                chunks: ['editor'],
-                template: 'src/playground/index.ejs',
-                filename: 'editor.html',
-                title: EDITOR_TITLE,
-                ...htmlWebpackPluginCommon
+                chunks: ['editor'], template: 'src/playground/index.ejs', filename: 'editor.html',
+                title: EDITOR_TITLE, ...htmlWebpackPluginCommon
             }),
             new HtmlWebpackPlugin({
-                chunks: ['playground'],
-                template: 'src/playground/index.ejs',
-                filename: 'playground.html',
-                title: PLAYGROUND_TITLE,
-                ...htmlWebpackPluginCommon
+                chunks: ['playground'], template: 'src/playground/index.ejs', filename: 'playground.html',
+                title: PLAYGROUND_TITLE, ...htmlWebpackPluginCommon
             }),
             new HtmlWebpackPlugin({
-                chunks: ['player'],
-                template: 'src/playground/index.ejs',
-                filename: 'index.html',
-                title: PLAYER_TITLE,
-                ...htmlWebpackPluginCommon
+                chunks: ['player'], template: 'src/playground/index.ejs', filename: 'index.html',
+                title: PLAYER_TITLE, ...htmlWebpackPluginCommon
             }),
             new HtmlWebpackPlugin({
-                chunks: ['fullscreen'],
-                template: 'src/playground/index.ejs',
-                filename: 'fullscreen.html',
-                title: FULLSCREEN_TITLE,
-                ...htmlWebpackPluginCommon
+                chunks: ['fullscreen'], template: 'src/playground/index.ejs', filename: 'fullscreen.html',
+                title: FULLSCREEN_TITLE, ...htmlWebpackPluginCommon
             }),
             new HtmlWebpackPlugin({
-                chunks: ['embed'],
-                template: 'src/playground/index.ejs',
-                filename: 'embed.html',
-                title: EMBED_TITLE,
-                noTheme: true,
-                ...htmlWebpackPluginCommon
+                chunks: ['embed'], template: 'src/playground/index.ejs', filename: 'embed.html',
+                title: EMBED_TITLE, noTheme: true, ...htmlWebpackPluginCommon
             }),
             new HtmlWebpackPlugin({
-                chunks: ['addon-settings'],
-                template: 'src/playground/simple.ejs',
-                filename: 'addons.html',
-                title: ADDONS_TITLE,
-                ...htmlWebpackPluginCommon
+                chunks: ['addon-settings'], template: 'src/playground/simple.ejs', filename: 'addons.html',
+                title: ADDONS_TITLE, ...htmlWebpackPluginCommon
             }),
             new HtmlWebpackPlugin({
-                chunks: ['credits'],
-                template: 'src/playground/simple.ejs',
-                filename: 'credits.html',
-                title: CREDITS_TITLE,
-                noSplash: true,
-                ...htmlWebpackPluginCommon
+                chunks: ['credits'], template: 'src/playground/simple.ejs', filename: 'credits.html',
+                title: CREDITS_TITLE, noSplash: true, ...htmlWebpackPluginCommon
             }),
-            new CopyWebpackPlugin({
-                patterns: [
-                    {
-                        from: 'static',
-                        to: ''
-                    }
-                ]
-            }),
-            new CopyWebpackPlugin({
-                patterns: [
-                    {
-                        from: 'node_modules/scratch-blocks/media',
-                        to: 'static/blocks-media'
-                    }
-                ]
-            }),
-            new CopyWebpackPlugin({
-                patterns: [
-                    {
-                        from: 'extensions/**',
-                        to: 'static',
-                        context: 'src/examples'
-                    }
-                ]
-            }),
+            new CopyWebpackPlugin({ patterns: [{ from: 'static', to: '' }] }),
+            new CopyWebpackPlugin({ patterns: [{ from: 'node_modules/scratch-blocks/media', to: 'static/blocks-media' }] }),
+            new CopyWebpackPlugin({ patterns: [{ from: 'extensions/**', to: 'static', context: 'src/examples' }] }),
             new TWGenerateServiceWorkerPlugin()
-        ]),
+        ])
     })
 ].concat(
     process.env.NODE_ENV === 'production' || process.env.BUILD_MODE === 'dist' ? (
