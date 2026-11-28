@@ -141,8 +141,7 @@ const CustomAccentComponent = props => {
                         }, props.refreshUI)
                         setCustomAccentComponents((prev) =>
                             prev.forEach((child) => {
-                                if (child.name !== props.name) continue;
-                                props.enabled = false;
+                                if (child.name === props.name) props.enabled = false;
                             })
                         );
                     } else {
@@ -154,8 +153,7 @@ const CustomAccentComponent = props => {
                         }, props.refreshUI)
                         setCustomAccentComponents((prev) =>
                             prev.forEach((child) => {
-                                if (child.name !== props.name) continue;
-                                props.enabled = true;
+                                if (child.name === props.name) props.enabled = true;
                             })
                         );
                     }
