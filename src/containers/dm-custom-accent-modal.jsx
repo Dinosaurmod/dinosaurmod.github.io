@@ -34,7 +34,7 @@ class CustomAccentModal extends React.Component {
         this.CUSTOM_ACCENTS_KEY_ON = CUSTOM_ACCENTS_KEY + "On"
 
         //if (localStorage) localStorage.pushArrayItem_INTERNAL(this.CUSTOM_ACCENTS_KEY_ON, JSON.stringify([]));
-        if (localStorage.getItem(this.CUSTOM_ACCENTS_KEY) == null) localStorage.setItem(this.CUSTOM_ACCENTS_KEY, JSON.stringify([]));
+        if (localStorage.getItem(this.CUSTOM_ACCENTS_KEY) === null) localStorage.setItem(this.CUSTOM_ACCENTS_KEY, JSON.stringify([]));
 
         const ShowOpenFilePicker = getShowOpenFilePicker();
     }
