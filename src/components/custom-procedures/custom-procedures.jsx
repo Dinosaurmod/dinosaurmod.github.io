@@ -191,6 +191,26 @@ const CustomProcedures = props => {
         }
     }
 
+    const getInputFunc = function (SelectedInput) {
+        switch (SelectedInput) {
+            case "text":
+                props.onAddTextNumber();
+                break;
+            case "number":
+                props.onAddNumber();
+                break;
+            case "color":
+                props.onAddColor();
+                break;
+            case "boolean":
+                props.onAddBoolean();
+                break;
+            default:
+                props.onAddTextNumber();
+                break;
+        };
+    }
+
     return (
         <Modal
             scrollable={true}
@@ -210,7 +230,7 @@ const CustomProcedures = props => {
                                 className={styles.optionCard}
                                 role="button"
                                 tabIndex="0"
-                                onClick={() => {}}
+                                onClick={() => {getInputFunc(selectedInput)}}
                             >
                                 <img
                                     className={styles.optionIcon}
