@@ -251,26 +251,11 @@ const CustomProcedures = props => {
                                     />*/}
                                     <select
                                         id={"inputOptions"}
+                                        onClick={(e) => {
+                                            e.stopPropagation()
+                                        }}
                                         onChange={(e) => {
                                             setSelectedInput(e.target.value);
-
-                                            switch (e.target.value) {
-                                                case "text":
-                                                    props.onAddTextNumber();
-                                                    break;
-                                                case "number":
-                                                    props.onAddNumber();
-                                                    break;
-                                                case "color":
-                                                    props.onAddColor();
-                                                    break;
-                                                case "boolean":
-                                                    props.onAddBoolean();
-                                                    break;
-                                                default:
-                                                    props.onAddTextNumber();
-                                                    break;
-                                            };
                                         }
                                     }>
                                         <option value={"text"}>text</option>
