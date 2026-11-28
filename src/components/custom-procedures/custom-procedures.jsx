@@ -174,7 +174,7 @@ const BlockColorSection = props => (
 setIsHat(false)
 
 const CustomProcedures = props => {
-    const [selectedInput, setSelectedInput] = useState(false);
+    const [selectedInput, setSelectedInput] = useState("text");
 
     const getIcon = function (SelectedInput) {
         switch (SelectedInput) {
@@ -231,8 +231,17 @@ const CustomProcedures = props => {
                                     />*/}
                                     <select
                                         id={"inputOptions"}
-                                        onChange={(e) => {
+                                        onChange={async (e) => {
+                                            let oldSelectedInput = selectedInput;
                                             setSelectedInput(e.target.value);
+                                            await new Promise(r => {
+                                                let x = setInterval(() => {
+                                                    if (oldSelectedInput !== selectedInput) {
+                                                        clearInterval(x);
+                                                        resolve()
+                                                    }
+                                                }, 10)
+                                            });
                                             switch (selectedInput) {
                                                 case "text":
                                                     props.onAddTextNumber();
