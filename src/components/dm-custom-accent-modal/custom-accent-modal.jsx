@@ -15,7 +15,6 @@ import deleteIcon from './delete.svg';
 
 import {isUnsupported} from './unsupported-browsers.js';
 import SavedAccentTemplate, {CUSTOM_ACCENTS_KEY} from './saved-accent-template.js';
-import {customAccentComponents, customAccentComponents2, changeCAC, changeCAC2} from './storage.js';
 import {hasChromium157FilePickerBug} from '../../lib/tw-file-system-access';
 
 /* eslint-disable react/no-multi-comp */
@@ -137,28 +136,13 @@ const CustomAccentComponent = props => {
                             primaryColor: props.primaryColor,
                             primaryColorDark: props.primaryColorDark
                         }, props.refreshUI)
-                        props.setCustomAccentComponents(() =>
-                            customAccentComponents2.forEach((child) => {
-                                if (child.name === props.name) props.enabled = false;
-                            })
-                        );
                     } else {
-                        props.setCustomAccentComponents(() =>
-                            customAccentComponents2.forEach((child) => {
-                                if (!!props.enabled) props.enabled = false;
-                            })
-                        );
                         setEnabled2(true)
                         props.onActivated({
                             name: props.name,
                             primaryColor: props.primaryColor,
                             primaryColorDark: props.primaryColorDark
                         }, props.refreshUI)
-                        props.setCustomAccentComponents(() =>
-                            customAccentComponents2.forEach((child) => {
-                                if (child.name === props.name) props.enabled = true;
-                            })
-                        );
                     }
                 }
             }}
@@ -243,12 +227,11 @@ CustomAccentComponent.propTypes = {
     onActivated: PropTypes.func.isRequired,
     onDeactivated: PropTypes.func.isRequired,
     refreshUI: PropTypes.func.isRequired,
-    setCustomAccentComponents: PropTypes.func.isRequired,
 };
 
 const CustomAccentModalComponent = function (props) {
-    const [nCustomAccentComponents, nSetCustomAccentComponents] = useState([]);
-    const [nCustomAccentComponents2, nSetCustomAccentComponents2] = useState([]);
+    const [customAccentComponents, setCustomAccentComponents] = useState([]);
+    const [customAccentComponents2, setCustomAccentComponents2] = useState([]);
     const [_, setTick] = useState(0);
     const [isNewAccUIOpen, setIsNewAccUIOpen] = useState(false);
     const [hasAccentsBeenRendered, setHasAccentsBeenRendered] = useState(false);
@@ -260,26 +243,7 @@ const CustomAccentModalComponent = function (props) {
         }, false)
     );
 
-    function setCustomAccentComponents(newValue) {
-        if (typeof newValue === 'function') {
-            changeCAC(newValue(customAccentComponents))
-            nSetCustomAccentComponents(customAccentComponents)
-        } else {
-            changeCAC(newValue)
-            nSetCustomAccentComponents(newValue)
-        }
-    }
-    function setCustomAccentComponents2(newValue) {
-        if (typeof newValue === 'function') {
-            changeCAC2(newValue(customAccentComponents2))
-            nSetCustomAccentComponents2(customAccentComponents2)
-        } else {
-            changeCAC2(newValue)
-            nSetCustomAccentComponents2(newValue)
-        }
-    }
-
-    if (localStorage.getItem(CUSTOM_ACCENTS_KEY) === null || localStorage.getItem(CUSTOM_ACCENTS_KEY) === "undefined") localStorage.setItem(CUSTOM_ACCENTS_KEY, JSON.stringify([]));
+    if (localStorage.getItem(CUSTOM_ACCENTS_KEY) == null) localStorage.setItem(CUSTOM_ACCENTS_KEY, JSON.stringify([]));
 
     function refreshUI() {
         //setCustomAccentComponents((prev) => [...prev]);
@@ -340,7 +304,6 @@ const CustomAccentModalComponent = function (props) {
                     onActivated={props.onActivated}
                     onDeactivated={props.onDeactivated}
                     refreshUI={refreshUI}
-                    setCustomAccentComponents={setCustomAccentComponents2}
                 />
             )
             setCustomAccentComponents2((prev) => [...prev, 
@@ -378,7 +341,6 @@ const CustomAccentModalComponent = function (props) {
                             onActivated={props.onActivated}
                             onDeactivated={props.onDeactivated}
                             refreshUI={refreshUI}
-                            setCustomAccentComponents={setCustomAccentComponents2}
                         />
                     )
                     setCustomAccentComponents2((prev) => [...prev, 
@@ -503,9 +465,9 @@ const CustomAccentModalComponent = function (props) {
                                 name: formJson.nameInput,
                                 primaryColor: formJson.colorInput,
                                 primaryColorDark: formJson.colorInput2
-                            }, setCustomAccentComponents2)
+                            })
                         } else {
-                            (async (props, refreshUI, CustomAccentComponent, addToUI, deleteAccentComponentFromUIwithName, formJson, setCustomAccentComponents2) => {
+                            (async (props, refreshUI, CustomAccentComponent, addToUI, deleteAccentComponentFromUIwithName, formJson) => {
                                 props.onDeleteClicked(existingAccentProps.name, deleteAccentComponentFromUIwithName);
                                 refreshUI()
 
@@ -515,8 +477,8 @@ const CustomAccentModalComponent = function (props) {
                                     name: formJson.nameInput,
                                     primaryColor: formJson.colorInput,
                                     primaryColorDark: formJson.colorInput2
-                                }, setCustomAccentComponents2)
-                            })(props, refreshUI, CustomAccentComponent, addToUI, deleteAccentComponentFromUIwithName, formJson, setCustomAccentComponents2)
+                                })
+                            })(props, refreshUI, CustomAccentComponent, addToUI, deleteAccentComponentFromUIwithName, formJson)
                         }
                     }}
                     className={styles.buttonsBackground}

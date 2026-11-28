@@ -60,7 +60,7 @@ class CustomAccentModal extends React.Component {
         deleteAccentComponentFromUIwithName(name)
         this.accents -= 1
     }
-    handleCreateAccentClicked (refreshUI, CustomAccentDIV, addToUI, deleteAccentComponentFromUIwithName, accentData, setCustomAccentComponents) {
+    handleCreateAccentClicked (refreshUI, CustomAccentDIV, addToUI, deleteAccentComponentFromUIwithName, accentData) {
         //alert("create accent button clicked")
         this.refreshUI = refreshUI
         this.accents += 1
@@ -76,7 +76,6 @@ class CustomAccentModal extends React.Component {
             }}
             onActivated={(accentData, refreshUI) => {this.activateAccent(accentData, refreshUI)}}
             onDeactivated={(accentData, refreshUI) => {this.deactivateAccent(accentData, refreshUI)}}
-            setCustomAccentComponents={setCustomAccentComponents}
         />)
         /*persistAccentCustom({
             primaryColor: accentData.primaryColor,
