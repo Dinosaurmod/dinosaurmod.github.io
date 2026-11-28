@@ -139,7 +139,7 @@ const CustomAccentComponent = props => {
                             primaryColor: props.primaryColor,
                             primaryColorDark: props.primaryColorDark
                         }, props.refreshUI)
-                        setCustomAccentComponents((prev) =>
+                        props.setCustomAccentComponents((prev) =>
                             prev.forEach((child) => {
                                 if (child.name === props.name) props.enabled = false;
                             })
@@ -151,7 +151,7 @@ const CustomAccentComponent = props => {
                             primaryColor: props.primaryColor,
                             primaryColorDark: props.primaryColorDark
                         }, props.refreshUI)
-                        setCustomAccentComponents((prev) =>
+                        props.setCustomAccentComponents((prev) =>
                             prev.forEach((child) => {
                                 if (child.name === props.name) props.enabled = true;
                             })
