@@ -145,6 +145,11 @@ const CustomAccentComponent = props => {
                             })
                         );
                     } else {
+                        props.setCustomAccentComponents(() =>
+                            customAccentComponents2.forEach((child) => {
+                                if (!!props.enabled) props.enabled = false;
+                            })
+                        );
                         setEnabled2(true)
                         props.onActivated({
                             name: props.name,
