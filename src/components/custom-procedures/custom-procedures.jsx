@@ -199,7 +199,7 @@ const CustomProcedures = props => {
                             >
                                 <img
                                     className={styles.optionIcon}
-                                    src={() => {
+                                    src={(() => {
                                         switch (selectedInput) {
                                             case "text":
                                                 return newTextInputIcon;
@@ -212,7 +212,7 @@ const CustomProcedures = props => {
                                             default:
                                                 return newTextInputIcon;
                                         }
-                                    }}
+                                    })()}
                                 />
                                 <div className={styles.optionTitle}>
                                     <FormattedMessage
