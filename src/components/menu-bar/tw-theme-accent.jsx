@@ -10,8 +10,8 @@ import {MenuItem, Submenu} from '../menu/menu.jsx';
 import {ACCENT_LIGHTBLUE, ACCENT_MAP, ACCENT_RED, ACCENT_LIME, ACCENT_BLUE, ACCENT_SCRATCH, ACCENT_MAGENTA, ACCENT_RAINBOW, Theme} from '../../lib/themes/index.js';
 import {openAccentMenu, accentMenuOpen, closeSettingsMenu} from '../../reducers/menus.js';
 import {openCustomAccentModal} from '../../reducers/modals';
-import {setTheme} from '../../reducers/theme.js';
-import {persistTheme} from '../../lib/themes/themePersistance.js';
+import {setAccent} from '../../reducers/accent.js';
+import {persistAccent} from '../../lib/themes/accentPersistance.js';
 import rainbowIcon from './tw-accent-rainbow.svg';
 import styles from './settings-menu.css';
 
@@ -163,14 +163,14 @@ AccentThemeMenu.propTypes = {
 const mapStateToProps = state => ({
     isOpen: accentMenuOpen(state),
     isRtl: state.locales.isRtl,
-    theme: state.scratchGui.theme.theme
+    accent: state.scratchGui.accent.accent
 });
 
 const mapDispatchToProps = dispatch => ({
     onChangeTheme: theme => {
-        dispatch(setTheme(theme));
+        dispatch(setAccent(theme));
         dispatch(closeSettingsMenu());
-        persistTheme(theme);
+        persistAccent(theme);
     },
     onOpen: () => dispatch(openAccentMenu()),
     onCustomAccent: () => {

@@ -1,4 +1,5 @@
 import {applyMiddleware, compose, combineReducers} from 'redux';
+import accentReducer, {accentInitialState} from './accent';
 import alertsReducer, {alertsInitialState} from './alerts';
 import assetDragReducer, {assetDragInitialState} from './asset-drag';
 import cardsReducer, {cardsInitialState} from './cards';
@@ -22,7 +23,6 @@ import restoreDeletionReducer, {restoreDeletionInitialState} from './restore-del
 import spriteInfoDisabledReducer, {spriteInfoDisabledInitialState} from './set-spriteinfo-disabled';
 import stageSizeReducer, {stageSizeInitialState} from './stage-size';
 import targetReducer, {targetsInitialState} from './targets';
-import themeReducer, {themeInitialState} from './theme';
 import timeoutReducer, {timeoutInitialState} from './timeout';
 import toolboxReducer, {toolboxInitialState} from './toolbox';
 import twReducer, {twInitialState} from './tw';
@@ -37,6 +37,7 @@ import decks from '../lib/libraries/decks/index.jsx';
 const guiMiddleware = compose(applyMiddleware(throttle(300, {leading: true, trailing: true})));
 
 const guiInitialState = {
+    accent: accentInitialState,
     alerts: alertsInitialState,
     assetDrag: assetDragInitialState,
     blockDrag: blockDragInitialState,
@@ -143,6 +144,7 @@ const initTelemetryModal = function (currentState) {
 };
 
 const guiReducer = combineReducers({
+    accent: accentReducer,
     alerts: alertsReducer,
     assetDrag: assetDragReducer,
     blockDrag: blockDragReducer,
@@ -167,7 +169,6 @@ const guiReducer = combineReducers({
     restoreDeletion: restoreDeletionReducer,
     spriteInfoDisabled: spriteInfoDisabledReducer,
     targets: targetReducer,
-    theme: themeReducer,
     timeout: timeoutReducer,
     toolbox: toolboxReducer,
     tw: twReducer,

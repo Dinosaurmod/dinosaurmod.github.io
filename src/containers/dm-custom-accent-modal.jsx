@@ -4,12 +4,13 @@ import {defineMessages, injectIntl, intlShape} from 'react-intl';
 import bindAll from 'lodash.bindall';
 import {connect} from 'react-redux';
 import {closeCustomAccentModal} from '../reducers/modals';
-import {setTheme} from '../reducers/theme';
+import {setAccent} from '../reducers/accent';
 import CustomAccentModalComponent from '../components/dm-custom-accent-modal/custom-accent-modal.jsx';
 import SavedAccentTemplate, {CUSTOM_ACCENTS_KEY} from '../components/dm-custom-accent-modal/saved-accent-template.js';
-import { persistThemeCustom, persistTheme } from '../lib/themes/themePersistance.js'
-import { Theme } from '../lib/themes/index.js'
-import downloadBlob from '../lib/download-blob.js'
+import { persistAccentCustom, persistAccent } from '../lib/themes/accentPersistance.js';
+import { Theme } from '../lib/themes/index.js';
+import downloadBlob from '../lib/download-blob.js';
+import {getShowOpenFilePicker} from '../lib/tw-file-system-access';
 
 // SavedAccentTemplate("*Name 1*", { primaryColor: "#FF0000" })
 
@@ -34,6 +35,8 @@ class CustomAccentModal extends React.Component {
 
         //if (localStorage) localStorage.pushArrayItem_INTERNAL(this.CUSTOM_ACCENTS_KEY_ON, JSON.stringify([]));
         if (localStorage.getItem(this.CUSTOM_ACCENTS_KEY) == null) localStorage.setItem(this.CUSTOM_ACCENTS_KEY, JSON.stringify([]));
+
+        const ShowOpenFilePicker = getShowOpenFilePicker();
     }
     test () {
         console.log("test")
@@ -125,7 +128,7 @@ class CustomAccentModal extends React.Component {
         };
 
         async function getFile() {
-            const [fileHandle] = await window.showOpenFilePicker(pickerOpts);
+            const [fileHandle] = await ShowOpenFilePicker(pickerOpts);
             return await fileHandle.getFile();
         }
         
@@ -171,12 +174,12 @@ CustomAccentModal.propTypes = {
 };
 
 const mapStateToProps = state => ({
-    theme: state.scratchGui.theme.theme
+    accent: state.scratchGui.accent.accent
 })
 
 const mapDispatchToProps = dispatch => ({
     onChangeTheme: theme => {
-        dispatch(setTheme(theme));
+        dispatch(setAccent(theme));
         //dispatch(closeSettingsMenu());
         persistTheme(theme);
     },
