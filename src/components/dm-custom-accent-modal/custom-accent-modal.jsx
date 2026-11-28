@@ -279,7 +279,7 @@ const CustomAccentModalComponent = function (props) {
         }
     }
 
-    if (localStorage.getItem(CUSTOM_ACCENTS_KEY) === null) localStorage.setItem(CUSTOM_ACCENTS_KEY, JSON.stringify([]));
+    if (localStorage.getItem(CUSTOM_ACCENTS_KEY) === null || localStorage.getItem(CUSTOM_ACCENTS_KEY) === "undefined") localStorage.setItem(CUSTOM_ACCENTS_KEY, JSON.stringify([]));
 
     function refreshUI() {
         //setCustomAccentComponents((prev) => [...prev]);
