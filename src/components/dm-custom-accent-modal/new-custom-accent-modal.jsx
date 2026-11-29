@@ -260,7 +260,7 @@ const CustomAccentModalComponent = function (props) {
             {!isNewAccUIOpen && (
                 <Box className={styles.body}>
                     <Header>
-                        The Custom Accent System is currently being rebuilt from the ground up since it had a lot of issues before.
+                        The Custom Accent System is currently being rebuilt from the ground up since it had a lot of issues before. (There may be bugs that can cause the editor to break!)
                     </Header>
                     <div
                         className={styles.buttonStretchy}
