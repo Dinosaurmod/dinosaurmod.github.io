@@ -94,14 +94,14 @@ const persistAccentCustom = colors => {
 
     window.Recolor = {primary: getComputedStyle(document.body).getPropertyValue('--motion-primary')}
 
-    document.body.dispatchEvent(recolorEvent);
+    //document.body.dispatchEvent(recolorEvent);
 
-    /*let descendants = Array.prototype.slice.call(
+    let descendants = Array.prototype.slice.call(
         document.body.querySelectorAll("*")
     );
     descendants.forEach(function(descendant) {
         descendant.dispatchEvent(recolorEvent);
-    });*/
+    });
 };
 
 export {
