@@ -59,7 +59,7 @@ const TWProjectMetaFetcherHOC = function (WrappedComponent) {
         }
         componentDidUpdate() {
             // project title resetting is handled in titled-hoc.jsx
-            if (this.props.vm.runtime.renderer.setPrivateSkinAccess)
+            if (this.props.vm.runtime.renderer?.setPrivateSkinAccess)
                 this.props.vm.runtime.renderer.setPrivateSkinAccess(true);
             this.props.onSetAuthor('', '');
             this.props.onSetDescription('', '');
@@ -113,6 +113,7 @@ const TWProjectMetaFetcherHOC = function (WrappedComponent) {
                             false,
                             authorName,
                             new Date(rawData.lastUpdate),
+                            new Date(rawData.date),
                             rawData.lastUpdate !== rawData.date
                         );
 
@@ -140,7 +141,7 @@ const TWProjectMetaFetcherHOC = function (WrappedComponent) {
                     setIndexable(true);
                 })
                 .catch(err => {
-                    if (this.props.vm.runtime.renderer.setPrivateSkinAccess)
+                    if (this.props.vm.runtime.renderer?.setPrivateSkinAccess)
                         this.props.vm.runtime.renderer.setPrivateSkinAccess(false);
                     setIndexable(false);
                     if (`${err}`.includes('unshared')) {
@@ -193,13 +194,14 @@ const TWProjectMetaFetcherHOC = function (WrappedComponent) {
             instructions,
             credits
         })),
-        onSetExtraProjectInfo: (accepted, isRemix, remixId, tooLarge, author, releaseDate, isUpdated) => dispatch(setExtraProjectInfo({
+        onSetExtraProjectInfo: (accepted, isRemix, remixId, tooLarge, author, releaseDate, uploadDate, isUpdated) => dispatch(setExtraProjectInfo({
             accepted,
             isRemix,
             remixId,
             tooLarge,
             author,
             releaseDate,
+            uploadDate,
             isUpdated
         })),
         onSetRemixedProjectInfo: (loaded, name, author) => dispatch(setRemixedProjectInfo({
