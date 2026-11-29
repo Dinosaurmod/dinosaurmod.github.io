@@ -25,6 +25,7 @@ class CustomProcedures extends React.Component {
             'handleAddTextNumber',
             'handleAddNumber',
             'handleAddColor',
+            'handleAddEmpty',
             'handleToggleWarp',
             'handleToggleReturns',
             'handleToggleGlobal',
@@ -189,6 +190,11 @@ class CustomProcedures extends React.Component {
             this.mutationRoot.addColorExternal();
         }
     }
+    handleAddEmpty () {
+        if (this.mutationRoot) {
+            this.mutationRoot.addEmptyExternal();
+        }
+    }
     handleRemoveAllInputs () {
         function keepOnlyLabelsInProcCode(block) {
             const cleanedProcCode = block.procCode_.replace(/%./g, '').trim();
@@ -279,6 +285,7 @@ class CustomProcedures extends React.Component {
                 onAddTextNumber={this.handleAddTextNumber}
                 onAddNumber={this.handleAddNumber}
                 onAddColor={this.handleAddColor}
+                onAddEmpty={this.handleAddEmpty}
                 onCancel={this.handleCancel}
                 onOk={this.handleOk}
                 onToggleWarp={this.handleToggleWarp}

@@ -138,7 +138,7 @@ export default async function ({ addon, console }) {
     procedureDeclaration.onChangeFn = modifiedUpdateDeclarationProcCode;
     procedureDeclaration.removeFieldCallback = modifiedRemoveFieldCallback;
 
-    for (const inputFn of ["addLabelExternal", "addBooleanExternal", "addStringNumberExternal"]) {
+    for (const inputFn of ["addLabelExternal", "addBooleanExternal", "addStringNumberExternal", "addNumberExternal", "addColorExternal", "addEmptyExternal"]) {
       if (save_original) {
         originalAddFns[inputFn] = procedureDeclaration[inputFn];
       }

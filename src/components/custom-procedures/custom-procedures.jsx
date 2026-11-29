@@ -181,11 +181,13 @@ const CustomProcedures = props => {
             case "text":
                 return newTextInputIcon;
             case "number":
-                return textInputIcon;
+                return numberInputIcon;
             case "color":
                 return colorInputIcon;
             case "boolean":
                 return booleanInputIcon;
+            case "empty":
+                return textInputIcon;
             default:
                 return newTextInputIcon;
         }
@@ -204,6 +206,9 @@ const CustomProcedures = props => {
                 break;
             case "boolean":
                 props.onAddBoolean();
+                break;
+            case "empty":
+                props.onAddEmpty();
                 break;
             default:
                 props.onAddTextNumber();
@@ -263,6 +268,7 @@ const CustomProcedures = props => {
                                         <option value={"number"}>number</option>
                                         <option value={"color"}>color</option>
                                         <option value={"boolean"}>boolean</option>
+                                        <option value={"empty"}>empty</option>
                                     </select>
                                 </div>
                             </div>
@@ -609,6 +615,7 @@ CustomProcedures.propTypes = {
     onAddTextNumber: PropTypes.func.isRequired,
     onAddNumber: PropTypes.func.isRequired,
     onAddColor: PropTypes.func.isRequired,
+    onAddEmpty: PropTypes.func.isRequired,
     onCancel: PropTypes.func.isRequired,
     onOk: PropTypes.func.isRequired,
     onToggleWarp: PropTypes.func.isRequired,
