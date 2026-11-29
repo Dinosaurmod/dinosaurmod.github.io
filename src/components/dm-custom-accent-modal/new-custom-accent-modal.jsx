@@ -156,7 +156,7 @@ const getTemplateCustomAccentComponent = function (name, primaryColor, primaryCo
         onDeleteClicked={functions[3]}
         onActivated={(props, isOn, setEnabled) => {
             customAccentsArray.forEach(child => {
-                if (!!isOn) {
+                if (!isOn) {
                     if (child.name !== props.name) {
                         child.enabled = false;
                     } else {
@@ -168,10 +168,13 @@ const getTemplateCustomAccentComponent = function (name, primaryColor, primaryCo
                         setEnabled(true);
                     }
                 } else {
-                    if (child.name !== props.name) return;
-                    child.enabled = false;
-                    functions[5]();
-                    setEnabled(false);
+                    let enabledList = [];
+                    if (!!child.enabled) enabledList.push(child);
+                    if (child.name === props.name) {
+                        child.enabled = false;
+                        setEnabled(false);
+                    }
+                    if (enabledList.length === 0) functions[5]();
                 }
             });
         }}
@@ -424,7 +427,7 @@ const CustomAccentModalComponent = function (props) {
                             <input
                                 type={"checkbox"}
                                 name={"enableInput"}
-                                defaultChecked={isEditing ? existingAccentProps.enabled : false}
+                                defaultChecked={false}
                             />
                         </React.Fragment>
                     </Box>

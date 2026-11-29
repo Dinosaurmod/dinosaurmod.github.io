@@ -33,7 +33,6 @@ class CustomAccentModal extends React.Component {
     }
 
     activateAccent (accentData) {
-        console.log(accentData)
         persistAccentCustom({
             primaryColor: accentData.primaryColor,
             primaryColorDark: accentData.primaryColorDark
