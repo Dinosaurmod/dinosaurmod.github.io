@@ -58,8 +58,15 @@ Header.propTypes = {
 };
 
 const CustomAccentComponent = props => {
-    const [isEnabled, setEnabled] = useState(props.initialEnabled ?? false);
     let customAccentsArray;
+    let otherInitialEnabled;
+    customAccentsArray = JSON.parse(localStorage.getItem(CUSTOM_ACCENTS_KEY) ?? "[]") ?? [];
+    customAccentsArray.forEach(child => {
+        if (child.name !== props.name) return;
+        otherInitialEnabled = child.enabled;
+    });
+
+    const [isEnabled, setEnabled] = useState(props.initialEnabled ?? otherInitialEnabled ?? false);
 
     useEffect(() => {
         customAccentsArray = JSON.parse(localStorage.getItem(CUSTOM_ACCENTS_KEY) ?? "[]") ?? [];
@@ -162,9 +169,15 @@ const getTemplateCustomAccentComponent = function (name, primaryColor, primaryCo
                 if (child.enabled === true && child.name !== props.name) enabledList.push(child);
                 child.enabled = false;
                 if (child.name === props.name) {
-                    child.enabled = !isOn;
+                    child.enabled = !Boolean(isOn);
                     chosenChild = child;
                 }
+            });
+            functions[6]((prev) => {
+                prev.forEach(child => {
+                    if (child.props.name === props.name) return;
+                    child.props.initialEnabled = false;
+                });
             });
             if (!!chosenChild.enabled) {
                 functions[4]({
@@ -218,7 +231,7 @@ const CustomAccentModalComponent = function (props) {
                     child.colors.primary,
                     child.colors.primaryDark,
                     child.enabled,
-                    [setExistingAccentProps, setIsNewAccUIOpen, setEditing, removeFromUIwithName, props.onActivated, props.onDeactivated],
+                    [setExistingAccentProps, setIsNewAccUIOpen, setEditing, removeFromUIwithName, props.onActivated, props.onDeactivated, setCustomAccentComponents],
                     customAccentsArray,
                     setCustomAccentsArray
                 ),
@@ -240,7 +253,7 @@ const CustomAccentModalComponent = function (props) {
                         child.colors.primary,
                         child.colors.primaryDark,
                         child.enabled,
-                        [setExistingAccentProps, setIsNewAccUIOpen, setEditing, removeFromUIwithName, props.onActivated, props.onDeactivated],
+                        [setExistingAccentProps, setIsNewAccUIOpen, setEditing, removeFromUIwithName, props.onActivated, props.onDeactivated, setCustomAccentComponents],
                         customAccentsArray,
                         setCustomAccentsArray
                     )
@@ -357,7 +370,7 @@ const CustomAccentModalComponent = function (props) {
                                     formJson.colorInput,
                                     formJson.colorInput2,
                                     formJson.enableInput,
-                                    [setExistingAccentProps, setIsNewAccUIOpen, setEditing, removeFromUIwithName, props.onActivated, props.onDeactivated],
+                                    [setExistingAccentProps, setIsNewAccUIOpen, setEditing, removeFromUIwithName, props.onActivated, props.onDeactivated, setCustomAccentComponents],
                                     customAccentsArray,
                                     setCustomAccentsArray
                                 ),
@@ -373,7 +386,7 @@ const CustomAccentModalComponent = function (props) {
                                     formJson.colorInput,
                                     formJson.colorInput2,
                                     formJson.enableInput,
-                                    [setExistingAccentProps, setIsNewAccUIOpen, setEditing, removeFromUIwithName, props.onActivated, props.onDeactivated],
+                                    [setExistingAccentProps, setIsNewAccUIOpen, setEditing, removeFromUIwithName, props.onActivated, props.onDeactivated, setCustomAccentComponents],
                                     customAccentsArray,
                                     setCustomAccentsArray
                                 ),
