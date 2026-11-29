@@ -169,13 +169,26 @@ const getTemplateCustomAccentComponent = function (name, primaryColor, primaryCo
     />);
 }
 
+const setRef = function (ref, value) {
+    let previousValue = ref.current;
+    if (typeof value === 'function') {
+        ref.current = value(previousValue);
+    } else {
+        ref.current = value;
+    }
+};
+
 const CustomAccentModalComponent = function (props) {
     const [customAccentComponents, setCustomAccentComponents] = useState([]);
     const [customAccentsArray, setCustomAccentsArray] = useState(JSON.parse(localStorage.getItem(CUSTOM_ACCENTS_KEY) ?? "[]") ?? []);
-    const [currentAccent, setCurrentAccent] = useState(localStorage.getItem(SELECTED_CUSTOM_ACCENT_KEY) ?? null);
     const [isNewAccUIOpen, setIsNewAccUIOpen] = useState(false);
-    const [isEditing, setEditing] = useState(false);
-    const [existingAccentProps, setExistingAccentProps] = useState(emptyAccentTemplate);
+
+    const currentAccent = useRef(localStorage.getItem(SELECTED_CUSTOM_ACCENT_KEY) ?? null);
+    const isEditing = useRef(false);
+    const existingAccentProps = useRef(emptyAccentTemplate);
+    const setCurrentAccent = (value) => {setRef(currentAccent, value)};
+    const setEditing = (value) => {setRef(isEditing, value)};
+    const setExistingAccentProps = (value) => {setRef(existingAccentProps, value)};
     const hasMounted = useRef(true);
 
     function addToUI(node, accent) {
