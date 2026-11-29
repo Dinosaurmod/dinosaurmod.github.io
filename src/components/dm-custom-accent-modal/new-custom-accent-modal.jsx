@@ -78,7 +78,7 @@ const CustomAccentComponent = props => {
                 justifyContent: 'space-between',
                 alignItems: 'center',
             }}
-            onClick={() => {props.onActivated(props, isEnabled)}}
+            onClick={() => {props.onActivated(props)}}
         >
             <div style={{
                 display: 'flex',
@@ -103,7 +103,7 @@ const CustomAccentComponent = props => {
                 <div
                     className={classNames(styles.iconButton)}
                     type={"edit"}
-                    onClick={() => {props.onEditClicked(props)}}
+                    onClick={() => {props.onEditClicked(props, isEnabled)}}
                 >
                     <img
                         src={editIcon}
@@ -145,8 +145,8 @@ const getTemplateCustomAccentComponent = function (name, primaryColor, primaryCo
         onEditClicked={(props, isOn) => {
             functions[0](
                 SavedAccentTemplate(props.name, {
-                    primary: props.primaryColor,
-                    primaryDark: props.primaryColorDark,
+                    primaryColor: props.primaryColor,
+                    primaryColorDark: props.primaryColorDark,
                 }, isOn)
             );
             functions[1](true);
@@ -166,7 +166,10 @@ const getTemplateCustomAccentComponent = function (name, primaryColor, primaryCo
                         child.enabled = false;
                     } else {
                         child.enabled = true;
-                        functions[4](child);
+                        functions[4]({
+                            primaryColor: props.primaryColor
+                            primaryColorDark: props.primaryColorDark
+                        });
                     }
                 } else {
                     if (child.name !== props.name) return;
@@ -342,8 +345,8 @@ const CustomAccentModalComponent = function (props) {
                                     customAccentsArray
                                 ),
                                 SavedAccentTemplate(formJson.nameInput, {
-                                    primary: formJson.colorInput,
-                                    primaryDark: formJson.colorInput2,
+                                    primaryColor: formJson.colorInput,
+                                    primaryColorDark: formJson.colorInput2,
                                 }, formJson.enableInput)
                             );
                         } else {
@@ -357,8 +360,8 @@ const CustomAccentModalComponent = function (props) {
                                     customAccentsArray
                                 ),
                                 SavedAccentTemplate(formJson.nameInput, {
-                                    primary: formJson.colorInput,
-                                    primaryDark: formJson.colorInput2,
+                                    primaryColor: formJson.colorInput,
+                                    primaryColorDark: formJson.colorInput2,
                                 }, formJson.enableInput)
                             );
                         }
