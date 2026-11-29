@@ -403,7 +403,7 @@ const GUIComponent = props => {
                 {settingsModalVisible && <TWSettingsModal />}
                 {customExtensionModalVisible && <TWCustomExtensionModal />}
                 {fontsModalVisible && <TWFontsModal />}
-                {/*customAccentModalVisible && <DMCustomAccentModal />*/}
+                {customAccentModalVisible && <DMCustomAccentModal />}
             </React.Fragment>
         );
 

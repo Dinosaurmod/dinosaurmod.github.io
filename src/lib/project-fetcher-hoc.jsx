@@ -1,13 +1,12 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import { intlShape, injectIntl } from 'react-intl';
-import bindAll from 'lodash.bindall';
-import { connect } from 'react-redux';
-import JSZip from 'jszip';
+import React from "react";
+import PropTypes from "prop-types";
+import { intlShape, injectIntl } from "react-intl";
+import bindAll from "lodash.bindall";
+import { connect } from "react-redux";
+import JSZip from "jszip";
+import { protobufToJson } from "pmp-protobuf";
 
-import { protobufToJson } from 'pmp-protobuf'
-
-import { setProjectUnchanged } from '../reducers/project-changed';
+import { setProjectUnchanged } from "../reducers/project-changed";
 import {
     LoadingStates,
     getIsCreatingNew,
@@ -16,49 +15,16 @@ import {
     getIsShowingProject,
     onFetchedProjectData,
     projectError,
-    setProjectId
-} from '../reducers/project-state';
-import {
-    activateTab,
-    BLOCKS_TAB_INDEX
-} from '../reducers/editor-tab';
+    setProjectId,
+} from "../reducers/project-state";
+import { activateTab, BLOCKS_TAB_INDEX } from "../reducers/editor-tab";
 
-import log from './log';
-import storage from './storage';
+import log from "./log";
+import storage from "./storage";
 
-import { MISSING_PROJECT_ID } from './tw-missing-project';
-import VM from 'scratch-vm';
-import * as progressMonitor from '../components/loader/tw-progress-monitor';
-
-// TW: Temporary hack for project tokens
-const fetchProjectToken = projectId => {
-    if (projectId === '0') {
-        return Promise.resolve(null);
-    }
-    // Parse ?token=abcdef
-    const searchParams = new URLSearchParams(location.search);
-    if (searchParams.has('token')) {
-        return Promise.resolve(searchParams.get('token'));
-    }
-    // Parse #1?token=abcdef
-    const hashParams = new URLSearchParams(location.hash.split('?')[1]);
-    if (hashParams.has('token')) {
-        return Promise.resolve(hashParams.get('token'));
-    }
-    return fetch(`https://projects.penguinmod.com/api/v1/projects/getproject?projectID=${projectId}&requestType=metadata`)
-        .then(r => {
-            if (!r.ok) return null;
-            return r.json();
-        })
-        .then(dataOrNull => {
-            const token = dataOrNull ? dataOrNull.id : null;
-            return token;
-        })
-        .catch(err => {
-            log.error(err);
-            return null;
-        });
-};
+import { MISSING_PROJECT_ID } from "./tw-missing-project";
+import VM from "scratch-vm";
+import * as progressMonitor from "../components/loader/tw-progress-monitor";
 
 /* Higher Order Component to provide behavior for loading projects by id. If
  * there's no id, the default project is loaded.
@@ -69,9 +35,7 @@ const ProjectFetcherHOC = function (WrappedComponent) {
     class ProjectFetcherComponent extends React.Component {
         constructor(props) {
             super(props);
-            bindAll(this, [
-                'fetchProject'
-            ]);
+            bindAll(this, ["fetchProject"]);
             storage.setProjectHost(props.projectHost);
             storage.setProjectToken(props.projectToken);
             storage.setAssetHost(props.assetHost);
@@ -81,9 +45,9 @@ const ProjectFetcherHOC = function (WrappedComponent) {
             // Either way, we now know what the initial projectId should be, so
             // set it in the redux store.
             if (
-                props.projectId !== '' &&
+                props.projectId !== "" &&
                 props.projectId !== null &&
-                typeof props.projectId !== 'undefined'
+                typeof props.projectId !== "undefined"
             ) {
                 this.props.setProjectId(props.projectId.toString());
             }
@@ -99,15 +63,22 @@ const ProjectFetcherHOC = function (WrappedComponent) {
                 storage.setAssetHost(this.props.assetHost);
             }
             if (this.props.isFetchingWithId && !prevProps.isFetchingWithId) {
-                this.fetchProject(this.props.reduxProjectId, this.props.loadingState);
+                this.fetchProject(
+                    this.props.reduxProjectId,
+                    this.props.loadingState,
+                );
             }
             if (this.props.isShowingProject && !prevProps.isShowingProject) {
                 this.props.onProjectUnchanged();
             }
-            if (this.props.isShowingProject && (prevProps.isLoadingProject || prevProps.isCreatingNew)) {
+            if (
+                this.props.isShowingProject &&
+                (prevProps.isLoadingProject || prevProps.isCreatingNew)
+            ) {
                 this.props.onActivateTab(BLOCKS_TAB_INDEX);
             }
         }
+
         fetchProject(projectId, loadingState) {
             // tw: clear and stop the VM before fetching
             // these will also happen later after the project is fetched, but fetching may take a while and
@@ -115,99 +86,99 @@ const ProjectFetcherHOC = function (WrappedComponent) {
             this.props.vm.clear();
             this.props.vm.stop();
 
+            // pm: clear url params when fetching if the project ID is 'default'
+            if (
+                loadingState === "FETCHING_NEW_DEFAULT" &&
+                (projectId == 0 || projectId === null)
+            ) {
+                this.props.vm.setFramerate(30);
+                this.props.vm.setRuntimeOptions({
+                    disableDirectionClamping: false,
+                    dangerousOptimizations: false,
+                    disableOffscreenRendering: false,
+                    fencing: true,
+                    maxClones: 300,
+                    miscLimits: true,
+                });
+            }
             let assetPromise;
             // In case running in node...
-            let projectUrl = typeof URLSearchParams === 'undefined' ?
-                null :
-                new URLSearchParams(location.search).get('project_url');
+            let projectUrl =
+                typeof URLSearchParams === "undefined"
+                    ? null
+                    : new URLSearchParams(location.search).get("project_url");
             if (projectUrl) {
-                if (!projectUrl.startsWith('http:') && !projectUrl.startsWith('https:')) {
+                if (
+                    !projectUrl.startsWith("http:") &&
+                    !projectUrl.startsWith("https:")
+                ) {
                     projectUrl = `https://${projectUrl}`;
                 }
-                assetPromise = progressMonitor.fetchWithProgress(projectUrl)
-                    .then(r => {
-                        if (this.props.vm.runtime.renderer?.setPrivateSkinAccess)
-                            this.props.vm.runtime.renderer.setPrivateSkinAccess(false);
+
+                assetPromise = progressMonitor
+                    .fetchWithProgress(projectUrl)
+                    .then((r) => {
+                        if (
+                            this.props.vm.runtime.renderer?.setPrivateSkinAccess
+                        )
+                            this.props.vm.runtime.renderer.setPrivateSkinAccess(
+                                false,
+                            );
                         if (!r.ok) {
-                            throw new Error(`Request returned status ${r.status}`);
+                            throw new Error(
+                                `Request returned status ${r.status}`,
+                            );
                         }
                         return r.arrayBuffer();
                     })
-                    .then(buffer => ({ data: buffer }));
+                    .then((buffer) => ({ data: buffer }));
             } else {
                 // patch for default project
-                if (projectId === '0') {
+                if (projectId === "0") {
                     storage.setProjectToken(projectId);
-                    assetPromise = storage.load(storage.AssetType.Project, projectId, storage.DataFormat.JSON);
+                    assetPromise = storage.load(
+                        storage.AssetType.Project,
+                        projectId,
+                        storage.DataFormat.JSON,
+                    );
                 } else {
-                    projectUrl = `https://projects.penguinmod.com/api/v1/projects/getprojectwrapper?safe=true&projectId=${projectId}`
-                    assetPromise = progressMonitor.fetchWithProgress(projectUrl)
-                        .then(async r => {
-                            if (this.props.vm.runtime.renderer?.setPrivateSkinAccess)
-                                this.props.vm.runtime.renderer.setPrivateSkinAccess(false);
-                            if (!r.ok) {
-                                throw new Error(`Request returned status ${r.status}`);
-                            }
-                            const project = await r.json();
-
-                            const json = protobufToJson(new Uint8Array(project.project.data));
-
-                            // now get the assets
-                            let zip = new JSZip();
-                            zip.file("project.json", JSON.stringify(json));
-
-                            for (const asset of project.assets) {
-                                zip.file(asset.id, new Uint8Array(asset.buffer.data).buffer);
-                            }
-
-                            const arrayBuffer = await zip.generateAsync({ type: "arraybuffer" });
-
-                            return arrayBuffer
-                        })
-                        .then(buffer => ({ data: buffer }))
-                        .catch(error => {
-                            console.log(error)
-                        })
+                    assetPromise = storage.load(
+                        storage.AssetType.Project,
+                        projectId,
+                        storage.DataFormat.JSON,
+                    );
+                    storage.setProjectID(projectId);
                 }
             }
 
             return assetPromise
-                .then(projectAsset => {
-                    // tw: If the project data appears to be HTML, then the result is probably an nginx 404 page,
+                .then((projectAsset) => {
+                    console.log(`project asset: ${projectAsset}`);
+
+                    // pm: If the project data is missing, it *probably* doesn't exist
+                    // (barring some bad internet connection, which I don't feel like accounting for),
                     // and the "missing project" project should be loaded instead.
-                    // See: https://projects.scratch.mit.edu/9999999999999999999999
-                    if (projectAsset && projectAsset.data) {
-                        const firstChar = projectAsset.data[0];
-                        if (firstChar === '<' || firstChar === '<'.charCodeAt(0)) {
-                            return storage.load(storage.AssetType.Project, MISSING_PROJECT_ID, storage.DataFormat.JSON);
-                        }
+                    // TODO: have the server send an explicit "this doesn't exist"
+                    if (!projectAsset) {
+                        return storage.load(
+                            storage.AssetType.Project,
+                            MISSING_PROJECT_ID,
+                            storage.DataFormat.JSON,
+                        );
                     }
                     return projectAsset;
                 })
-                .then(projectAsset => {
+                .then((projectAsset) => {
                     if (projectAsset) {
-                        this.props.onFetchedProjectData(projectAsset.data, loadingState);
+                        this.props.onFetchedProjectData(
+                            projectAsset.data,
+                            loadingState,
+                        );
                     } else {
-                        // pm: Failed to grab data, use the "fetch" API as a backup
-                        // we shouldnt be interrupted by the fetch replacement in tw-progress-monitor
-                        // as it uses projects.scratch.mit.edu still
-                        fetch(projectUrl).then(res => {
-                            if (!res.ok) {
-                                // Treat failure to load as an error
-                                // Throw to be caught by catch later on
-                                throw new Error('Could not find project; ' + projectUrl);
-                            }
-                            res.arrayBuffer().then(data => {
-                                this.props.onFetchedProjectData(data, loadingState);
-                            }).catch(err => {
-                                throw new Error('ArrayBuffer conversion failed; ' + err);
-                            })
-                        }).catch(err => {
-                            throw new Error('Could not find project; ' + err);
-                        })
+                        throw new Error("Failed to load project.");
                     }
                 })
-                .catch(err => {
+                .catch((err) => {
                     this.props.onError(err);
                     log.error(err);
                 });
@@ -255,9 +226,12 @@ const ProjectFetcherHOC = function (WrappedComponent) {
         projectHost: PropTypes.string,
         projectToken: PropTypes.string,
         projectId: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
-        reduxProjectId: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+        reduxProjectId: PropTypes.oneOfType([
+            PropTypes.string,
+            PropTypes.number,
+        ]),
         setProjectId: PropTypes.func,
-        vm: PropTypes.instanceOf(VM)
+        vm: PropTypes.instanceOf(VM),
     };
     ProjectFetcherComponent.defaultProps = {
         assetHost:
@@ -266,34 +240,42 @@ const ProjectFetcherHOC = function (WrappedComponent) {
             "https://projects.penguinmod.com/api/v1/projects/getProject?requestType=protobuf&projectID",
     };
 
-    const mapStateToProps = state => ({
-        isCreatingNew: getIsCreatingNew(state.scratchGui.projectState.loadingState),
-        isFetchingWithId: getIsFetchingWithId(state.scratchGui.projectState.loadingState),
-        isLoadingProject: getIsLoading(state.scratchGui.projectState.loadingState),
-        isShowingProject: getIsShowingProject(state.scratchGui.projectState.loadingState),
+    const mapStateToProps = (state) => ({
+        isCreatingNew: getIsCreatingNew(
+            state.scratchGui.projectState.loadingState,
+        ),
+        isFetchingWithId: getIsFetchingWithId(
+            state.scratchGui.projectState.loadingState,
+        ),
+        isLoadingProject: getIsLoading(
+            state.scratchGui.projectState.loadingState,
+        ),
+        isShowingProject: getIsShowingProject(
+            state.scratchGui.projectState.loadingState,
+        ),
         loadingState: state.scratchGui.projectState.loadingState,
         reduxProjectId: state.scratchGui.projectState.projectId,
-        vm: state.scratchGui.vm
+        vm: state.scratchGui.vm,
     });
-    const mapDispatchToProps = dispatch => ({
-        onActivateTab: tab => dispatch(activateTab(tab)),
-        onError: error => dispatch(projectError(error)),
-        onFetchedProjectData: (projectData, loadingState) =>
-            dispatch(onFetchedProjectData(projectData, loadingState)),
-        setProjectId: projectId => dispatch(setProjectId(projectId)),
-        onProjectUnchanged: () => dispatch(setProjectUnchanged())
+    const mapDispatchToProps = (dispatch) => ({
+        onActivateTab: (tab) => dispatch(activateTab(tab)),
+        onError: (error) => dispatch(projectError(error)),
+        onFetchedProjectData: (projectData, loadingState) => {
+            dispatch(onFetchedProjectData(projectData, loadingState));
+        },
+        setProjectId: (projectId) => dispatch(setProjectId(projectId)),
+        onProjectUnchanged: () => dispatch(setProjectUnchanged()),
     });
     // Allow incoming props to override redux-provided props. Used to mock in tests.
-    const mergeProps = (stateProps, dispatchProps, ownProps) => Object.assign(
-        {}, stateProps, dispatchProps, ownProps
+    const mergeProps = (stateProps, dispatchProps, ownProps) =>
+        Object.assign({}, stateProps, dispatchProps, ownProps);
+    return injectIntl(
+        connect(
+            mapStateToProps,
+            mapDispatchToProps,
+            mergeProps,
+        )(ProjectFetcherComponent),
     );
-    return injectIntl(connect(
-        mapStateToProps,
-        mapDispatchToProps,
-        mergeProps
-    )(ProjectFetcherComponent));
 };
 
-export {
-    ProjectFetcherHOC as default
-};
+export { ProjectFetcherHOC as default };
