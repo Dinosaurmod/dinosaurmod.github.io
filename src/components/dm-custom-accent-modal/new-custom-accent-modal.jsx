@@ -125,7 +125,7 @@ const getTemplateCustomAccentComponent = function (name, primaryColor, primaryCo
         name={name}
         primaryColor={primaryColor}
         primaryColorDark={primaryColorDark}
-        {/*initialEnabled={enabled}*/}
+        /*initialEnabled={enabled}*/
         onEditClicked={(props, isOn) => {
             functions[0](
                 SavedAccentTemplate(props.name, {
