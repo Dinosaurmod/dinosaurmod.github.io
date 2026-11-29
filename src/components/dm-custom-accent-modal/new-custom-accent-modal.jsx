@@ -90,7 +90,7 @@ const CustomAccentComponent = props => (
             <div
                 className={classNames(styles.iconButton)}
                 type={"edit"}
-                onClick={() => {props.onEditClicked(props, isEnabled)}}
+                onClick={() => {props.onEditClicked(props)}}
             >
                 <img
                     src={editIcon}
@@ -100,7 +100,7 @@ const CustomAccentComponent = props => (
             <div
                 className={classNames(styles.iconButton)}
                 type={"delete"}
-                onClick={() => {props.onDeleteClicked(props.name)}}
+                onClick={() => {props.onDeleteClicked(props.name, true)}}
             >
                 <img
                     src={deleteIcon}
