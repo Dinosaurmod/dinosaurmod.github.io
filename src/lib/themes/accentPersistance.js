@@ -96,12 +96,12 @@ const persistAccentCustom = colors => {
 
     document.body.dispatchEvent(recolorEvent);
 
-    let descendants = Array.prototype.slice.call(
+    /*let descendants = Array.prototype.slice.call(
         document.body.querySelectorAll("*")
     );
     descendants.forEach(function(descendant) {
         descendant.dispatchEvent(recolorEvent);
-    });
+    });*/
 };
 
 export {
