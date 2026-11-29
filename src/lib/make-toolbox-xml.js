@@ -1084,7 +1084,13 @@ const sensing = function (isInitialSetup, isStage, targetId) {
                 </shadow>
             </value>
         </block>
-        <block id="since" type="sensing_since"/>
+        <block id="since" type="sensing_since">
+            <value name="year">
+                <shadow type="math_number">
+                    <field name="NUM">2000</field>
+                </shadow>
+            </value>
+        </block>
         ${blockSeparator}
         <block type="sensing_mobile"></block>
         <block type="sensing_fingerdown">
