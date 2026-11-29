@@ -94,12 +94,10 @@ const persistAccentCustom = colors => {
 
     window.Recolor = {primary: getComputedStyle(document.body).getPropertyValue('--motion-primary')}
 
-    queueMicrotask(() => {
-        document.body.dispatchEvent(new CustomEvent("RecolorEvent", {
-            detail: recolorEvent.detail,
-            bubbles: false
-        }));
-    });
+    document.body.dispatchEvent(new CustomEvent("RecolorEvent", {
+        detail: recolorEvent.detail,
+        bubbles: false
+    }));
 
     let descendants = Array.prototype.slice.call(
         document.body.querySelectorAll("*")

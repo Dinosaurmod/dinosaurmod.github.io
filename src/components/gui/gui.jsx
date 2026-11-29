@@ -377,27 +377,29 @@ const GUIComponent = props => {
 
         document.body.addEventListener("RecolorEvent", handleRecolor);
 
+        let CUSTOM_ACCENTS_ARRAY = JSON.parse(localStorage.getItem(CUSTOM_ACCENTS_KEY) ?? "[]") ?? [];
+
+        CUSTOM_ACCENTS_ARRAY.forEach(accentData => {
+            if (accentData.enabled === true) {
+                persistAccentCustom({
+                    primaryColor: accentData.colors.primary,
+                    primaryColorDark: accentData.colors.primaryDark
+                });
+
+                localStorage.setItem(SELECTED_CUSTOM_ACCENT_KEY, accentData.name);
+            }
+
+            if (accentData.enabled === null || accentData.enabled === undefined) {
+                accentData.enabled = false;
+            }
+        });
+
+        localStorage.setItem(CUSTOM_ACCENTS_KEY, JSON.stringify(CUSTOM_ACCENTS_ARRAY));
+
         return () => {
             document.body.removeEventListener("RecolorEvent", handleRecolor);
         };
     }, []);
-
-    let CUSTOM_ACCENTS_ARRAY = JSON.parse(localStorage.getItem(CUSTOM_ACCENTS_KEY) ?? "[]") ?? [];
-    
-    CUSTOM_ACCENTS_ARRAY.forEach(accentData => {
-        if (accentData.enabled === true) {
-            persistAccentCustom({
-                primaryColor: accentData.colors.primary,
-                primaryColorDark: accentData.colors.primaryDark
-            })
-            localStorage.setItem(SELECTED_CUSTOM_ACCENT_KEY, accentData.name)
-        }
-        if (accentData.enabled === null || accentData.enabled === undefined) {
-            accentData.enabled = false;
-        }
-    });
-
-    localStorage.setItem(CUSTOM_ACCENTS_KEY, JSON.stringify(CUSTOM_ACCENTS_ARRAY));
 
     const minWidth = layout.fullSizeMinWidth + Math.max(0, customStageSize.width - layout.referenceWidth);
     return (<MediaQuery minWidth={minWidth}>{isFullSize => {
