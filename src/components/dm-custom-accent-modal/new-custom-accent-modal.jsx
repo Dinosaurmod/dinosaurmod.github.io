@@ -246,7 +246,7 @@ const CustomAccentModalComponent = function (props) {
             hasMounted.current = false;
             return;
         }
-        localStorage.setItem(SELECTED_CUSTOM_ACCENT_KEY, JSON.stringify(currentAccent));
+        localStorage.setItem(SELECTED_CUSTOM_ACCENT_KEY, currentAccent);
     }, [currentAccent]);
 
     return (
