@@ -145,6 +145,8 @@ CustomAccentComponent.propTypes = {
 };
 
 const getTemplateCustomAccentComponent = function (name, primaryColor, primaryColorDark, enabled, functions, customAccentsArray, setCustomAccentsArray) {
+    let enabledList = [];
+
     return (<CustomAccentComponent
         name={name}
         primaryColor={primaryColor}
@@ -163,7 +165,6 @@ const getTemplateCustomAccentComponent = function (name, primaryColor, primaryCo
         onDeleteClicked={functions[3]}
         onActivated={(props, isOn, setEnabled) => {
             let newAccentArray = customAccentsArray;
-            let enabledList = [];
             let chosenChild;
             newAccentArray.forEach(child => {
                 if (child.enabled === true && child.name !== props.name) enabledList.push(child);
@@ -186,6 +187,7 @@ const getTemplateCustomAccentComponent = function (name, primaryColor, primaryCo
                 });
                 setEnabled(true);
             } else {
+                console.log(enabledList) //debug
                 if (enabledList.length === 0) {
                     functions[5]();
                 }

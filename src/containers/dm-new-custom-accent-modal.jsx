@@ -29,7 +29,7 @@ class CustomAccentModal extends React.Component {
             localStorage.getItem(this.CUSTOM_ACCENTS_KEY) === "undefined"
         ) localStorage.setItem(this.CUSTOM_ACCENTS_KEY, JSON.stringify([]));
 
-        const ShowOpenFilePicker = getShowOpenFilePicker();
+        this.showOpenFilePicker = getShowOpenFilePicker();
     }
 
     activateAccent (accentData) {
@@ -68,7 +68,7 @@ class CustomAccentModal extends React.Component {
         };
 
         async function getFile() {
-            const [fileHandle] = await ShowOpenFilePicker(pickerOpts);
+            const [fileHandle] = await this.showOpenFilePicker(pickerOpts);
             return await fileHandle.getFile();
         }
         
