@@ -1,7 +1,7 @@
 // i'm remaking the code of the custom accent modal since it's not coded very well
 import { defineMessages, FormattedMessage, intlShape, injectIntl } from 'react-intl';
 import PropTypes from 'prop-types';
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import classNames from 'classnames';
 import bindAll from 'lodash.bindall';
 import Box from '../box/box.jsx';
@@ -15,7 +15,7 @@ import editIcon from './edit.svg';
 import deleteIcon from './delete.svg';
 
 import {isUnsupported} from './unsupported-browsers.js';
-import SavedAccentTemplate, {CUSTOM_ACCENTS_KEY} from './saved-accent-template.js';
+import SavedAccentTemplate, {CUSTOM_ACCENTS_KEY, emptyAccentTemplate} from './saved-accent-template.js';
 import {hasChromium157FilePickerBug} from '../../lib/tw-file-system-access';
 
 /* eslint-disable react/no-multi-comp */
@@ -58,17 +58,27 @@ Header.propTypes = {
 };
 
 const CustomAccentComponent = props => {
+    const [isEnabled, setEnabled] = useState(props.initialEnabled ?? false);
+
+    useEffect(() => {
+        props.customAccentsArray.forEach(child => {
+            if (child.name !== props.name) return;
+            setEnabled(child.enabled);
+        });
+        return;
+    }, [props.customAccentsArray]);
+    
     return (
         <div
             className={classNames(styles.divStretchy, 
-                /*!!isEnabled ? styles.enabledAccent : */styles.changeOnHover
+                !!isEnabled ? styles.enabledAccent : styles.changeOnHover
             )}
             style={{
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
             }}
-            onClick={}
+            onClick={() => {props.onActivated(props, isEnabled)}}
         >
             <div style={{
                 display: 'flex',
@@ -93,7 +103,7 @@ const CustomAccentComponent = props => {
                 <div
                     className={classNames(styles.iconButton)}
                     type={"edit"}
-                    onClick={props.onEditClicked}
+                    onClick={() => {props.onEditClicked(props)}}
                 >
                     <img
                         src={editIcon}
@@ -103,7 +113,7 @@ const CustomAccentComponent = props => {
                 <div
                     className={classNames(styles.iconButton)}
                     type={"delete"}
-                    onClick={props.onDeleteClicked}
+                    onClick={() => {props.onDeleteClicked(props.name)}}
                 >
                     <img
                         src={deleteIcon}
@@ -119,19 +129,108 @@ CustomAccentComponent.propTypes = {
     name: PropTypes.string,
     primaryColor: PropTypes.string,
     primaryColorDark: PropTypes.string,
+    initialEnabled: PropTypes.bool,
     onEditClicked: PropTypes.func.isRequired,
     onDeleteClicked: PropTypes.func.isRequired,
     onActivated: PropTypes.func.isRequired,
+    customAccentsArray: PropTypes.array.isRequired
 };
 
+const getTemplateCustomAccentComponent = function (name, primaryColor, primaryColorDark, enabled, functions, customAccentsArray) {
+    return (<CustomAccentComponent
+        name={name}
+        primaryColor={primaryColor}
+        primaryColorDark={primaryColorDark}
+        initialEnabled={enabled}
+        onEditClicked={(props, isOn) => {
+            functions[0](
+                SavedAccentTemplate(props.name, {
+                    primary: props.primaryColor,
+                    primaryDark: props.primaryColorDark,
+                }, isOn)
+            );
+            functions[1](true);
+            functions[2](true);
+        }}
+        onDeleteClicked={functions[3]}
+        onActivated={(props) => {
+            let isOn = false;
+            customAccentsArray.forEach(child => {
+                if (child.name !== props.name) return;
+                isOn = child.enabled;
+            });
+
+            customAccentsArray.forEach(child => {
+                if (!!isOn) {
+                    if (child.name !== props.name) {
+                        child.enabled = false;
+                    } else {
+                        child.enabled = true;
+                        functions[4](child);
+                    }
+                } else {
+                    if (child.name !== props.name) return;
+                    child.enabled = false;
+                    functions[5]();
+                }
+            });
+        }}
+        customAccentsArray={customAccentsArray}
+    />);
+}
+
 const CustomAccentModalComponent = function (props) {
-    const [customAccentComponents, setCustomAccentComponents] = useState(false);
+    const [customAccentComponents, setCustomAccentComponents] = useState([]);
+    const [customAccentsArray, setCustomAccentsArray] = useState(JSON.parse(localStorage.getItem(CUSTOM_ACCENTS_KEY) ?? []));
     const [isNewAccUIOpen, setIsNewAccUIOpen] = useState(false);
     const [isEditing, setEditing] = useState(false);
+    const [existingAccentProps, setExistingAccentProps] = useState(emptyAccentTemplate);
+    const hasMounted = useRef(true);
+
+    function addToUI(node, accent) {
+        setCustomAccentComponents((prev) => [...prev, node]);
+        if (accent) setCustomAccentsArray((prev) => [...prev, accent]);
+    }
+
+    function removeFromUIwithName(name, includeAccent = true) {
+        setCustomAccentComponents((prev) =>
+            prev.filter((child) => child.props.name !== name)
+        );
+        if (!!includeAccent) {
+            setCustomAccentsArray((prev) =>
+                prev.filter((child) => child.name !== name)
+            );
+        };
+    }
 
     function reloadComponents(newSet) {
-        console.log(newSet); // temporary
+        customAccentsArray.forEach(child => {
+            removeFromUIwithName(child.name)
+        });
+        newSet.forEach(child => {
+            addToUI(
+                getTemplateCustomAccentComponent(
+                    child.nameInput,
+                    child.colors.primary,
+                    child.colors.primaryDark,
+                    child.enabled,
+                    [setExistingAccentProps, setIsNewAccUIOpen, setEditing, removeFromUIwithName, props.onActivated, props.onDeactivated],
+                    customAccentsArray
+                )
+            )
+        });
     }
+
+    useEffect(() => {
+        if (!!hasMounted.current) {
+            hasMounted.current = false;
+            customAccentsArray.forEach(child => {
+                addToUI()
+            });
+            return;
+        }
+        localStorage.setItem(CUSTOM_ACCENTS_KEY, JSON.stringify(customAccentsArray));
+    }, [customAccentsArray]);
 
     return (
         <Modal
@@ -229,7 +328,40 @@ const CustomAccentModalComponent = function (props) {
                         const formJson = Object.fromEntries(formData.entries());
 
                         setIsNewAccUIOpen(false);
-                        setEditing(false);
+                        if (isEditing === true) {
+                            setEditing(false);
+                            removeFromUIwithName(existingAccentProps.name);
+                            setExistingAccentProps(emptyAccentTemplate);
+                            addToUI(
+                                getTemplateCustomAccentComponent(
+                                    formJson.nameInput,
+                                    formJson.colorInput,
+                                    formJson.colorInput2,
+                                    formJson.enableInput,
+                                    [setExistingAccentProps, setIsNewAccUIOpen, setEditing, removeFromUIwithName, props.onActivated, props.onDeactivated],
+                                    customAccentsArray
+                                ),
+                                SavedAccentTemplate(formJson.nameInput, {
+                                    primary: formJson.colorInput,
+                                    primaryDark: formJson.colorInput2,
+                                }, formJson.enableInput)
+                            );
+                        } else {
+                            addToUI(
+                                getTemplateCustomAccentComponent(
+                                    formJson.nameInput,
+                                    formJson.colorInput,
+                                    formJson.colorInput2,
+                                    formJson.enableInput,
+                                    [setExistingAccentProps, setIsNewAccUIOpen, setEditing, removeFromUIwithName, props.onActivated, props.onDeactivated],
+                                    customAccentsArray
+                                ),
+                                SavedAccentTemplate(formJson.nameInput, {
+                                    primary: formJson.colorInput,
+                                    primaryDark: formJson.colorInput2,
+                                }, formJson.enableInput)
+                            );
+                        }
                     }}
                     className={styles.buttonsBackground}
                 >
@@ -273,13 +405,24 @@ const CustomAccentModalComponent = function (props) {
                             className={styles.accentIconOuter}
                             defaultValue={isEditing ? existingAccentProps.colors.primaryDark : ""}
                         />
+                        <React.Fragment>
+                            <Header>
+                                Automatically enable it after creation?:
+                            </Header>
+                            <input
+                                type={"checkbox"}
+                                name={"enableInput"}
+                                defaultChecked={isEditing ? existingAccentProps.enabled : false}
+                            />
+                        </React.Fragment>
                     </Box>
                     <Box className={classNames(styles.buttonRow, styles.buttonsBackground)}>
                         <button
                             className={styles.cancelButton}
                             onClick={() => {
-                                setIsNewAccUIOpen(false)
-                                setEditing(false)
+                                setIsNewAccUIOpen(false);
+                                setEditing(false);
+                                setExistingAccentProps(emptyAccentTemplate);
                             }}
                         >
                             <FormattedMessage
@@ -308,6 +451,8 @@ const CustomAccentModalComponent = function (props) {
 CustomAccentModalComponent.propTypes = {
     intl: intlShape,
     onClose: PropTypes.func,
+    onActivated: PropTypes.func.isRequired,
+    onDeactivated: PropTypes.func.isRequired,
     onExportAccents: PropTypes.func.isRequired,
     onImportAccents: PropTypes.func.isRequired,
 };

@@ -9,9 +9,21 @@ const savedAccentTemplate = (name, { primaryColor, primaryColorDark }, enabled) 
     }
 }
 
+const emptyAccentTemplate = () => {
+    return {
+        name: "",
+        colors: {
+            primary: "",
+            primaryDark: ""
+        },
+        enabled: false
+    }
+}
+
 const CUSTOM_ACCENTS_KEY = "tw:accent:customAccents";
 
 export {
     CUSTOM_ACCENTS_KEY,
-    savedAccentTemplate as default
+    savedAccentTemplate as default,
+    emptyAccentTemplate
 };

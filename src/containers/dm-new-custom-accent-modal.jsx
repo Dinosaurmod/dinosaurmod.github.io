@@ -16,11 +16,12 @@ class CustomAccentModal extends React.Component {
     constructor (props) {
         super(props);
         bindAll(this, [
+            'activateAccent',
+            'deactivateAccent',
             'handleExportAccents',
             'handleImportAccents'
         ]);
         this.props = props;
-        this.accents = 0;
         this.CUSTOM_ACCENTS_KEY = CUSTOM_ACCENTS_KEY;
 
         if (
@@ -31,6 +32,15 @@ class CustomAccentModal extends React.Component {
         const ShowOpenFilePicker = getShowOpenFilePicker();
     }
 
+    activateAccent (accentData) {
+        persistAccentCustom({
+            primaryColor: accentData.primaryColor,
+            primaryColorDark: accentData.primaryColorDark
+        })
+    }
+    deactivateAccent () {
+        this.props.onChangeTheme(this.props.theme.set(localStorage.getItem("tw:accent")))
+    }
     handleExportAccents() {
         let savedAccents = localStorage.getItem(this.CUSTOM_ACCENTS_KEY)
         let accents = JSON.parse(savedAccents) == 1 ? [] : JSON.parse(savedAccents)
@@ -72,6 +82,24 @@ class CustomAccentModal extends React.Component {
             .catch((e) => {
                 console.error(e)
             });
+    }
+    render () {
+        const {
+            /* eslint-disable no-unused-vars */
+            onClose,
+            /* eslint-enable no-unused-vars */
+            ...props
+        } = this.props;
+        return (
+            <CustomAccentModalComponent
+                onClose={this.props.onClose}
+                onActivated={this.activateAccent}
+                onDeactivated={this.deactivateAccent}
+                onExportAccents={this.handleExportAccents}
+                onImportAccents={this.handleImportAccents}
+                {...props}
+            />
+        );
     }
 }
 
