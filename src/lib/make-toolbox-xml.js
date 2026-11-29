@@ -1084,6 +1084,7 @@ const sensing = function (isInitialSetup, isStage, targetId) {
                 </shadow>
             </value>
         </block>
+        <block id="since" type="sensing_since"/>
         ${blockSeparator}
         <block type="sensing_mobile"></block>
         <block type="sensing_fingerdown">
