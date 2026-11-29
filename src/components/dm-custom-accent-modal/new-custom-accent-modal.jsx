@@ -15,7 +15,7 @@ import editIcon from './edit.svg';
 import deleteIcon from './delete.svg';
 
 import {isUnsupported} from './unsupported-browsers.js';
-import SavedAccentTemplate, {CUSTOM_ACCENTS_KEY, emptyAccentTemplate} from './saved-accent-template.js';
+import SavedAccentTemplate, {CUSTOM_ACCENTS_KEY, SELECTED_CUSTOM_ACCENT_KEY, emptyAccentTemplate} from './saved-accent-template.js';
 import {hasChromium157FilePickerBug} from '../../lib/tw-file-system-access';
 
 /* eslint-disable react/no-multi-comp */
@@ -24,7 +24,7 @@ const BufferedInput = BufferedInputHOC(Input);
 
 const messages = defineMessages({
     title: {
-        defaultMessage: 'Custom Accents (Beta)',
+        defaultMessage: 'Custom Accents',
         description: 'Title of the custom accents modal',
         id: 'dm.customAccentModal.title'
     },
@@ -142,7 +142,7 @@ const getTemplateCustomAccentComponent = function (name, primaryColor, primaryCo
             let newAccentArray = customAccentsArray;
             let isOn;
             newAccentArray.forEach(child => {
-                console.log(child)
+                // console.log(child)
                 if (child.enabled === true && child.name !== props.name) enabledList.push(child);
                 if (child.name === props.name) {
                     child.enabled = !child.enabled;
@@ -151,16 +151,17 @@ const getTemplateCustomAccentComponent = function (name, primaryColor, primaryCo
                     child.enabled = false;
                 }
             });
-            console.log(enabledList, newAccentArray, isOn) //debug
-            setCurrentAccent(isOn.name)
+            // console.log(enabledList, newAccentArray, isOn)
             if (!!isOn.enabled) {
                 functions[4]({
                     primaryColor: props.primaryColor,
                     primaryColorDark: props.primaryColorDark
                 });
+                setCurrentAccent(isOn.name);
             } else {
                 if (enabledList.length === 0) {
                     functions[5]();
+                    setCurrentAccent(null);
                 };
             }
             setCustomAccentsArray(newAccentArray);
@@ -171,7 +172,7 @@ const getTemplateCustomAccentComponent = function (name, primaryColor, primaryCo
 const CustomAccentModalComponent = function (props) {
     const [customAccentComponents, setCustomAccentComponents] = useState([]);
     const [customAccentsArray, setCustomAccentsArray] = useState(JSON.parse(localStorage.getItem(CUSTOM_ACCENTS_KEY) ?? "[]") ?? []);
-    const [currentAccent, setCurrentAccent] = useState(null);
+    const [currentAccent, setCurrentAccent] = useState(localStorage.getItem(SELECTED_CUSTOM_ACCENT_KEY) ?? null);
     const [isNewAccUIOpen, setIsNewAccUIOpen] = useState(false);
     const [isEditing, setEditing] = useState(false);
     const [existingAccentProps, setExistingAccentProps] = useState(emptyAccentTemplate);
@@ -240,6 +241,14 @@ const CustomAccentModalComponent = function (props) {
         localStorage.setItem(CUSTOM_ACCENTS_KEY, JSON.stringify(customAccentsArray));
     }, [customAccentsArray]);
 
+    useEffect(() => {
+        if (!!hasMounted.current) {
+            hasMounted.current = false;
+            return;
+        }
+        localStorage.setItem(SELECTED_CUSTOM_ACCENT_KEY, JSON.stringify(currentAccent));
+    }, [currentAccent]);
+
     return (
         <Modal
             className={styles.modalContent}
@@ -252,9 +261,9 @@ const CustomAccentModalComponent = function (props) {
         >
             {!isNewAccUIOpen && (
                 <Box className={styles.body}>
-                    <Header>
+                    {/*<Header>
                         The Custom Accent System is currently being rebuilt from the ground up since it had a lot of issues before. (There may be bugs that can cause the editor to break!)
-                    </Header>
+                    </Header>*/}
                     <Header>
                         Current Custom Accent: {currentAccent || "none"}
                     </Header>

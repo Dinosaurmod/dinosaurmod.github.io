@@ -7,6 +7,7 @@ const PREFERS_DARK_QUERY = matchMedia('(prefers-color-scheme: dark)');
 const THEME_KEY = 'tw:theme';
 const ACCENT_KEY = 'tw:accent';
 const CUSTOM_ACCENTS_KEY = "tw:accent:customAccents";
+const SELECTED_CUSTOM_ACCENT_KEY = "tw:accent:custom";
 
 if (localStorage && localStorage.getItem(ACCENT_KEY) === null) {
     localStorage.setItem(ACCENT_KEY, 'Lime Green')
@@ -103,23 +104,11 @@ const persistAccentCustom = colors => {
     });
 };
 
-if (localStorage) {
-    const CUSTOM_ACCENTS_ARRAY = JSON.parse(localStorage.getItem(CUSTOM_ACCENTS_KEY)) == 1 ? [] : JSON.parse(localStorage.getItem(CUSTOM_ACCENTS_KEY))
-    
-    for (const accentData of (CUSTOM_ACCENTS_ARRAY == [] ? [{ nothing: true }] : CUSTOM_ACCENTS_ARRAY)) {
-        if (accentData.nothing) continue;
-        if (accentData.enabled == true) {
-            persistAccentCustom({
-                primaryColor: accentData.colors.primary,
-                primaryColorDark: accentData.colors.primaryDark
-            })
-        }
-    }
-}
-
 export {
     detectAccent,
     persistAccent,
     persistAccentCustom,
-    ACCENT_KEY
+    ACCENT_KEY,
+    CUSTOM_ACCENTS_KEY,
+    SELECTED_CUSTOM_ACCENT_KEY
 }

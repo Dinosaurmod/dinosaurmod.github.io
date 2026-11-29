@@ -50,6 +50,8 @@ import {resolveStageSize} from '../../lib/screen-utils';
 
 import {isRendererSupported, isBrowserSupported} from '../../lib/tw-environment-support-prober';
 
+import {persistAccentCustom, CUSTOM_ACCENTS_KEY, SELECTED_CUSTOM_ACCENT_KEY} from '../../lib/themes/accentPersistance';
+
 import './javascript-extension.js';
 
 import styles from './gui.css';
@@ -371,6 +373,20 @@ const GUIComponent = props => {
     document.body.addEventListener("RecolorEvent", (e) => {
         setTick(t => t + 1);
     })
+
+    if (localStorage) {
+        const CUSTOM_ACCENTS_ARRAY = JSON.parse(localStorage.getItem(CUSTOM_ACCENTS_KEY) ?? "[]") ?? [];
+        
+        CUSTOM_ACCENTS_ARRAY.forEach(accentData => {
+            if (accentData.enabled == true) {
+                persistAccentCustom({
+                    primaryColor: accentData.colors.primary,
+                    primaryColorDark: accentData.colors.primaryDark
+                })
+                localStorage.setItem(SELECTED_CUSTOM_ACCENT_KEY, accentData.name)
+            }
+        });
+    }
 
     const minWidth = layout.fullSizeMinWidth + Math.max(0, customStageSize.width - layout.referenceWidth);
     return (<MediaQuery minWidth={minWidth}>{isFullSize => {

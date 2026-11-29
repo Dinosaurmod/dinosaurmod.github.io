@@ -21,9 +21,11 @@ const emptyAccentTemplate = () => {
 }
 
 const CUSTOM_ACCENTS_KEY = "tw:accent:customAccents";
+const SELECTED_CUSTOM_ACCENT_KEY = "tw:accent:custom";
 
 export {
     CUSTOM_ACCENTS_KEY,
+    SELECTED_CUSTOM_ACCENT_KEY,
     savedAccentTemplate as default,
     emptyAccentTemplate
 };
