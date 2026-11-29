@@ -78,7 +78,7 @@ const CustomAccentComponent = props => {
                 justifyContent: 'space-between',
                 alignItems: 'center',
             }}
-            onClick={() => {props.onActivated(props)}}
+            onClick={() => {props.onActivated(props, isEnabled)}}
         >
             <div style={{
                 display: 'flex',
@@ -153,13 +153,7 @@ const getTemplateCustomAccentComponent = function (name, primaryColor, primaryCo
             functions[2](true);
         }}
         onDeleteClicked={functions[3]}
-        onActivated={(props) => {
-            let isOn = false;
-            customAccentsArray.forEach(child => {
-                if (child.name !== props.name) return;
-                isOn = child.enabled;
-            });
-
+        onActivated={(props, isOn) => {
             customAccentsArray.forEach(child => {
                 if (!!isOn) {
                     if (child.name !== props.name) {
@@ -167,7 +161,7 @@ const getTemplateCustomAccentComponent = function (name, primaryColor, primaryCo
                     } else {
                         child.enabled = true;
                         functions[4]({
-                            primaryColor: props.primaryColor
+                            primaryColor: props.primaryColor,
                             primaryColorDark: props.primaryColorDark
                         });
                     }
