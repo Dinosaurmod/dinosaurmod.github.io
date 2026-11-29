@@ -236,11 +236,7 @@ const CustomAccentModalComponent = function (props) {
                         child.enabled,
                         [setExistingAccentProps, setIsNewAccUIOpen, setEditing, removeFromUIwithName, props.onActivated, props.onDeactivated],
                         customAccentsArray
-                    ),
-                    SavedAccentTemplate(child.name, {
-                        primaryColor: child.colors.primary,
-                        primaryColorDark: child.colors.primaryDark,
-                    }, child.enabled)
+                    )
                 )
             });
             return;
