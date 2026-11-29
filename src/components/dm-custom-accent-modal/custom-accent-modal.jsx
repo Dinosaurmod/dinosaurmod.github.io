@@ -250,7 +250,7 @@ const CustomAccentModalComponent = function (props) {
         setTick((t) => t)
     }
 
-    function addAccent(node) {
+    function addToUI(node) {
         setCustomAccentComponents((prev) => [...prev, node]);
     }
 
@@ -283,7 +283,7 @@ const CustomAccentModalComponent = function (props) {
         setCustomAccentComponents2([])
 
         newData.forEach((item) => {
-            addAccent(
+            addToUI(
                 <CustomAccentComponent
                     //name={`*Name ${this.accents}*`}
                     name={item.name}
@@ -322,7 +322,7 @@ const CustomAccentModalComponent = function (props) {
             for (const accentData of (CUSTOM_ACCENTS_ARRAY == [] ? [{ nothing: true }] : CUSTOM_ACCENTS_ARRAY)) {
                 if (accentData.nothing) continue;
                 if (accentData.name && accentData.colors.primary) {
-                    addAccent(
+                    addToUI(
                         <CustomAccentComponent
                             name={accentData.name}
                             primaryColor={accentData.colors.primary}
@@ -356,7 +356,7 @@ const CustomAccentModalComponent = function (props) {
         setHasAccentsBeenRendered(true)
     }
 
-    /*props.onCreateAccentClicked(refreshUI, CustomAccentComponent, addAccent, deleteAccentComponentFromUIwithName)*/
+    /*props.onCreateAccentClicked(refreshUI, CustomAccentComponent, addToUI, deleteAccentComponentFromUIwithName)*/
 
     return (
         <Modal
@@ -461,24 +461,24 @@ const CustomAccentModalComponent = function (props) {
                         }, false))
 
                         if (!isEditing) {
-                            props.onCreateAccentClicked(refreshUI, CustomAccentComponent, addAccent, deleteAccentComponentFromUIwithName, {
+                            props.onCreateAccentClicked(refreshUI, CustomAccentComponent, addToUI, deleteAccentComponentFromUIwithName, {
                                 name: formJson.nameInput,
                                 primaryColor: formJson.colorInput,
                                 primaryColorDark: formJson.colorInput2
                             })
                         } else {
-                            (async (props, refreshUI, CustomAccentComponent, addAccent, deleteAccentComponentFromUIwithName, formJson) => {
+                            (async (props, refreshUI, CustomAccentComponent, addToUI, deleteAccentComponentFromUIwithName, formJson) => {
                                 props.onDeleteClicked(existingAccentProps.name, deleteAccentComponentFromUIwithName);
                                 refreshUI()
 
                                 await new Promise(r => setTimeout(r, 1000))
 
-                                props.onCreateAccentClicked(refreshUI, CustomAccentComponent, addAccent, deleteAccentComponentFromUIwithName, {
+                                props.onCreateAccentClicked(refreshUI, CustomAccentComponent, addToUI, deleteAccentComponentFromUIwithName, {
                                     name: formJson.nameInput,
                                     primaryColor: formJson.colorInput,
                                     primaryColorDark: formJson.colorInput2
                                 })
-                            })(props, refreshUI, CustomAccentComponent, addAccent, deleteAccentComponentFromUIwithName, formJson)
+                            })(props, refreshUI, CustomAccentComponent, addToUI, deleteAccentComponentFromUIwithName, formJson)
                         }
                     }}
                     className={styles.buttonsBackground}

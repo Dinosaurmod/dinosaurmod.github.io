@@ -370,9 +370,17 @@ const GUIComponent = props => {
 
     const [, setTick] = useState(0);
             
-    document.body.addEventListener("RecolorEvent", (e) => {
-        setTick(t => t + 1);
-    })
+    useEffect(() => {
+        const handleRecolor = () => {
+            setTick(t => t + 1);
+        };
+
+        document.body.addEventListener("RecolorEvent", handleRecolor);
+
+        return () => {
+            document.body.removeEventListener("RecolorEvent", handleRecolor);
+        };
+    }, []);
 
     let CUSTOM_ACCENTS_ARRAY = JSON.parse(localStorage.getItem(CUSTOM_ACCENTS_KEY) ?? "[]") ?? [];
     
