@@ -145,7 +145,7 @@ const getTemplateCustomAccentComponent = function (name, primaryColor, primaryCo
                 // console.log(child)
                 if (child.enabled === true && child.name !== props.name) enabledList.push(child);
                 if (child.name === props.name) {
-                    child.enabled = !child.enabled;
+                    child.enabled = !(child.enabled ?? false);
                     isOn = child;
                 } else {
                     child.enabled = false;
