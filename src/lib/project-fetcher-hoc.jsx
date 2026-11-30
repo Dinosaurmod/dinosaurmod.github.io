@@ -139,22 +139,16 @@ const ProjectFetcherHOC = function (WrappedComponent) {
                 if (!projectUrl.startsWith('http:') && !projectUrl.startsWith('https:')) {
                     projectUrl = `https://${projectUrl}`;
                 }
-
-                assetPromise = progressMonitor
-                    .fetchWithProgress(projectUrl)
-                    .then((r) => {
-                        if (
-                            this.props.vm.runtime.renderer?.setPrivateSkinAccess
-                        )
-                            this.props.vm.runtime.renderer.setPrivateSkinAccess(
-                                false,
-                            );
+                assetPromise = progressMonitor.fetchWithProgress(projectUrl)
+                    .then(r => {
+                        if (this.props.vm.runtime.renderer?.setPrivateSkinAccess)
+                            this.props.vm.runtime.renderer.setPrivateSkinAccess(false);
                         if (!r.ok) {
                             throw new Error(`Request returned status ${r.status}`);
                         }
                         return r.arrayBuffer();
                     })
-                    .then((buffer) => ({ data: buffer }));
+                    .then(buffer => ({ data: buffer }));
             } else {
                 // patch for default project
                 if (projectId === '0') {
@@ -207,10 +201,7 @@ const ProjectFetcherHOC = function (WrappedComponent) {
                 })
                 .then(projectAsset => {
                     if (projectAsset) {
-                        this.props.onFetchedProjectData(
-                            projectAsset.data,
-                            loadingState,
-                        );
+                        this.props.onFetchedProjectData(projectAsset.data, loadingState);
                     } else {
                         // pm: Failed to grab data, use the "fetch" API as a backup
                         // we shouldnt be interrupted by the fetch replacement in tw-progress-monitor
@@ -318,4 +309,6 @@ const ProjectFetcherHOC = function (WrappedComponent) {
     )(ProjectFetcherComponent));
 };
 
-export { ProjectFetcherHOC as default };
+export {
+    ProjectFetcherHOC as default
+};
