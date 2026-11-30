@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 import React from 'react';
 import localforage from 'localforage';
 import {defineMessages, injectIntl, intlShape} from 'react-intl';
-
+// 
 import LibraryItem from '../../containers/library-item.jsx';
 import Modal from '../../containers/modal.jsx';
 import Divider from '../divider/divider.jsx';

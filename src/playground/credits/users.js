@@ -644,6 +644,11 @@ const pmCodeUsedFrom = [
         image: `https://github.com/PenguinMod-Port.png`,
         href: `https://github.com/PenguinMod-Port/`,
     },
+    {
+        text: "ElectraMod",
+        image: `https://github.com/ElectraMod.png`,
+        href: `https://github.com/ElectraMod/`,
+    },
     // TODO: There are 1000% more projects we've used some stuff from but I don't remember
 ];
 

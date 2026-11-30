@@ -1077,13 +1077,13 @@ const sensing = function (isInitialSetup, isStage, targetId) {
         </block>
         ${blockSeparator}
         <block id="current" type="sensing_current"/>
-        <block type="sensing_dayssince">
+        ${/*<block type="sensing_dayssince">
             <value name="year">
                 <shadow type="math_number">
                     <field name="NUM">2000</field>
                 </shadow>
             </value>
-        </block>
+        </block>*/''}
         <block id="since" type="sensing_since">
             <value name="year">
                 <shadow type="math_number">

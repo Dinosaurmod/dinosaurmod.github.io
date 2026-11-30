@@ -25,6 +25,10 @@ const ArchivoBlack = require('./Archivo-Black.ttf');
 const Fredoka = require('./Fredoka-Regular.ttf');
 const Impact = require('./Impact.ttf');
 
+/* ElectraMod Fonts */
+const Minecraft = require('./Minecraft.otf');
+const MinecraftBold = require('./Minecraft-Bold.otf');
+
 const log = require('../log').default;
 
 const fontSource = {
@@ -37,6 +41,8 @@ const fontSource = {
     'Scratch': Branches,
     // 'Branches': Branches,
     'Technological': Technological,
+    'Minecraft': Minecraft,
+    'Minecraft Bold': MinecraftBold,
     'Bubbly': Bubbly,
     'Bits and Bytes': BitsAndBytes,
     'Playful': Playful,
