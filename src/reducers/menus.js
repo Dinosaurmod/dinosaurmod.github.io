@@ -66,6 +66,7 @@ const rootMenu = new Menu('root')
     .addChild(new Menu(MENU_ERRORS))
     .addChild(
         new Menu(MENU_SETTINGS)
+            .addChild(new Menu(MENU_LANGUAGE))
             .addChild(new Menu(MENU_THEME))
             .addChild(new Menu(MENU_ACCENT))
     )

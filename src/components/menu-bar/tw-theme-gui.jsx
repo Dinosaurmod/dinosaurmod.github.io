@@ -110,6 +110,11 @@ const GuiThemeMenu = ({
                         id="tw.menuBar.theme"
                     />
                 </span>
+                <img
+                    className={styles.expandCaret}
+                    src={dropdownCaret}
+                    draggable={false}
+                />
             </div>
             <Submenu place={isRtl ? 'left' : 'right'}>
                 {Object.keys(options).map(item => (
@@ -119,7 +124,7 @@ const GuiThemeMenu = ({
                         isSelected={item == "custom" ? false : theme == item}
                         hasIcon={item == "custom" ? false : true}
                         // eslint-disable-next-line react/jsx-no-bind
-                        onClick={item == "custom" ? () => {} : () => {
+                        onClick={() => {
                             onChangeTheme(theme);
                             setNewTheme();
                             closeSettingsMenu();
