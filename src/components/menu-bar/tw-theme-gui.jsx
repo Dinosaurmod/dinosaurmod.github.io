@@ -6,7 +6,7 @@ import {connect} from 'react-redux';
 import check from './check.svg';
 import dropdownCaret from './dropdown-caret.svg';
 import {MenuItem, Submenu} from '../menu/menu.jsx';
-import {openThemeMenu, accentThemeOpen, closeSettingsMenu} from '../../reducers/menus.js';
+import {openThemeMenu, themeMenuOpen, closeSettingsMenu} from '../../reducers/menus.js';
 import lightModeIcon from './tw-sun.svg';
 import darkModeIcon from './tw-moon.svg';
 import amoledModeIcon from './tw-amoled.svg';
