@@ -34,7 +34,8 @@ class UsernameModal extends React.Component {
             'handleDisableCompilerChange',
             'handleStoreProjectOptions',
             'handleEnableDangerousOptimizationsChange',
-            'handleDisableOffscreenRenderingChange'
+            'handleDisableOffscreenRenderingChange',
+            'handleDisableDirectionClamping'
         ]);
     }
     handleFramerateChange (e) {
@@ -79,6 +80,11 @@ class UsernameModal extends React.Component {
     handleDisableOffscreenRenderingChange (e) {
         this.props.vm.setRuntimeOptions({
             disableOffscreenRendering: e.target.checked
+        });
+    }
+    handleDisableDirectionClamping (e) {
+        this.props.vm.setRuntimeOptions({
+            disableDirectionClamping: e.target.checked
         });
     }
     handleWarpTimerChange (e) {
@@ -139,6 +145,7 @@ class UsernameModal extends React.Component {
                 onRemoveLimitsChange={this.handleRemoveLimitsChange}
                 onEnableDangerousOptimizationsChange={this.handleEnableDangerousOptimizationsChange}
                 onDisableOffscreenRenderingChange={this.handleDisableOffscreenRenderingChange}
+                onDisableDirectionClamping={this.handleDisableDirectionClamping}
                 onWarpTimerChange={this.handleWarpTimerChange}
                 onStageWidthChange={this.handleStageWidthChange}
                 onStageHeightChange={this.handleStageHeightChange}
@@ -179,6 +186,7 @@ UsernameModal.propTypes = {
     infiniteClones: PropTypes.bool,
     removeFencing: PropTypes.bool,
     removeLimits: PropTypes.bool,
+    disableDirectionClamping: PropTypes.bool,
     dangerousOptimizations: PropTypes.bool,
     warpTimer: PropTypes.bool,
     customStageSize: PropTypes.shape({
@@ -196,6 +204,7 @@ const mapStateToProps = state => ({
     interpolation: state.scratchGui.tw.interpolation,
     infiniteClones: state.scratchGui.tw.runtimeOptions.maxClones === Infinity,
     disableOffscreenRendering: state.scratchGui.tw.runtimeOptions.disableOffscreenRendering,
+    disableDirectionClamping: state.scratchGui.tw.runtimeOptions.disableDirectionClamping,
     removeFencing: !state.scratchGui.tw.runtimeOptions.fencing,
     removeLimits: !state.scratchGui.tw.runtimeOptions.miscLimits,
     dangerousOptimizations: state.scratchGui.tw.runtimeOptions.dangerousOptimizations,

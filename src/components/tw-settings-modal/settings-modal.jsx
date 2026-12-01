@@ -315,6 +315,26 @@ const DisableOffscreenRendering = props => (
         // slug="out-of-bounds-rendering"
     />
 );
+const DisableDirectionClamping = props => (
+    <BooleanSetting
+        {...props}
+        label={
+            <FormattedMessage
+                defaultMessage="Disable Direction Clamping"
+                description="Disable Direction Clamping setting"
+                id="pm.settingsModal.noDirWrap"
+            />
+        }
+        help={
+            <FormattedMessage
+                defaultMessage="When enabled, directions will not be clamped from -179 - 180"
+                description="Disable Direction Clamping setting help"
+                id="pm.settingsModal.noDirWrapHelp"
+            />
+        }
+        // slug="out-of-bounds-rendering"
+    />
+);
 
 const WarpTimer = props => (
     <BooleanSetting
@@ -577,6 +597,10 @@ const SettingsModalComponent = props => (
                 value={props.dangerousOptimizations}
                 onChange={props.onEnableDangerousOptimizationsChange}
             />
+            <DisableDirectionClamping
+                value={props.disableDirectionClamping}
+                onChange={props.onDisableDirectionClamping}
+            />
             <Header>
                 <FormattedMessage
                     defaultMessage="Screen Resolution"
@@ -646,7 +670,9 @@ SettingsModalComponent.propTypes = {
     onDisableCompilerChange: PropTypes.func,
     onEnableDangerousOptimizationsChange: PropTypes.func,
     disableOffscreenRendering: PropTypes.bool,
-    onDisableOffscreenRenderingChange: PropTypes.func
+    onDisableOffscreenRenderingChange: PropTypes.func,
+    disableDirectionClamping: PropTypes.bool,
+    onDisableDirectionClamping: PropTypes.func
 };
 
 export default injectIntl(SettingsModalComponent);
