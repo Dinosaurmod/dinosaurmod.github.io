@@ -278,7 +278,7 @@ const ProjectFetcherHOC = function (WrappedComponent) {
         assetHost:
             "https://assets.scratch.mit.edu",
         projectHost:
-            "https://projects.penguinmod.com/api/v1/projects/getProject?requestType=protobuf&projectID",
+            "https://projects.scratch.mit.edu",
     };
 
     const mapStateToProps = state => ({
