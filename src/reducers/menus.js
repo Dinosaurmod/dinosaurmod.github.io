@@ -5,6 +5,7 @@ const MENU_ABOUT = 'aboutMenu';
 const MENU_ACCOUNT = 'accountMenu';
 const MENU_SETTINGS = 'settingsMenu';
 const MENU_ACCENT = 'accentMenu';
+const MENU_THEME = 'themeMenu';
 const MENU_FILE = 'fileMenu';
 const MENU_EDIT = 'editMenu';
 const MENU_LANGUAGE = 'languageMenu';
@@ -17,6 +18,7 @@ const initialState = {
     [MENU_ACCOUNT]: false,
     [MENU_SETTINGS]: false,
     [MENU_ACCENT]: false,
+    [MENU_THEME]: false,
     [MENU_FILE]: false,
     [MENU_EDIT]: false,
     [MENU_LANGUAGE]: false,
@@ -64,6 +66,7 @@ const rootMenu = new Menu('root')
     .addChild(new Menu(MENU_ERRORS))
     .addChild(
         new Menu(MENU_SETTINGS)
+            .addChild(new Menu(MENU_THEME))
             .addChild(new Menu(MENU_ACCENT))
     )
     .addChild(new Menu(MENU_FILE))
@@ -125,6 +128,10 @@ const openAccentMenu = () => openMenu(MENU_ACCENT);
 const closeAccentMenu = () => closeMenu(MENU_ACCENT);
 const accentMenuOpen = state => state.scratchGui.menus[MENU_ACCENT];
 
+const openThemeMenu = () => openMenu(MENU_THEME);
+const closeThemeMenu = () => closeMenu(MENU_THEME);
+const themeMenuOpen = state => state.scratchGui.menus[MENU_THEME];
+
 const openFileMenu = () => openMenu(MENU_FILE);
 const closeFileMenu = () => closeMenu(MENU_FILE);
 const fileMenuOpen = state => state.scratchGui.menus[MENU_FILE];
@@ -160,6 +167,9 @@ export {
     openAccentMenu,
     closeAccentMenu,
     accentMenuOpen,
+    openThemeMenu,
+    closeThemeMenu,
+    themeMenuOpen,
     openFileMenu,
     closeFileMenu,
     fileMenuOpen,

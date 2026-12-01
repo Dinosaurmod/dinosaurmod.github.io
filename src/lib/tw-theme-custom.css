@@ -1,0 +1,111 @@
+/* GUI */
+:root {
+    background: var(--theme-custom-background);
+    color: var(--theme-custom-color);
+    color-scheme: var(--theme-custom-color-scheme);
+    /* see colors.csss */
+    --ui-primary: var(--theme-custom-ui-primary);
+    --ui-secondary: var(--theme-custom-ui-secondary);
+    --ui-tertiary: var(--theme-custom-ui-teritary);
+    --ui-modal-overlay: var(--theme-custom-ui-modal-overlay);
+    --ui-black-transparent: var(--theme-custom-ui-black-transparent);
+    --text-primary: var(--theme-custom-text-primary);
+    /* scratch-paint */
+    --paint-ui-pane-border: var(--ui-black-transparent);
+    --paint-text-primary: var(--theme-custom-text-primary);
+    --paint-form-border: var(--ui-black-transparent);
+}
+
+/* Blockly */
+.blocklySvg {
+    background-color: var(--ui-secondary) !important;
+    color-scheme: light;
+}
+[id^="blocklyGridPattern"] > line {
+    stroke: #484848;
+}
+.blocklyFlyoutBackground {
+    fill: #111;
+}
+.blocklyFlyoutLabelText {
+    fill: #ccc;
+}
+.blocklyFlyoutButton .blocklyText {
+    fill: #ccc;
+}
+.blocklyFlyoutButton:hover {
+    fill: #111;
+}
+/* blocklyFlyoutCheckboxPath stroke and blocklyFlyoutCheckbox fill must match */
+.blocklyFlyoutCheckboxPath {
+    stroke: #111;
+}
+.blocklyFlyoutCheckbox {
+    fill: #111;
+}
+.checked > .blocklyFlyoutCheckbox {
+    stroke: #a1c6fa;
+}
+.checked > .blocklyFlyoutCheckboxPath {
+    stroke: white;
+}
+.scratchCategoryMenu {
+    color: #ccc;
+}
+.blocklyToolboxDiv,
+.scratchCategoryMenu {
+    background: #111 !important;
+}
+.blocklyScrollbarHandle {
+    fill: #666;
+}
+.blocklyZoom {
+    filter: invert(100%);
+}
+.scratchCategoryMenuItem.categorySelected {
+    background: var(--ui-secondary);
+}
+.valueReportBox {
+    color: black;
+}
+.blocklyWidgetDiv {
+    color-scheme: light;
+}
+.blocklyWidgetDiv .goog-menu {
+    background: var(--ui-primary);
+    border-color: var(--ui-black-transparent);
+}
+.blocklyWidgetDiv .goog-menuitem {
+    color: var(--text-primary);
+}
+.blocklyWidgetDiv .goog-menuitem-disabled .goog-menuitem-content {
+    color: #666 !important;
+}
+.sa-blockly-menu-item-border {
+    border-top-color: var(--ui-black-transparent) !important;
+}
+.blocklyWidgetDiv .goog-menuitem.goog-menuitem-highlight {
+    background-color: var(--ui-tertiary);
+    border-color: transparent; /* remove border */
+}
+.scratchCommentText {
+    color: black;
+}
+.blocklyInsertionMarker > .blocklyPath {
+    fill: #ccc;
+}
+
+/* Other / Multipurpose */
+.Popover {
+    /* weird Chrome bug displays white bar above popovers with color-scheme: dark */
+    color-scheme: light;
+}
+.Popover-body {
+    background: var(--ui-secondary);
+    border-color: var(--ui-black-transparent);
+    color: var(--text-primary);
+}
+.Popover-tipShape {
+    fill: var(--ui-secondary);
+    stroke: var(--ui-black-transparent);
+}
