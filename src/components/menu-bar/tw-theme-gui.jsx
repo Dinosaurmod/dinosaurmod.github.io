@@ -116,13 +116,13 @@ const GuiThemeMenu = ({
                     <ThemeMenuItem
                         key={item}
                         id={item}
-                        isSelected={item == "custom" ? false : theme === item}
+                        isSelected={item == "custom" ? false : theme == item}
                         hasIcon={item == "custom" ? false : true}
                         // eslint-disable-next-line react/jsx-no-bind
                         onClick={item == "custom" ? () => {} : () => {
                             onChangeTheme(theme);
                             setNewTheme();
-                            onCloseSettings();
+                            closeSettingsMenu();
                         }}
                     />
                 ))}
