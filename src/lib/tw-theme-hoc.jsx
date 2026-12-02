@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import darkModeCSS from '!raw-loader!./tw-theme-dark.css';
 import AMOLEDModeCSS from '!raw-loader!./tw-theme-amoled.css';
 import CustomModeCSS from '!raw-loader!./tw-theme-custom.css';
@@ -48,6 +48,8 @@ const CustomModeStylesheet = document.createElement('style');
 CustomModeStylesheet.textContent = CustomModeCSS;
 
 const ThemeHOC = function (WrappedComponent) {
+    const [theme, setTheme] = useState(localStorage.getItem("tw:theme") || "light");
+    
     class ThemeComponent extends React.Component {
         constructor (props) {
             super(props);
@@ -86,16 +88,16 @@ const ThemeHOC = function (WrappedComponent) {
                 // Append at the start of <body> we override scratch-gui styles in <head>
                 // but are overridden by addon styles at the end of <body>
                 document.body.insertBefore(AMOLEDModeStylesheet, document.body.firstChild);
-                if (darkModeStylesheet.parentNode) {
-                    darkModeStylesheet.parentNode.removeChild(darkModeStylesheet);
-                }
             } else if (theme === 'dark' && !darkModeStylesheet.parentNode) {
                 // Append at the start of <body> we override scratch-gui styles in <head>
                 // but are overridden by addon styles at the end of <body>
                 document.body.insertBefore(darkModeStylesheet, document.body.firstChild);
-                if (AMOLEDModeStylesheet.parentNode) {
-                    AMOLEDModeStylesheet.parentNode.removeChild(AMOLEDModeStylesheet);
-                }
+            }
+            if (!theme === 'AMOLED' && AMOLEDModeStylesheet.parentNode) {
+                AMOLEDModeStylesheet.parentNode.removeChild(AMOLEDModeStylesheet);
+            }
+            if (!theme === 'dark' && darkModeStylesheet.parentNode) {
+                darkModeStylesheet.parentNode.removeChild(darkModeStylesheet);
             }
         }
         handleQueryChange () {

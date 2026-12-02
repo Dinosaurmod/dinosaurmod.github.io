@@ -15,7 +15,12 @@
     --paint-text-primary: #eee;
     --paint-form-border: var(--ui-black-transparent);
 
+    --menu-bar-background: #101010 !important;
     --menu-bar-background-dark: #101010 !important;
+}
+
+.container {
+    background-color: #000 !important;
 }
 
 /* Blockly */

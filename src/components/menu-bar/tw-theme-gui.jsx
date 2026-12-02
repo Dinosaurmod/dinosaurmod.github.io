@@ -120,7 +120,7 @@ const GuiThemeMenu = ({
                     <ThemeMenuItem
                         key={item}
                         id={item}
-                        isSelected={item == "custom" ? false : (localStorage.getItem("tw:theme") ?? "light") == item}
+                        isSelected={item == "custom" ? false : theme == item}
                         hasIcon={item == "custom" ? false : true}
                         // eslint-disable-next-line react/jsx-no-bind
                         onClick={() => {
