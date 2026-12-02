@@ -86,16 +86,16 @@ const ThemeHOC = function (WrappedComponent) {
                 // Append at the start of <body> we override scratch-gui styles in <head>
                 // but are overridden by addon styles at the end of <body>
                 document.body.insertBefore(AMOLEDModeStylesheet, document.body.firstChild);
-            } else if (!theme === 'AMOLED' && AMOLEDModeStylesheet.parentNode) {
-                AMOLEDModeStylesheet.parentNode.removeChild(AMOLEDModeStylesheet);
-            }
-
-            if (theme === 'dark' && !darkModeStylesheet.parentNode) {
+                if (darkModeStylesheet.parentNode) {
+                    darkModeStylesheet.parentNode.removeChild(darkModeStylesheet);
+                }
+            } else if (theme === 'dark' && !darkModeStylesheet.parentNode) {
                 // Append at the start of <body> we override scratch-gui styles in <head>
                 // but are overridden by addon styles at the end of <body>
                 document.body.insertBefore(darkModeStylesheet, document.body.firstChild);
-            } else if (!theme === 'dark' && darkModeStylesheet.parentNode) {
-                darkModeStylesheet.parentNode.removeChild(darkModeStylesheet);
+                if (AMOLEDModeStylesheet.parentNode) {
+                    AMOLEDModeStylesheet.parentNode.removeChild(AMOLEDModeStylesheet);
+                }
             }
         }
         handleQueryChange () {

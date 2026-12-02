@@ -85,9 +85,8 @@ const GuiThemeMenu = ({
         return () => window.removeEventListener("storage", handleStorageChange);
     }, []);
 
-    const setNewTheme = () => {
-        const newTheme = localStorage.getItem("tw:theme") || "light";
-        setTheme(newTheme);
+    const setNewTheme = (newTheme) => {
+        setTheme(newTheme || localStorage.getItem("tw:theme") || "light");
     };
 
     return (
@@ -121,12 +120,12 @@ const GuiThemeMenu = ({
                     <ThemeMenuItem
                         key={item}
                         id={item}
-                        isSelected={item == "custom" ? false : theme == item}
+                        isSelected={item == "custom" ? false : (localStorage.getItem("tw:theme") ?? "light") == item}
                         hasIcon={item == "custom" ? false : true}
                         // eslint-disable-next-line react/jsx-no-bind
                         onClick={() => {
                             onChangeTheme(item);
-                            setNewTheme();
+                            setNewTheme(item);
                             closeSettingsMenu();
                         }}
                     />
