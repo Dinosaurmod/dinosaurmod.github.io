@@ -125,7 +125,7 @@ const GuiThemeMenu = ({
                         hasIcon={item == "custom" ? false : true}
                         // eslint-disable-next-line react/jsx-no-bind
                         onClick={() => {
-                            onChangeTheme(theme);
+                            onChangeTheme(item);
                             setNewTheme();
                             closeSettingsMenu();
                         }}
