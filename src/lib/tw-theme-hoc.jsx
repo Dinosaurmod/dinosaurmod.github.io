@@ -61,8 +61,7 @@ const ThemeHOC = function (WrappedComponent) {
             this.handleQueryChange = this.handleQueryChange.bind(this);
             this.handleClickTheme = this.handleClickTheme.bind(this);
             this.state = {
-                theme: getInitialThemeMode(),
-                oldTheme: getInitialThemeMode()
+                theme: getInitialThemeMode()
             };
         }
         componentDidMount () {
@@ -91,18 +90,15 @@ const ThemeHOC = function (WrappedComponent) {
             // set the theme to dark for 'AMOLED' so everything doesn't get bright
             document.body.setAttribute('theme', (theme === 'dark' || theme === 'AMOLED') ? 'dark' : 'light');
 
-            const oldStylesheet = document.querySelector('style#' + this.state.oldTheme)
+            const oldStylesheet = document.querySelector('style#tw-theme-hoc')
             if (oldStylesheet && oldStylesheet.parentNode) {
                 oldStylesheet.parentNode.removeChild(oldStylesheet);
             }
-            this.setState(state => ({
-                oldTheme: theme
-            }));
 
             if (themeStylesheets[this.state.theme] === '') return;
-            
+
             const newStylesheet = document.createElement('style');
-            newStylesheet.id = this.state.theme;
+            newStylesheet.id = 'tw-theme-hoc';
             newStylesheet = themeStylesheets[this.state.theme];
 
             // Append at the start of <body> we override scratch-gui styles in <head>
