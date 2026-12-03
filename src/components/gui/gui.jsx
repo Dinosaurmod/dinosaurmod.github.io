@@ -55,6 +55,7 @@ import {persistAccentCustom, CUSTOM_ACCENTS_KEY, SELECTED_CUSTOM_ACCENT_KEY} fro
 import './javascript-extension.js';
 
 import styles from './gui.css';
+import accentStylesCSS from '!raw-loader!./dm-accents.css';
 import plusIcon from './add-tab.svg';
 import addExtensionIcon from './icon--extensions.svg';
 import codeIcon from '!../../lib/tw-recolor/build!./icon--code.svg';
@@ -98,6 +99,9 @@ const safeJSONParse = (json, defaul, mustBeArray) => {
 };
 
 const fullscreenBackgroundColor = getFullscreenBackgroundColor();
+
+const accentStylesheet = document.createElement('style');
+accentStylesheet.textContent = accentStylesCSS;
 
 const GUIComponent = props => {
     const {
@@ -376,6 +380,10 @@ const GUIComponent = props => {
         };
 
         document.body.addEventListener("RecolorEvent", handleRecolor);
+
+        if (!accentStylesheet.parentNode) {
+            document.body.insertBefore(accentStylesheet, document.body.firstChild);
+        }
 
         let CUSTOM_ACCENTS_ARRAY = JSON.parse(localStorage.getItem(CUSTOM_ACCENTS_KEY) ?? "[]") ?? [];
 
