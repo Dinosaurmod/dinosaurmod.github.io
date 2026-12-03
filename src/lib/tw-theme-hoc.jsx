@@ -107,6 +107,21 @@ const ThemeHOC = function (WrappedComponent) {
             if (!newStylesheet.parentNode) {
                 document.body.insertBefore(newStylesheet, document.body.firstChild);
             }
+
+            document.body.dispatchEvent(new CustomEvent("RecolorEvent", {
+                detail: {},
+                bubbles: false
+            }));
+
+            let descendants = Array.prototype.slice.call(
+                document.body.querySelectorAll("*")
+            );
+            descendants.forEach(function(descendant) {
+                descendant.dispatchEvent(new CustomEvent("RecolorEvent", {
+                    detail: {},
+                    bubbles: false
+                }));
+            });
         }
         handleQueryChange () {
             this.setState({
