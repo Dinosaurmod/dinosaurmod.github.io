@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import darkModeCSS from '!raw-loader!./tw-theme-dark.css';
 import AMOLEDModeCSS from '!raw-loader!./tw-theme-amoled.css';
 import CustomModeCSS from '!raw-loader!./tw-theme-custom.css';
@@ -12,7 +12,7 @@ export const getInitialDarkMode = () => {
     try {
         const item = localStorage.getItem(THEME_KEY);
         if (item !== null) {
-            return item === 'dark';
+            return item === 'dark' || item === 'AMOLED';
         }
     } catch (e) {
         // ignore
@@ -48,8 +48,6 @@ const CustomModeStylesheet = document.createElement('style');
 CustomModeStylesheet.textContent = CustomModeCSS;
 
 const ThemeHOC = function (WrappedComponent) {
-    const [theme, setTheme] = useState(localStorage.getItem("tw:theme") || "light");
-    
     class ThemeComponent extends React.Component {
         constructor (props) {
             super(props);
