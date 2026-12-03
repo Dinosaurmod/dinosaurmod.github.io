@@ -39,7 +39,7 @@ export const getInitialThemeMode = () => {
 };
 
 const themeStylesheets = {
-    'light': null,
+    'light': '',
     'dark': darkModeCSS,
     'AMOLED': AMOLEDModeCSS,
     'custom': CustomModeCSS,
@@ -99,6 +99,8 @@ const ThemeHOC = function (WrappedComponent) {
                 oldTheme: theme
             }));
 
+            if (themeStylesheets[this.state.theme] === '') return;
+            
             const newStylesheet = document.createElement('style');
             newStylesheet.id = this.state.theme;
             newStylesheet = themeStylesheets[this.state.theme];
