@@ -90,14 +90,14 @@ const ThemeHOC = function (WrappedComponent) {
             // set the theme to dark for 'AMOLED' so everything doesn't get bright
             document.body.setAttribute('theme', (theme === 'dark' || theme === 'AMOLED') ? 'dark' : 'light');
 
-            const oldStylesheet = document.querySelector('style#tw-theme-hoc')
+            let oldStylesheet = document.querySelector('style#tw-theme-hoc')
             if (oldStylesheet && oldStylesheet.parentNode) {
                 oldStylesheet.parentNode.removeChild(oldStylesheet);
             }
 
             if (themeStylesheets[this.state.theme] === '') return;
 
-            const newStylesheet = document.createElement('style');
+            let newStylesheet = document.createElement('style');
             newStylesheet.id = 'tw-theme-hoc';
             newStylesheet = themeStylesheets[this.state.theme];
 
