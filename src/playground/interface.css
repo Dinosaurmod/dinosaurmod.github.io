@@ -100,6 +100,9 @@ a {
 [theme="dark"] .container {
     background-color: #111;
 }
+[extratheme="AMOLED"] .container {
+    background-color: #000 !important;
+}
 [theme="dark"] .player-only {
     color: #ddd;
 }

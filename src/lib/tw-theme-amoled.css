@@ -19,10 +19,6 @@
     --menu-bar-background-dark: #101010 !important;
 }
 
-[class^="interface-container"] {
-    background-color: #000 !important;
-}
-
 /* Blockly */
 .blocklySvg {
     background-color: var(--ui-secondary) !important;

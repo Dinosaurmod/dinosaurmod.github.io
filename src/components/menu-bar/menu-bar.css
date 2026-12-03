@@ -35,6 +35,10 @@
     background-color: $menu-bar-background-dark;
 }
 
+[extratheme="AMOLED"] .menu-bar {
+    background-color: #101010 !important;
+}
+
 .main-menu {
     display: flex;
     flex-direction: row;

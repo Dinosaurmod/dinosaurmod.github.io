@@ -89,6 +89,7 @@ const ThemeHOC = function (WrappedComponent) {
             const theme = this.state.theme;
             // set the theme to dark for 'AMOLED' so everything doesn't get bright
             document.body.setAttribute('theme', (theme === 'dark' || theme === 'AMOLED') ? 'dark' : 'light');
+            document.body.setAttribute('extratheme', (theme === 'AMOLED' || theme === 'custom') ? theme : 'none');
 
             let oldStylesheet = document.querySelector('style#tw-theme-hoc')
             if (oldStylesheet && oldStylesheet.parentNode) {

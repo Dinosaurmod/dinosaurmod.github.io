@@ -16,10 +16,6 @@
     --paint-form-border: var(--ui-black-transparent);
 }
 
-[class^="interface-container"] {
-    background-color: var(--theme-custom-ui-container) !important;
-}
-
 /* Blockly */
 .blocklySvg {
     background-color: var(--ui-secondary) !important;
