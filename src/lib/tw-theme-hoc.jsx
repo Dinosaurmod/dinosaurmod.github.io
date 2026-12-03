@@ -99,7 +99,7 @@ const ThemeHOC = function (WrappedComponent) {
 
             let newStylesheet = document.createElement('style');
             newStylesheet.id = 'tw-theme-hoc';
-            newStylesheet = themeStylesheets[this.state.theme];
+            newStylesheet.textContent = themeStylesheets[this.state.theme];
 
             // Append at the start of <body> we override scratch-gui styles in <head>
             // but are overridden by addon styles at the end of <body>
