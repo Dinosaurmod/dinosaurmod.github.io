@@ -38,6 +38,13 @@ export const getInitialThemeMode = () => {
     }
 };
 
+const themeStylesheets = {
+    'light': null,
+    'dark': darkModeCSS,
+    'AMOLED': AMOLEDModeCSS,
+    'custom': CustomModeCSS,
+}
+
 const darkModeStylesheet = document.createElement('style');
 darkModeStylesheet.textContent = darkModeCSS;
 
@@ -54,7 +61,8 @@ const ThemeHOC = function (WrappedComponent) {
             this.handleQueryChange = this.handleQueryChange.bind(this);
             this.handleClickTheme = this.handleClickTheme.bind(this);
             this.state = {
-                theme: getInitialThemeMode()
+                theme: getInitialThemeMode(),
+                oldTheme: getInitialThemeMode()
             };
         }
         componentDidMount () {
@@ -80,22 +88,25 @@ const ThemeHOC = function (WrappedComponent) {
         }
         updateTheme () {
             const theme = this.state.theme;
-            document.body.setAttribute('theme', (theme === 'dark' || theme === 'AMOLED') ? 'dark' : 'light'); 
             // set the theme to dark for 'AMOLED' so everything doesn't get bright
-            if (theme === 'AMOLED' && !AMOLEDModeStylesheet.parentNode) {
-                // Append at the start of <body> we override scratch-gui styles in <head>
-                // but are overridden by addon styles at the end of <body>
-                document.body.insertBefore(AMOLEDModeStylesheet, document.body.firstChild);
-            } else if (theme === 'dark' && !darkModeStylesheet.parentNode) {
-                // Append at the start of <body> we override scratch-gui styles in <head>
-                // but are overridden by addon styles at the end of <body>
-                document.body.insertBefore(darkModeStylesheet, document.body.firstChild);
+            document.body.setAttribute('theme', (theme === 'dark' || theme === 'AMOLED') ? 'dark' : 'light');
+
+            const oldStylesheet = document.querySelector('style#' + this.state.oldTheme)
+            if (oldStylesheet && oldStylesheet.parentNode) {
+                oldStylesheet.parentNode.removeChild(oldStylesheet);
             }
-            if (!theme === 'AMOLED' && AMOLEDModeStylesheet.parentNode) {
-                AMOLEDModeStylesheet.parentNode.removeChild(AMOLEDModeStylesheet);
-            }
-            if (!theme === 'dark' && darkModeStylesheet.parentNode) {
-                darkModeStylesheet.parentNode.removeChild(darkModeStylesheet);
+            this.setState(state => ({
+                oldTheme: theme
+            }));
+
+            const newStylesheet = document.createElement('style');
+            newStylesheet.id = this.state.theme;
+            newStylesheet = themeStylesheets[this.state.theme];
+
+            // Append at the start of <body> we override scratch-gui styles in <head>
+            // but are overridden by addon styles at the end of <body>
+            if (!newStylesheet.parentNode) {
+                document.body.insertBefore(newStylesheet, document.body.firstChild);
             }
         }
         handleQueryChange () {

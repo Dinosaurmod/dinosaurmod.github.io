@@ -19,7 +19,7 @@
     --menu-bar-background-dark: #101010 !important;
 }
 
-.container {
+[class^="interface-container"] {
     background-color: #000 !important;
 }
 

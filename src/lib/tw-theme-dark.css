@@ -16,7 +16,7 @@
     --paint-form-border: var(--ui-black-transparent);
 }
 
-.container {
+[class^="interface-container"] {
     background-color: #111 !important;
 }
 
