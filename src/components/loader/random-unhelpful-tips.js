@@ -22,6 +22,5 @@ export const tips = [
     "idk",
     "all mods are cool",
     "DinosaurMod is inspired by Snail-IDE",
-    "Want to contribute to DinosaurMod? Check out the GitHub repository!",
     "DinosaurMod is not a mod of Snail-IDE"
 ]
