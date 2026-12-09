@@ -733,7 +733,7 @@ const events = function (isInitialSetup, isStage) {
     `;
 };
 
-const control = function (isInitialSetup, isStage, hello) {
+const control = function (isInitialSetup, isStage, targetId, hello) {
     return `
     <category name="%{BKY_CATEGORY_CONTROL}" id="control" colour="#FFAB19" secondaryColour="#CF8B17">
         <block type="control_wait">
@@ -1142,7 +1142,7 @@ const sensing = function (isInitialSetup, isStage, targetId, hello) {
     `;
 };
 
-const operators = function (isInitialSetup, hello) {
+const operators = function (isInitialSetup, isStage, targetId, hello) {
     const apple = translate('OPERATORS_JOIN_APPLE', 'apple');
     const banana = translate('OPERATORS_JOIN_BANANA', 'banana');
     const pear = translate('OPERATORS_JOIN_PEAR', 'pear');
