@@ -10,6 +10,7 @@ const ACCENT_LIGHTBLUE = 'Light Blue';
 const ACCENT_PURPLE = 'Purple';
 const ACCENT_RED = 'Red';
 const ACCENT_BLUE = 'Blue';
+const ACCENT_CORRUPTED_BLUE = 'Corrupted Blue';
 const ACCENT_SCRATCH = 'Scratch';
 const ACCENT_MAGENTA = 'Magenta';
 const ACCENT_RAINBOW = 'Rainbow';
@@ -20,6 +21,9 @@ const ACCENT_MAP = {
     [ACCENT_RED]: accentRed,
     [ACCENT_BLUE]: {
         'motion-primary': 'hsla(215, 100%, 65%, 1)'
+    },
+    [ACCENT_CORRUPTED_BLUE]: {
+        'motion-primary': 'hsla(244, 23%, 48%, 1)'
     },
     [ACCENT_SCRATCH]: {
         'motion-primary': 'hsla(260, 60%, 60%, 1)'
@@ -74,6 +78,7 @@ export {
     ACCENT_SCRATCH,
     ACCENT_MAGENTA,
     ACCENT_BLUE,
+    ACCENT_CORRUPTED_BLUE,
     ACCENT_RAINBOW,
     ACCENT_MAP
 }
