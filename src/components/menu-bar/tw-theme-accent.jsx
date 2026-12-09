@@ -39,7 +39,7 @@ const options = defineMessages({
     [ACCENT_CORRUPTED_BLUE]: {
         defaultMessage: 'Corrupted Blue',
         description: 'Name of the corrupted blue color scheme. Matches ElectraMod\'s colors.',
-        id: 'tw.accent.blue'
+        id: 'tw.accent.corruptedblue'
     },
     [ACCENT_SCRATCH]: {
         defaultMessage: 'Scratch',
