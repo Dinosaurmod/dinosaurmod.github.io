@@ -29,6 +29,7 @@ class CustomProcedures extends React.Component {
             'handleToggleWarp',
             'handleToggleReturns',
             'handleToggleGlobal',
+            'handleToggleExternal',
             'handleCancel',
             'handleOk',
             'handleChangeType',
@@ -44,6 +45,7 @@ class CustomProcedures extends React.Component {
             warp: false,
             returns: false,
             isglobal: false,
+            external: false,
             editing: false,
             blockColor: '#000000',
             type: 'statement'
@@ -134,6 +136,7 @@ class CustomProcedures extends React.Component {
             warp: this.mutationRoot.getWarp(),
             returns: this.mutationRoot.getReturns(),
             isglobal: this.mutationRoot.getGlobal(),
+            external: this.mutationRoot.getExternal(),
             editing: this.mutationRoot.getEdited(),
             // sometimes color[0] exists but sometimes it doesnt
             // i can blame gsa for this or just do nothing about it :troll:
@@ -227,6 +230,13 @@ class CustomProcedures extends React.Component {
             this.setState({isglobal: newGlobal});
         }
     }
+    handleToggleExternal () {
+        if (this.mutationRoot) {
+            const newExternal = !this.mutationRoot.getExternal();
+            this.mutationRoot.setExternal(newExternal);
+            this.setState({external: newExternal});
+        }
+    }
     handleChangeType (value) {
         if (this.mutationRoot) {
             const newType = value;
@@ -279,6 +289,7 @@ class CustomProcedures extends React.Component {
                 blockColor={this.state.blockColor}
                 returns={this.state.returns}
                 isglobal={this.state.isglobal}
+                external={this.state.external}
                 onAddBoolean={this.handleAddBoolean}
                 onAddCommand={this.handleAddCommand}
                 onAddLabel={this.handleAddLabel}
@@ -291,6 +302,7 @@ class CustomProcedures extends React.Component {
                 onToggleWarp={this.handleToggleWarp}
                 onToggleReturns={this.handleToggleReturns}
                 onToggleIsGlobal={this.handleToggleGlobal}
+                onToggleExternal={this.handleToggleExternal}
                 editing={this.state.editing}
                 selectedType={this.state.type}
                 onOutputTypeChanged={this.handleChangeType}

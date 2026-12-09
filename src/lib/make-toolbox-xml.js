@@ -20,6 +20,10 @@ const motion = function (isInitialSetup, isStage, targetId) {
         'MOTION_STAGE_SELECTED',
         'Stage selected: no motion blocks'
     );
+    const motionVariables = translate(
+        'MOTION_VARIABLES_LABEL',
+        'Motion Variables'
+    );
     return `
     <category name="%{BKY_CATEGORY_MOTION}" id="motion" colour="#4C97FF" secondaryColour="#3373CC">
         ${isStage ? `
@@ -226,7 +230,7 @@ const motion = function (isInitialSetup, isStage, targetId) {
         ${blockSeparator}
         <block type="motion_move_sprite_to_scene_side"/>
         ${blockSeparator}
-        <label text="Motion Variables"></label>
+        <label text="${motionVariables}"></label>
         <block id="${targetId}_xposition" type="motion_xposition"/>
         <block id="${targetId}_yposition" type="motion_yposition"/>
         <block id="${targetId}_direction" type="motion_direction"/>`}
@@ -250,10 +254,22 @@ const xmlEscape = function (unsafe) {
 const looks = function (isInitialSetup, isStage, targetId, costumeName, backdropName) {
     const hello = translate('LOOKS_HELLO', 'Hello, World!');
     const hmm = translate('LOOKS_HMM', 'Hmmm..');
+    const speechLabel = translate(
+        'LOOKS_SPEECH_LABEL',
+        'Speech'
+    );
+    const costumesBackdropsLabel = translate(
+        'LOOKS_COSTUMES_BACKDROPS_LABEL',
+        'Costumes\/Backdrops'
+    );
+    const effectsLabel = translate(
+        'LOOKS_EFFECTS_LABEL',
+        'Effects'
+    );
     return `
     <category name="%{BKY_CATEGORY_LOOKS}" id="looks" colour="#9966FF" secondaryColour="#774DCB">
         ${isStage ? '' : `
-        <label text="Speech"></label>
+        <label text="${speechLabel}"></label>
         <block type="looks_sayforsecs">
             <value name="MESSAGE">
                 <shadow type="text">
@@ -355,7 +371,7 @@ const looks = function (isInitialSetup, isStage, targetId, costumeName, backdrop
                 </value>
             </block>
         ` : `
-            <label text="Costumes\/Backdrops"></label>
+            <label text="${costumesBackdropsLabel}"></label>
             <block id="${targetId}_switchcostumeto" type="looks_switchcostumeto">
                 <value name="COSTUME">
                     <shadow type="looks_costume">
@@ -442,7 +458,7 @@ const looks = function (isInitialSetup, isStage, targetId, costumeName, backdrop
             <block id="${targetId}_stretchGetY" type="looks_stretchGetY"></block>
         `}
         ${blockSeparator}
-        <label text="Effects"></label>
+        <label text="${effectsLabel}"></label>
         <block type="looks_changeeffectby">
             <value name="CHANGE">
                 <shadow type="math_number">
@@ -715,6 +731,7 @@ const events = function (isInitialSetup, isStage) {
 };
 
 const control = function (isInitialSetup, isStage) {
+    const hello = translate('LOOKS_HELLO', 'Hello!');
     return `
     <category name="%{BKY_CATEGORY_CONTROL}" id="control" colour="#FFAB19" secondaryColour="#CF8B17">
         <block type="control_wait">
@@ -832,7 +849,7 @@ const control = function (isInitialSetup, isStage) {
         <block type="control_throw_error">
             <value name="ERROR">
                 <shadow type="text">
-                    <field name="TEXT">Hello!</field>
+                    <field name="TEXT">${hello}</field>
                 </shadow>
             </value>
         </block>
@@ -889,6 +906,7 @@ const sensing = function (isInitialSetup, isStage, targetId) {
     const name = translate('SENSING_ASK_TEXT', 'What\'s your name?');
     // const openDocumentation = translate('OPEN_DOCUMENTATION', 'Open Documentation');
     const helpManual = translate('HELP_MANUAL', 'Help Manual');
+    const hello = translate('LOOKS_HELLO', 'Hello!');
     return `
     <category name="%{BKY_CATEGORY_SENSING}" id="sensing" colour="#4CBFE6" secondaryColour="#2E8EB8">
         ${isStage ? '' : `
@@ -1032,7 +1050,7 @@ const sensing = function (isInitialSetup, isStage, targetId) {
         <block type="sensing_setclipboard">
             <value name="ITEM">
                 <shadow type="text">
-                    <field name="TEXT">Hello!</field>
+                    <field name="TEXT">${hello}</field>
                 </shadow>
             </value>
         </block>
@@ -1128,6 +1146,7 @@ const operators = function (isInitialSetup) {
     const banana = translate('OPERATORS_JOIN_BANANA', 'banana');
     const pear = translate('OPERATORS_JOIN_PEAR', 'pear');
     const letter = translate('OPERATORS_LETTEROF_APPLE', 'a');
+    const hello = translate('LOOKS_HELLO', 'Hello!');
     return `
     <category name="%{BKY_CATEGORY_OPERATORS}" id="operators" colour="#40BF4A" secondaryColour="#389438">
         <block type="operator_add">
@@ -1463,7 +1482,7 @@ const operators = function (isInitialSetup) {
                 </value>
                 <value name="TEXT">
                     <shadow type="text">
-                        <field name="TEXT">Hello!</field>
+                        <field name="TEXT">${hello}</field>
                     </shadow>
                 </value>
             </block>

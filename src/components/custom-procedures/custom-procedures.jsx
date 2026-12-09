@@ -578,6 +578,17 @@ const CustomProcedures = props => {
                         </label>
                         <br />
                     </div>) : null}
+                    <div>
+                        <label>
+                            <input
+                                checked={props.external}
+                                type="checkbox"
+                                onChange={props.onToggleExternal}
+                            />
+                            (External inputs)
+                        </label>
+                        <br />
+                    </div>
                 </div>
                 <Box className={styles.buttonRow}>
                     <button
@@ -621,10 +632,12 @@ CustomProcedures.propTypes = {
     onToggleWarp: PropTypes.func.isRequired,
     onToggleReturns: PropTypes.func.isRequired,
     onToggleIsGlobal: PropTypes.func.isRequired,
+    onToggleExternal: PropTypes.func.isRequired,
     warp: PropTypes.bool.isRequired,
     returns: PropTypes.bool.isRequired,
     editing: PropTypes.bool.isRequired,
     isglobal: PropTypes.bool.isRequired,
+    external: PropTypes.bool.isRequired,
     selectedType: PropTypes.string.isRequired,
     onOutputTypeChanged: PropTypes.func.isRequired,
     onRemoveAllInputs: PropTypes.func.isRequired
