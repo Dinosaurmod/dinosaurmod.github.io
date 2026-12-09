@@ -251,8 +251,7 @@ const xmlEscape = function (unsafe) {
     });
 };
 
-const looks = function (isInitialSetup, isStage, targetId, costumeName, backdropName) {
-    const hello = translate('LOOKS_HELLO', 'Hello, World!');
+const looks = function (isInitialSetup, isStage, targetId, costumeName, backdropName, hello) {
     const hmm = translate('LOOKS_HMM', 'Hmmm..');
     const speechLabel = translate(
         'LOOKS_SPEECH_LABEL',
@@ -261,6 +260,10 @@ const looks = function (isInitialSetup, isStage, targetId, costumeName, backdrop
     const costumesBackdropsLabel = translate(
         'LOOKS_COSTUMES_BACKDROPS_LABEL',
         'Costumes\/Backdrops'
+    );
+    const backdropsLabel = translate(
+        'LOOKS_BACKDROPS_LABEL',
+        'Backdrops'
     );
     const effectsLabel = translate(
         'LOOKS_EFFECTS_LABEL',
@@ -344,7 +347,7 @@ const looks = function (isInitialSetup, isStage, targetId, costumeName, backdrop
         ${blockSeparator}
         `}
         ${isStage ? `
-        <label text="Backdrops"></label>
+        <label text="${backdropsLabel}"></label>
             <block type="looks_switchbackdropto">
                 <value name="BACKDROP">
                     <shadow type="looks_backdrops">
@@ -730,8 +733,7 @@ const events = function (isInitialSetup, isStage) {
     `;
 };
 
-const control = function (isInitialSetup, isStage) {
-    const hello = translate('LOOKS_HELLO', 'Hello!');
+const control = function (isInitialSetup, isStage, hello) {
     return `
     <category name="%{BKY_CATEGORY_CONTROL}" id="control" colour="#FFAB19" secondaryColour="#CF8B17">
         <block type="control_wait">
@@ -902,11 +904,10 @@ const control = function (isInitialSetup, isStage) {
     `;
 };
 
-const sensing = function (isInitialSetup, isStage, targetId) {
+const sensing = function (isInitialSetup, isStage, targetId, hello) {
     const name = translate('SENSING_ASK_TEXT', 'What\'s your name?');
     // const openDocumentation = translate('OPEN_DOCUMENTATION', 'Open Documentation');
     const helpManual = translate('HELP_MANUAL', 'Help Manual');
-    const hello = translate('LOOKS_HELLO', 'Hello!');
     return `
     <category name="%{BKY_CATEGORY_SENSING}" id="sensing" colour="#4CBFE6" secondaryColour="#2E8EB8">
         ${isStage ? '' : `
@@ -1141,12 +1142,11 @@ const sensing = function (isInitialSetup, isStage, targetId) {
     `;
 };
 
-const operators = function (isInitialSetup) {
+const operators = function (isInitialSetup, hello) {
     const apple = translate('OPERATORS_JOIN_APPLE', 'apple');
     const banana = translate('OPERATORS_JOIN_BANANA', 'banana');
     const pear = translate('OPERATORS_JOIN_PEAR', 'pear');
     const letter = translate('OPERATORS_LETTEROF_APPLE', 'a');
-    const hello = translate('LOOKS_HELLO', 'Hello!');
     return `
     <category name="%{BKY_CATEGORY_OPERATORS}" id="operators" colour="#40BF4A" secondaryColour="#389438">
         <block type="operator_add">
@@ -1819,6 +1819,8 @@ const makeToolboxXML = function (isInitialSetup, isStage = true, targetId, categ
     isStage = isInitialSetup || isStage;
     const gap = [categorySeparator];
 
+    const helloText = translate('LOOKS_HELLO', 'Hello!');
+
     costumeName = xmlEscape(costumeName);
     backdropName = xmlEscape(backdropName);
     soundName = xmlEscape(soundName);
@@ -1834,12 +1836,12 @@ const makeToolboxXML = function (isInitialSetup, isStage = true, targetId, categ
         // return `undefined`
     };
     const motionXML = moveCategory('motion') || motion(isInitialSetup, isStage, targetId);
-    const looksXML = moveCategory('looks') || looks(isInitialSetup, isStage, targetId, costumeName, backdropName);
+    const looksXML = moveCategory('looks') || looks(isInitialSetup, isStage, targetId, costumeName, backdropName, helloText);
     const soundXML = moveCategory('sound') || sound(isInitialSetup, isStage, targetId, soundName);
     const eventsXML = moveCategory('event') || events(isInitialSetup, isStage, targetId);
-    const controlXML = moveCategory('control') || control(isInitialSetup, isStage, targetId);
-    const sensingXML = moveCategory('sensing') || sensing(isInitialSetup, isStage, targetId);
-    const operatorsXML = moveCategory('operators') || operators(isInitialSetup, isStage, targetId);
+    const controlXML = moveCategory('control') || control(isInitialSetup, isStage, targetId, helloText);
+    const sensingXML = moveCategory('sensing') || sensing(isInitialSetup, isStage, targetId, helloText);
+    const operatorsXML = moveCategory('operators') || operators(isInitialSetup, isStage, targetId, helloText);
     const menusXML = moveCategory('selectors') || selectors(isInitialSetup, isStage, targetId);
     const variablesXML = moveCategory('data') || variables(isInitialSetup, isStage, targetId);
     const listsXML = moveCategory('lists') || lists(isInitialSetup, isStage, targetId);

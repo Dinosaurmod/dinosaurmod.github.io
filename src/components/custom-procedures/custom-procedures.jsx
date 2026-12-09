@@ -585,7 +585,7 @@ const CustomProcedures = props => {
                                 type="checkbox"
                                 onChange={props.onToggleExternal}
                             />
-                            (External inputs)
+                            Vertical block (External inputs)
                         </label>
                         <br />
                     </div>
