@@ -113,6 +113,8 @@ const SBFileUploaderHOC = function (WrappedComponent) {
                 // pm: Some bad browsers block any file type (Safari) so we need to only add .accept for those which can handle it properly
                 if (isTypeFilterAvailable()) {
                     this.inputElement.accept = '.sb,.sb2,.sb3,.pm,.pmp,.snail,.dino';
+                } else if (/Android/i.test(navigator.userAgent)) {
+                    this.inputElement.accept = '.sb,.sb2,.sb3,.pm,.pmp,.snail,.dino,application/zip,application/octet-stream'; // make sure Android doesn't force media-only pickers
                 }
                 
                 this.inputElement.style = 'display: none;';
