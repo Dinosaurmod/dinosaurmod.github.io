@@ -6,7 +6,7 @@ export default async function ({ addon, console, msg }) {
   let flyOut = null;
   let scrollBar = null;
   let toggle = false;
-  let flyoutLock = false;
+  let flyoutLock = true;
   let closeOnMouseUp = false;
   let scrollAnimation = true;
 

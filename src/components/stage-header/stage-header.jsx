@@ -173,7 +173,7 @@ const StageHeaderComponent = function (props) {
                 []
             ) : (
                 <div className={styles.stageSizeToggleGroup}>
-                    <div>
+                    {/*<div>
                         <Button
                             className={classNames(
                                 styles.stageButton,
@@ -189,7 +189,7 @@ const StageHeaderComponent = function (props) {
                                 src={noStageIcon()}
                             />
                         </Button>
-                    </div>
+                    </div>*/}
                     <div>
                         <Button
                             className={classNames(
