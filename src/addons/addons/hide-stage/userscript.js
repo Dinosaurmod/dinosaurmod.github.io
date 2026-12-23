@@ -1,3 +1,5 @@
+import hideStageIcon from '!../../lib/tw-recolor/build!./icon.svg'
+
 export default async function ({ addon, console, msg }) {
   let stageHidden = false;
   let bodyWrapper;
@@ -49,7 +51,7 @@ export default async function ({ addon, console, msg }) {
     hideStageButton.appendChild(
       Object.assign(document.createElement("img"), {
         className: addon.tab.scratchClass("stage-header_stage-button-icon"),
-        src: addon.self.getResource("/icon.svg") /* rewritten by pull.js */,
+        src: hideStageIcon /*addon.self.getResource("/icon.svg") rewritten by pull.js */,
         alt: msg("hide-stage"),
         draggable: false,
       })

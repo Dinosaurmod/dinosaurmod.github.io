@@ -85,8 +85,8 @@
 }
 
 .sa-lock-object.locked .sa-lock-button {
-  background-color: #80F41A;
-  border-color: #7ed437;
+  background-color: var(--motion-primary,#80F41A);
+  border-color: var(--motion-primary-dark,#7ed437);
 }
 
 .sa-lock-button img {
