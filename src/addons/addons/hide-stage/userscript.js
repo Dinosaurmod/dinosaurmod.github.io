@@ -1,4 +1,4 @@
-import hideStageIcon from '!../../lib/tw-recolor/build!./icon.svg'
+import hideStageIcon from '!../../../lib/tw-recolor/build!./icon.svg';
 
 export default async function ({ addon, console, msg }) {
   let stageHidden = false;
