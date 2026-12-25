@@ -22,7 +22,16 @@ const manifest = {
         "id": "blockFont",
         "type": "text",
         "default": ""
-      }
+      },
+      {
+        "dynamic": true,
+        "name": "Font Size (in pixels)",
+        "id": "blockFontSize",
+        "type": "integer",
+        "min": 1,
+        "default": 16,
+        "max": 50
+      },
     ],
     "userstyles": [],
     "userscripts": [
@@ -33,7 +42,7 @@ const manifest = {
     "info": [
       {
         "type": "notice",
-        "text": "Depending on the font, the width of the letters/symbols in the font can overlap and make the block look weird.",
+        "text": "Depending on the font, the width of the letters/symbols in the font can overlap in the default font size (16px) and make the block look weird.",
         "id": "fontWarning"
       }
     ],

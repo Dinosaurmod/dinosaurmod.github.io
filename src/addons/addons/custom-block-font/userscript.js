@@ -13,6 +13,7 @@ export default async function ({ addon, global, console }) {
         disableFont()
 
         const font = addon.settings.get("blockFont");
+        const size = addon.settings.get("blockFontSize");
         var style = document.createElement("style");
         style.className = "customFontForBlocks";
         style.innerHTML = `
@@ -28,6 +29,7 @@ export default async function ({ addon, global, console }) {
                     .replaceAll("\\", "")
                     .replaceAll("'", "")
                     .replaceAll("}", "")}', sans-serif;
+                font-size: ${size}px;
             }
         `;
         document.body.appendChild(style);
