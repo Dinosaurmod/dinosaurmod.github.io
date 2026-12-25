@@ -1,4 +1,4 @@
-img[id="gui-main-logo"],
-img[id="gui-editor-logo"] {
+img#gui-main-logo,
+img#gui-editor-logo {
     display: none;
 }

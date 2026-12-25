@@ -10,7 +10,7 @@ const manifest = {
     ],
     "tags": [
       "theme",
-      "new",
+      "newsettings",
       "dinosaurmod",
       "beta"
     ],
@@ -31,7 +31,7 @@ const manifest = {
         "min": 1,
         "default": 16,
         "max": 50
-      },
+      }
     ],
     "userstyles": [],
     "userscripts": [
