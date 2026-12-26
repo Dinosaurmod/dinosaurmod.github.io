@@ -526,7 +526,7 @@ const GUIComponent = props => {
                         canShare={canShare}
                         className={styles.menuBarPosition}
                         enableCommunity={enableCommunity}
-                        isDirectoryPickerSupported={() => !!getShowDirectoryPicker()}
+                        isDirectoryPickerSupported={!!getShowDirectoryPicker()}
                         isShared={isShared}
                         logo={logo}
                         renderLogin={renderLogin}

@@ -702,7 +702,7 @@ class MenuBar extends React.Component {
                                             </React.Fragment>
                                         )}</SB3Downloader>
                                     </MenuSection>
-                                    {!!((typeof this.props.isDirectoryPickerSupported) == 'function' ? this.props.isDirectoryPickerSupported() : this.props.isDirectoryPickerSupported) && (
+                                    {!!this.props.isDirectoryPickerSupported && (
                                         <MenuSection>
                                             <SB3Downloader>{(_className, downloadProject, extended) => (
                                                 <React.Fragment>
@@ -1008,10 +1008,7 @@ MenuBar.propTypes = {
     settingsMenuOpen: PropTypes.bool,
     handleSaveProject: PropTypes.func,
     intl: intlShape,
-    isDirectoryPickerSupported: PropTypes.oneOfType([
-        PropTypes.bool,
-        PropTypes.func
-    ]),
+    isDirectoryPickerSupported: PropTypes.bool,
     isPlayerOnly: PropTypes.bool,
     isRtl: PropTypes.bool,
     isShared: PropTypes.bool,
