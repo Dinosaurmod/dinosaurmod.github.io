@@ -287,7 +287,7 @@ class SB3Downloader extends React.Component {
         return children(
             this.props.className,
             this.downloadProject,
-            this.props.showDirectoryPicker && FileSystemAPI.available() ? {
+            FileSystemAPI.showDirectoryPicker ? {
                 saveAsFolder: this.saveAsFolder
             } : {},
             this.props.showSaveFilePicker && FileSystemAPI.available() ? {
