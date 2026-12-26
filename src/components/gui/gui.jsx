@@ -410,6 +410,8 @@ const GUIComponent = props => {
         };
     }, []);
 
+    console.log(!(typeof window.showDirectoryPicker !== 'function' || hasBrokenFilePickers()))
+
     const minWidth = layout.fullSizeMinWidth + Math.max(0, customStageSize.width - layout.referenceWidth);
     return (<MediaQuery minWidth={minWidth}>{isFullSize => {
         const stageSize = resolveStageSize(stageSizeMode, isFullSize);
