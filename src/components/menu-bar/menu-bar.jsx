@@ -702,28 +702,26 @@ class MenuBar extends React.Component {
                                             </React.Fragment>
                                         )}</SB3Downloader>
                                     </MenuSection>
-                                    {this.props.isDirectoryPickerSupported ? (
-                                        <MenuSection>
-                                            <SB3Downloader>{(_className, downloadProject, extended) => (
-                                                <React.Fragment>
-                                                    {extended.available && (
-                                                        <React.Fragment>
-                                                            <MenuItem
-                                                                onClick={this.props.onStartFolderUpload}
-                                                            >
-                                                                {"Load from a folder"}
-                                                            </MenuItem>
-                                                            <MenuItem
-                                                                onClick={this.getSaveToComputerHandler(extended.saveAsFolder)}
-                                                            >
-                                                                {"Export project to folder"}
-                                                            </MenuItem>
-                                                        </React.Fragment>
-                                                    )}
-                                                </React.Fragment>
-                                            )}</SB3Downloader>
-                                        </MenuSection>
-                                    ) : null}
+                                    <MenuSection>
+                                        <SB3Downloader>{(_className, downloadProject, extended) => (
+                                            <React.Fragment>
+                                                {extended.available && (
+                                                    <React.Fragment>
+                                                        <MenuItem
+                                                            onClick={this.props.onStartFolderUpload}
+                                                        >
+                                                            {"Load from a folder"}
+                                                        </MenuItem>
+                                                        <MenuItem
+                                                            onClick={this.getSaveToComputerHandler(extended.saveAsFolder)}
+                                                        >
+                                                            {"Export project to folder"}
+                                                        </MenuItem>
+                                                    </React.Fragment>
+                                                )}
+                                            </React.Fragment>
+                                        )}</SB3Downloader>
+                                    </MenuSection>
                                     {this.props.onClickPackager && (
                                         <MenuSection>
                                             <MenuItem
