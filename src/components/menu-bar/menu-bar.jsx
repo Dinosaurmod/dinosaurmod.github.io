@@ -403,7 +403,6 @@ class MenuBar extends React.Component {
     }
     handleClickDownloadLogs() { downloadLogs(); }
     render () {
-        console.log(this.props.isDirectoryPickerSupported)
         const saveNowMessage = (
             <FormattedMessage
                 defaultMessage="Save now"
@@ -703,7 +702,7 @@ class MenuBar extends React.Component {
                                             </React.Fragment>
                                         )}</SB3Downloader>
                                     </MenuSection>
-                                    {!!this.props.isDirectoryPickerSupported && (
+                                    {this.props.isDirectoryPickerSupported && (
                                         <MenuSection>
                                             <SB3Downloader>{(_className, downloadProject, extended) => (
                                                 <React.Fragment>
