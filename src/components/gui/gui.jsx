@@ -49,6 +49,7 @@ import layout, {STAGE_SIZE_MODES} from '../../lib/layout-constants';
 import {resolveStageSize} from '../../lib/screen-utils';
 
 import {isRendererSupported, isBrowserSupported} from '../../lib/tw-environment-support-prober';
+import {getShowDirectoryPicker} from  '../../lib/tw-file-system-access';
 
 import {persistAccentCustom, CUSTOM_ACCENTS_KEY, SELECTED_CUSTOM_ACCENT_KEY} from '../../lib/themes/accentPersistance';
 
@@ -525,7 +526,7 @@ const GUIComponent = props => {
                         canShare={canShare}
                         className={styles.menuBarPosition}
                         enableCommunity={enableCommunity}
-                        isDirectoryPickerSupported={!!window.showDirectoryPicker}
+                        isDirectoryPickerSupported={() => !!getShowDirectoryPicker()}
                         isShared={isShared}
                         logo={logo}
                         renderLogin={renderLogin}
