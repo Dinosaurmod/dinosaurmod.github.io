@@ -567,28 +567,32 @@ const CustomProcedures = props => {
                         </label>
                         <br />
                     </div>) : null}
-                    {!!(new URLSearchParams(location.search)).has('livetests') ? (<div>
-                        <label>
-                            <input
-                                checked={props.isglobal}
-                                type="checkbox"
-                                onChange={props.onToggleIsGlobal}
-                            />
-                            Global custom block
-                        </label>
-                        <br />
-                    </div>
-                    <div>
-                        <label>
-                            <input
-                                checked={props.external}
-                                type="checkbox"
-                                onChange={props.onToggleExternal}
-                            />
-                            Vertical block (External inputs)
-                        </label>
-                        <br />
-                    </div>) : null}
+                    {!!(new URLSearchParams(location.search)).has('livetests') ? (
+                        <React.Fragment>
+                            <div>
+                                <label>
+                                    <input
+                                        checked={props.isglobal}
+                                        type="checkbox"
+                                        onChange={props.onToggleIsGlobal}
+                                    />
+                                    Global custom block
+                                </label>
+                                <br />
+                            </div>
+                            <div>
+                                <label>
+                                    <input
+                                        checked={props.external}
+                                        type="checkbox"
+                                        onChange={props.onToggleExternal}
+                                    />
+                                    Vertical block (External inputs)
+                                </label>
+                                <br />
+                            </div>
+                        </React.Fragment>
+                    ) : null}
                 </div>
                 <Box className={styles.buttonRow}>
                     <button
