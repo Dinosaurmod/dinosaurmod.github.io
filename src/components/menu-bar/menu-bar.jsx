@@ -702,7 +702,7 @@ class MenuBar extends React.Component {
                                             </React.Fragment>
                                         )}</SB3Downloader>
                                     </MenuSection>
-                                    {this.props.isDirectoryPickerSupported && (
+                                    {this.props.isDirectoryPickerSupported ? (
                                         <MenuSection>
                                             <SB3Downloader>{(_className, downloadProject, extended) => (
                                                 <React.Fragment>
@@ -723,7 +723,7 @@ class MenuBar extends React.Component {
                                                 </React.Fragment>
                                             )}</SB3Downloader>
                                         </MenuSection>
-                                    )}
+                                    ) : null}
                                     {this.props.onClickPackager && (
                                         <MenuSection>
                                             <MenuItem
