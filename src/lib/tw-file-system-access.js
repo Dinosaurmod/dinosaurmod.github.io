@@ -12,7 +12,7 @@ const hasChromium157FilePickerBug = () => {
     }
     const chromeMatch = navigator.userAgent.match(/Chrome\/(\d+)/);
     // Add an upper bound when Chrome fixes it...
-    return !!chromeMatch && Number(chromeMatch[1]) >= 157;
+    return !!chromeMatch && Number(chromeMatch[1]) == 157;
 };
 
 /**
