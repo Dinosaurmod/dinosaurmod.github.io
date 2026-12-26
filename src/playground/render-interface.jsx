@@ -395,9 +395,9 @@ class Interface extends React.Component {
                             {(hasChromium157FilePickerBug()) && (
                                 <div className={styles.remixWarningBox}>
                                     <p>
-                                        The latest version of Chrome 157 and Edge 157 has a bug that broke our open and save file dialogs.
-                                        Until you upgrade your browser to 158 or newer, saving projects will always download a new copy of your project instead of overwriting the original file.
-                                        (Folders don't work for now)
+                                        Version 157 of Chrome and Edge has a bug that broke our open and save file dialogs.
+                                        Until you upgrade your (Chromium) browser to 158 or newer, saving projects will always download a new copy of your project instead of overwriting the original file.
+                                        (Folders won't work until then either)
                                     </p>
                                 </div>
                             )}
