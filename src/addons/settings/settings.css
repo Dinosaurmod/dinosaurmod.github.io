@@ -377,6 +377,9 @@ a:active, a:focus {
     outline: none;
     box-shadow: 0 0 0 3px $motion-transparent;
 }
+[theme="dark"][extratheme="AMOLED"] .switch {
+    background: #333333 !important;
+}
 
 .tag-container {
     display: flex;
