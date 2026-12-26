@@ -444,6 +444,7 @@ class MenuBar extends React.Component {
                 {remixMessage}
             </Button>
         );
+        console.log((typeof this.props.isDirectoryPickerSupported) == 'function' ? this.props.isDirectoryPickerSupported() : this.props.isDirectoryPickerSupported)
         // Show the About button only if we have a handler for it (like in the desktop app)
         const aboutButton = this.buildAboutMenu(this.props.onClickAbout);
         const menuBar = (
