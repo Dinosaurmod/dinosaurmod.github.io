@@ -403,6 +403,7 @@ class MenuBar extends React.Component {
     }
     handleClickDownloadLogs() { downloadLogs(); }
     render () {
+        console.log(this.props.isDirectoryPickerSupported)
         const saveNowMessage = (
             <FormattedMessage
                 defaultMessage="Save now"
