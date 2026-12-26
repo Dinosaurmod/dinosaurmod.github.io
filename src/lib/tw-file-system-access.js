@@ -59,6 +59,7 @@ const getShowDirectoryPicker = () => {
 
 export {
     hasChromium157FilePickerBug,
+    hasBrokenFilePickers,
     getShowOpenFilePicker,
     getShowSaveFilePicker,
     getShowDirectoryPicker
