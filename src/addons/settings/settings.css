@@ -28,6 +28,9 @@ body[theme="dark"] {
     color: white;
     color-scheme: dark;
 }
+body[theme="dark"][extratheme="AMOLED"] {
+    background-color: #000000 !important;
+}
 
 a[href] {
     color: #2a67eb;
@@ -66,6 +69,9 @@ a:active, a:focus {
 [theme="dark"] .header {
     background-color: #222222;
 }
+[theme="dark"][extratheme="AMOLED"] .header {
+    background-color: #101010 !important;
+}
 @media (max-width: 700px) {
     .header {
         padding-left: 5px;
@@ -97,6 +103,10 @@ a:active, a:focus {
     color: #fff;
     background: #222222;
     border-color: #000;
+}
+[theme="dark"][extratheme="AMOLED"] .button {
+    background: #080808 !important;
+    border-color: #2D2D2D !important;
 }
 .button:hover {
     background: #aaaaaa;
@@ -147,6 +157,10 @@ a:active, a:focus {
     color: white;
     background-color: #111111;
     border-color: #222222;
+}
+[theme="dark"][extratheme="AMOLED"] .search-container {
+    background-color: #080808 !important;
+    border-color: #2D2D2D !important;
 }
 .search-input:not([value=""]) ~ .search-button {
     background-image: url("./icons/clear.svg") !important;
@@ -251,6 +265,10 @@ a:active, a:focus {
 }
 [theme="dark"] .addon-dirty {
     background: rgb(39, 50, 53);
+}
+[theme="dark"][extratheme="AMOLED"] .addon {
+    background-color: #101010;
+    border-color: #343434;
 }
 
 .addon-header {
@@ -495,6 +513,10 @@ a:active, a:focus {
     background: #222222;
     border: 1px solid #000;
 }
+[theme="dark"][extratheme="AMOLED"] .setting input {
+    background: #080808 !important;
+    border: 1px solid #2D2D2D !important;
+}
 .setting input:focus, .setting input:active {
     outline: none;
     border-color: $motion-primary;
@@ -574,6 +596,10 @@ a:active, a:focus {
     color: #fff;
     background: #222222;
     border-color: #000000;
+}
+[theme="dark"][extratheme="AMOLED"] .select-option {
+    background: #080808 !important;
+    border-color: #2D2D2D !important;
 }
 .select-option:first-child {
     border-top-left-radius: 4px;

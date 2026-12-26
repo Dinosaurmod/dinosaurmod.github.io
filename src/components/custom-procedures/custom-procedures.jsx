@@ -577,7 +577,7 @@ const CustomProcedures = props => {
                             Global custom block
                         </label>
                         <br />
-                    </div>) : null}
+                    </div>
                     <div>
                         <label>
                             <input
@@ -588,7 +588,7 @@ const CustomProcedures = props => {
                             Vertical block (External inputs)
                         </label>
                         <br />
-                    </div>
+                    </div>) : null}
                 </div>
                 <Box className={styles.buttonRow}>
                     <button

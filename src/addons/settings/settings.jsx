@@ -29,7 +29,7 @@ import settingsTranslationsEnglish from './en.json';
 import settingsTranslationsOther from './translations.json';
 import upstreamMeta from '../generated/upstream-meta.json';
 import { detectLocale } from '../../lib/detect-locale';
-import { getInitialDarkMode } from '../../lib/tw-theme-hoc.jsx';
+import { getInitialDarkMode, getInitialThemeMode } from '../../lib/tw-theme-hoc.jsx';
 import SettingsStore from '../settings-store-singleton';
 import Channels from '../channels';
 import extensionImage from './icons/extension.svg';
@@ -71,7 +71,9 @@ if (locale !== 'en') {
 document.title = `${settingsTranslations.title} - DinosaurMod`;
 
 const theme = getInitialDarkMode() ? 'dark' : 'light';
+const isAMOLED = theme == 'dark' && getInitialThemeMode() == 'AMOLED';
 document.body.setAttribute('theme', theme);
+document.body.setAttribute('extratheme', isAMOLED ? 'AMOLED' : 'none');
 
 let _throttleTimeout;
 const postThrottledSettingsChange = store => {

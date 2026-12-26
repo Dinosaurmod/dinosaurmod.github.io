@@ -920,7 +920,7 @@ Blocks.defaultOptions = {
     },
     comments: true,
     collapse: false,
-    externalInputs: true,
+    externalInputs: !!(new URLSearchParams(location.search)).has('livetests'),
     sounds: false
 };
 

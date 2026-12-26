@@ -30,7 +30,7 @@ import settings_entries from '../addons/generated/l10n-settings-entries.js';
 
 import AppStateHOC from "../lib/app-state-hoc.jsx";
 
-import { getInitialDarkMode } from '../lib/tw-theme-hoc.jsx';
+import { getInitialDarkMode, getInitialThemeMode } from '../lib/tw-theme-hoc.jsx';
 
 const onExportSettings = settings => {
     const blob = new Blob([JSON.stringify(settings)]);
@@ -108,9 +108,16 @@ const waitForStore = setInterval(() => {
         let previousAccentValue = null;
 
         setInterval(() => {
-            const themeValue = getInitialDarkMode() ? 'dark' : 'light';
+            /*const themeValue = getInitialDarkMode() ? 'dark' : 'light';
             if (themeValue !== previousThemeValue) {
                 document.body.setAttribute("theme", themeValue)
+                previousThemeValue = themeValue;
+            }*/
+            const themeValue = getInitialThemeMode();
+            const isDark = getInitialDarkMode();
+            if (themeValue !== previousThemeValue) {
+                document.body.setAttribute("theme", isDark ? 'dark' : 'light');
+                document.body.setAttribute("extratheme", themeValue == 'AMOLED' ? 'AMOLED' : 'none');
                 previousThemeValue = themeValue;
             }
             const accentValue = localStorage.getItem(ACCENT_KEY)

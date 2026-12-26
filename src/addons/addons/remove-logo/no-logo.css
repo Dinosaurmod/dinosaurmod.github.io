@@ -1,4 +1,4 @@
-img#gui-main-logo,
-img#gui-editor-logo {
+div[class^=menu-bar_menu-bar-item] > img#gui-main-logo,
+div[class^=menu-bar_menu-bar-item] > img#gui-editor-logo {
     display: none;
 }
