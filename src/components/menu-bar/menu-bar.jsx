@@ -705,7 +705,7 @@ class MenuBar extends React.Component {
                                     <MenuSection>
                                         <SB3Downloader>{(_className, downloadProject, extended) => (
                                             <React.Fragment>
-                                                {extended.available && (
+                                                {extended.folderAvailable && (
                                                     <React.Fragment>
                                                         <MenuItem
                                                             onClick={this.props.onStartFolderUpload}

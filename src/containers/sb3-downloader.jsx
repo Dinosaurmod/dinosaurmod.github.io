@@ -285,28 +285,23 @@ class SB3Downloader extends React.Component {
             children
         } = this.props;
 
-        let thirdChild = {};
-        if (this.props.showDirectoryPicker != null && FileSystemAPI.available()) {
-            thirdChild.saveAsFolder = this.saveAsFolder;
-        }
-        if (this.props.showSaveFilePicker && FileSystemAPI.available()) {
-            thirdChild.available = true;
-            thirdChild.name = this.props.fileHandle ? this.props.fileHandle.name : null;
-            thirdChild.saveAsNew = this.saveAsNew;
-            thirdChild.saveToLastFile = this.saveToLastFile;
-            thirdChild.saveToLastFileOrNew = this.saveToLastFileOrNew;
-            thirdChild.smartSave = this.saveToLastFileOrNew;
-        } else {
-            thirdChild.available = false;
-            thirdChild.smartSave = this.downloadProject;
-        }
-        window.thirdChild = thirdChild;
-        console.log(thirdChild, this.props.showSaveFilePicker, this.props.showDirectoryPicker, FileSystemAPI.available())
-
         return children(
             this.props.className,
             this.downloadProject,
-            thirdChild
+            FileSystemAPI.available() ? {
+                available: true,
+                name: this.props.fileHandle ? this.props.fileHandle.name : null,
+                saveAsNew: (this.props.showSaveFilePicker != null) ? this.saveAsNew : null,
+                saveToLastFile: (this.props.showSaveFilePicker != null) ? this.saveToLastFile : null,
+                saveToLastFileOrNew: (this.props.showSaveFilePicker != null) ? this.saveToLastFileOrNew : null,
+                smartSave: (this.props.showSaveFilePicker != null) ? this.saveToLastFileOrNew : this.downloadProject,
+                folderAvailable: this.props.showDirectoryPicker != null
+                saveAsFolder: (this.props.showDirectoryPicker != null) ? this.saveAsFolder : null
+            } : {
+                available: false,
+                folderAvailable: false,
+                smartSave: this.downloadProject
+            }
         );
     }
 }
