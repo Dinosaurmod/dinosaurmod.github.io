@@ -687,6 +687,7 @@ const events = function (isInitialSetup, isStage) {
         </block>
         <block type="event_whenkeypressed"></block>
         <block type="event_whenkeyhit"></block>
+        <block type="event_whenkeyreleased"></block>
         <block type="event_whenmousescrolled"></block>
         ${isStage ? `
             <block type="event_whenstageclicked"/>
@@ -1034,6 +1035,11 @@ const sensing = function (isInitialSetup, isStage, targetId, hello) {
             </value>
         </block>
         <block type="sensing_keyhit">
+            <value name="KEY_OPTION">
+                <shadow type="sensing_keyoptions"/>
+            </value>
+        </block>
+        <block type="sensing_keyreleased">
             <value name="KEY_OPTION">
                 <shadow type="sensing_keyoptions"/>
             </value>
