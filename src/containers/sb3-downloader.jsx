@@ -284,23 +284,27 @@ class SB3Downloader extends React.Component {
         const {
             children
         } = this.props;
+        
+        let thirdChild = {};
+        if (this.props.showDirectoryPicker != null && FileSystemAPI.available()) {
+            thirdChild.saveAsFolder = this.saveAsFolder;
+        }
+        if (this.props.showSaveFilePicker && FileSystemAPI.available()) {
+            thirdChild.available = true;
+            thirdChild.name = this.props.fileHandle ? this.props.fileHandle.name : null;
+            thirdChild.saveAsNew = this.saveAsNew;
+            thirdChild.saveToLastFile = this.saveToLastFile;
+            thirdChild.saveToLastFileOrNew = this.saveToLastFileOrNew;
+            thirdChild.smartSave = this.saveToLastFileOrNew;
+        } else {
+            thirdChild.available = false;
+            thirdChild.smartSave = this.downloadProject;
+        }
+
         return children(
             this.props.className,
             this.downloadProject,
-            this.props.showDirectoryPicker != null && FileSystemAPI.available() ? {
-                saveAsFolder: this.saveAsFolder
-            } : {},
-            this.props.showSaveFilePicker && FileSystemAPI.available() ? {
-                available: true,
-                name: this.props.fileHandle ? this.props.fileHandle.name : null,
-                saveAsNew: this.saveAsNew,
-                saveToLastFile: this.saveToLastFile,
-                saveToLastFileOrNew: this.saveToLastFileOrNew,
-                smartSave: this.saveToLastFileOrNew
-            } : {
-                available: false,
-                smartSave: this.downloadProject
-            }
+            thirdChild
         );
     }
 }
