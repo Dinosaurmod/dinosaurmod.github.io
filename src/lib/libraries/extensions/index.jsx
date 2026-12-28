@@ -747,13 +747,13 @@ const menuItems = [
     },
     {
         name: 'Jul Mik Utilities',
-        extensionId: 'https://electramod-extensions-gallery.vercel.app/extensions/julmik6478/julmik_utilities.js',
+        extensionId: 'https://dinosaurmod.github.io/julmik_utilities.js',
         credits: 'V1 & V2 by julmik6478, V3 by Aness6040',
         description: 'An Extension of Blocks Utilities by Jul Mik (V1 and V2 when named Jul Mik Blocks with Turbobuilder) and helped by Aness6040 (Actual v3)',
-        iconURL: 'https://electramod-extensions-gallery.vercel.app/images/julmik6478/julmik_utilities.svg',
+        iconURL: 'https://dinosaurmod.github.io/julmik_utilities.svg',
         featured: true
     },
-    {
+    /*{
         name: 'More Keys Event',
         extensionId: 'https://ldsjvg.webwave.dev/lib/ldsjvg/more-keys-ltair3aw.js',
         iconURL: defaultExtensionIcon,
@@ -761,7 +761,7 @@ const menuItems = [
         description: 'This extension adds a hat block with support for f1, f2, f3... keys and alt key.',
         extDeveloper: 'julmik6478',
         featured: true
-    },
+    }, The extension is no longer accessible and julmik6478's account has disappeared*/
     {
         name: 'Keys+',
         extensionId: 'https://raw.githubusercontent.com/Dinosaurmod/extensions/refs/heads/main/src/extensions/keys-plus-extension.js',
