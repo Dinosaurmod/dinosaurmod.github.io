@@ -126,7 +126,8 @@ const pmDevelopers = [
 // todo: should translators be only named or...?
 const pmTranslators = [
     'GabsTheCuriousKid',
-    'Supermetafora204321'
+    'Supermetafora204321',
+    'amadoucdiop-sketch'
 ].map(fromHardcodedGithub);
 const pmTranslatorsNamed = [
     ''
