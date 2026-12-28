@@ -445,7 +445,7 @@ const SoundEditor = props => (
                     img={bitcrushIcon}
                     title={"Bit-Crush"}
                     onClick={props.onBitCrush}
-                />*/}
+                />
                 <IconButton
                     className={styles.effectButton}
                     img={higherPitchIcon}
@@ -457,7 +457,7 @@ const SoundEditor = props => (
                     img={lowerPitchIcon}
                     title={"Lower Pitch"}
                     onClick={props.onLowerPitch}
-                />
+                />*/}
                 <IconButton
                     className={styles.effectButton}
                     img={megaphoneIcon}

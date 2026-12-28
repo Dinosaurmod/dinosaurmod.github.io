@@ -249,16 +249,16 @@ body[coloraccent="custom"] {
 }
 
 body[extratheme="AMOLED"] {
-    --motion-primary: #333333 !important;
+    /*--motion-primary: #343434 !important;
     --motion-tertiary: #252525 !important;
-    --motion-transparent: #33333359 !important;
-    --motion-light-transparent: #25252526 !important;
+    --motion-transparent: #34343459 !important;
+    --motion-light-transparent: #25252526 !important;*/
     
     --motion-primary-dark: #101010 !important;
 
-    --paint-motion-primary: #333333 !important;
+    --paint-motion-primary: #343434 !important;
     --paint-motion-tertiary: #252525 !important;
-    --paint-motion-transparent: #33333359 !important;
+    --paint-motion-transparent: #34343459 !important;
     
     --menu-bar-background: var(--motion-primary);
     --menu-bar-background-dark: var(--motion-primary-dark);

@@ -9,7 +9,7 @@ const Pixel = require('./Grand9K-Pixel.ttf');
 // const Scratch = require('./Scratch.tff');
 
 /* Turbowarp Fonts */
-const Mopeds = require('./ScratchSavers_b2.ttf');
+const Mopeds = require('./ScratchSavers_b2.ttf'); // todo: Get the mopeds, chinese, korean and japanese fonts to be supported in the vectorize tool
 
 /* PenguinMod Fonts */
 const Branches = require('./Xtraflexidisc.otf');
