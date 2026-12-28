@@ -295,7 +295,7 @@ class SB3Downloader extends React.Component {
                 saveToLastFile: (this.props.showSaveFilePicker != null) ? this.saveToLastFile : null,
                 saveToLastFileOrNew: (this.props.showSaveFilePicker != null) ? this.saveToLastFileOrNew : null,
                 smartSave: (this.props.showSaveFilePicker != null) ? this.saveToLastFileOrNew : this.downloadProject,
-                folderAvailable: this.props.showDirectoryPicker != null
+                folderAvailable: this.props.showDirectoryPicker != null,
                 saveAsFolder: (this.props.showDirectoryPicker != null) ? this.saveAsFolder : null
             } : {
                 available: false,
