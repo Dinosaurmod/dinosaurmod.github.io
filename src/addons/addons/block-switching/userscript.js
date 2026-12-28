@@ -629,6 +629,9 @@ export default async function ({ addon, console, msg }) {
           opcode: "event_whenkeyhit",
         },
         {
+          opcode: "event_whenkeyreleased",
+        },
+        {
           opcode: "sensing_keypressed",
           createInputs: {
             KEY_OPTION: {
@@ -638,6 +641,14 @@ export default async function ({ addon, console, msg }) {
         },
         {
           opcode: "sensing_keyhit",
+          createInputs: {
+            KEY_OPTION: {
+              shadowType: "sensing_keyoptions",
+            },
+          },
+        },
+        {
+          opcode: "sensing_keyreleased",
           createInputs: {
             KEY_OPTION: {
               shadowType: "sensing_keyoptions",
@@ -647,9 +658,52 @@ export default async function ({ addon, console, msg }) {
         noopSwitch,
       ];
       blockSwitches["event_whenkeyhit"] = [
-        noopSwitch,
         {
           opcode: "event_whenkeypressed",
+        },
+        {
+          opcode: "event_whenkeyreleased",
+        },
+        {
+          opcode: "sensing_keyhit",
+          createInputs: {
+            KEY_OPTION: {
+              shadowType: "sensing_keyoptions",
+            },
+          },
+        },
+        {
+          opcode: "sensing_keypressed",
+          createInputs: {
+            KEY_OPTION: {
+              shadowType: "sensing_keyoptions",
+            },
+          },
+        },
+        {
+          opcode: "sensing_keyreleased",
+          createInputs: {
+            KEY_OPTION: {
+              shadowType: "sensing_keyoptions",
+            },
+          },
+        },
+        noopSwitch,
+      ];
+      blockSwitches["event_whenkeyreleased"] = [
+        {
+          opcode: "event_whenkeypressed",
+        },
+        {
+          opcode: "event_whenkeyhit",
+        },
+        {
+          opcode: "sensing_keyreleased",
+          createInputs: {
+            KEY_OPTION: {
+              shadowType: "sensing_keyoptions",
+            },
+          },
         },
         {
           opcode: "sensing_keypressed",
@@ -667,6 +721,7 @@ export default async function ({ addon, console, msg }) {
             },
           },
         },
+        noopSwitch,
       ];
       blockSwitches["event_whentouchingobject"] = [
         {
@@ -1212,10 +1267,16 @@ export default async function ({ addon, console, msg }) {
           opcode: "sensing_keyhit",
         },
         {
-          opcode: "event_whenkeyhit",
+          opcode: "sensing_keyreleased",
         },
         {
           opcode: "event_whenkeypressed",
+        },
+        {
+          opcode: "event_whenkeyhit",
+        },
+        {
+          opcode: "event_whenkeyreleased",
         },
       ];
       blockSwitches["sensing_keyhit"] = [
@@ -1223,10 +1284,34 @@ export default async function ({ addon, console, msg }) {
           opcode: "sensing_keypressed",
         },
         {
+          opcode: "sensing_keyreleased",
+        },
+        {
           opcode: "event_whenkeyhit",
         },
         {
           opcode: "event_whenkeypressed",
+        },
+        {
+          opcode: "event_whenkeyreleased",
+        },
+        noopSwitch,
+      ];
+      blockSwitches["sensing_keyreleased"] = [
+        {
+          opcode: "sensing_keypressed",
+        },
+        {
+          opcode: "sensing_keyhit",
+        },
+        {
+          opcode: "event_whenkeyreleased",
+        },
+        {
+          opcode: "event_whenkeypressed",
+        },
+        {
+          opcode: "event_whenkeyhit",
         },
         noopSwitch,
       ];
