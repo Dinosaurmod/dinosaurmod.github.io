@@ -284,7 +284,7 @@ class SB3Downloader extends React.Component {
         const {
             children
         } = this.props;
-        
+
         let thirdChild = {};
         if (this.props.showDirectoryPicker != null && FileSystemAPI.available()) {
             thirdChild.saveAsFolder = this.saveAsFolder;
@@ -300,6 +300,7 @@ class SB3Downloader extends React.Component {
             thirdChild.available = false;
             thirdChild.smartSave = this.downloadProject;
         }
+        console.log(thirdChild)
 
         return children(
             this.props.className,
