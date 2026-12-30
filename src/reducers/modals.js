@@ -17,6 +17,7 @@ const MODAL_SETTINGS = 'settingsModal';
 const MODAL_CUSTOM_EXTENSION = 'customExtensionModal';
 const MODAL_RESTORE_POINTS = 'restorePointModal';
 const MODAL_FONTS = 'fontsModal';
+const MODAL_PAINT_SETTINGS = 'paintSettingsModal';
 
 const initialState = {
     [MODAL_BACKDROP_LIBRARY]: false,
@@ -35,6 +36,7 @@ const initialState = {
     [MODAL_CUSTOM_EXTENSION]: false,
     [MODAL_RESTORE_POINTS]: false,
     [MODAL_FONTS]: false,
+    [MODAL_PAINT_SETTINGS]: false,
     extensionModalSwapId: null
 };
 
@@ -117,6 +119,9 @@ const openRestorePointModal = function () {
 const openFontsModal = function () {
     return openModal(MODAL_FONTS);
 };
+const openPaintSettingsModal = function () {
+    return openModal(MODAL_PAINT_SETTINGS);
+};
 const closeBackdropLibrary = function () {
     return closeModal(MODAL_BACKDROP_LIBRARY);
 };
@@ -165,6 +170,9 @@ const closeRestorePointModal = function () {
 const closeFontsModal = function () {
     return closeModal(MODAL_FONTS);
 };
+const closePaintSettingsModal = function () {
+    return closeModal(MODAL_PAINT_SETTINGS);
+};
 export {
     reducer as default,
     initialState as modalsInitialState,
@@ -184,6 +192,7 @@ export {
     openCustomExtensionModal,
     openRestorePointModal,
     openFontsModal,
+    openPaintSettingsModal,
     closeBackdropLibrary,
     closeCostumeLibrary,
     closeExtensionLibrary,
@@ -199,5 +208,6 @@ export {
     closeCustomAccentModal,
     closeCustomExtensionModal,
     closeRestorePointModal,
-    closeFontsModal
+    closeFontsModal,
+    closePaintSettingsModal
 };

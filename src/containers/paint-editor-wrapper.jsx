@@ -5,7 +5,7 @@ import VM from 'scratch-vm';
 import PaintEditor from '../lib/tw-scratch-paint';
 import {inlineSvgFonts} from 'scratch-svg-renderer';
 import ErrorBoundaryHOC from '../lib/error-boundary-hoc.jsx';
-import {openFontsModal} from '../reducers/modals';
+import {openFontsModal, openPaintSettingsModal} from '../reducers/modals';
 
 import {connect} from 'react-redux';
 
@@ -89,6 +89,7 @@ PaintEditorWrapper.propTypes = {
         height: PropTypes.number
     }),
     onManageFonts: PropTypes.func.isRequired,
+    onOpenSettingsModal: PropTypes.func.isRequired,
     imageFormat: PropTypes.string.isRequired,
     imageId: PropTypes.string.isRequired,
     isDark: PropTypes.bool,
@@ -97,6 +98,7 @@ PaintEditorWrapper.propTypes = {
     rotationCenterY: PropTypes.number,
     rtl: PropTypes.bool,
     selectedCostumeIndex: PropTypes.number.isRequired,
+    settingsModalVisible: PropTypes.bool.isRequired,
     vm: PropTypes.instanceOf(VM)
 };
 
@@ -114,6 +116,7 @@ const mapStateToProps = (state, {selectedCostumeIndex}) => {
         rotationCenterY: costume && costume.rotationCenterY,
         imageFormat: costume && costume.dataFormat,
         imageId: targetId && `${targetId}${costume.skinId}`,
+        settingsModalVisible: state.scratchGui.modals.paintSettingsModal,
         rtl: state.locales.isRtl,
         selectedCostumeIndex: index,
         vm: state.scratchGui.vm,
@@ -122,7 +125,8 @@ const mapStateToProps = (state, {selectedCostumeIndex}) => {
 };
 
 const mapDispatchToProps = dispatch => ({
-    onManageFonts: () => dispatch(openFontsModal())
+    onManageFonts: () => dispatch(openFontsModal()),
+    onOpenSettingsModal: () => dispatch(openPaintSettingsModal())
 });
 
 export default ErrorBoundaryHOC('paint')(connect(

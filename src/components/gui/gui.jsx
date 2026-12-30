@@ -44,6 +44,7 @@ import TWRestorePointManager from '../../containers/tw-restore-point-manager.jsx
 import TWFontsModal from '../../containers/tw-fonts-modal.jsx';
 
 import DMCustomAccentModal from '../../containers/dm-new-custom-accent-modal.jsx';
+import DMPaintSettingsModal from '../../containers/dm-paint-settings-modal.jsx';
 
 import layout, {STAGE_SIZE_MODES} from '../../lib/layout-constants';
 import {resolveStageSize} from '../../lib/screen-utils';
@@ -186,6 +187,7 @@ const GUIComponent = props => {
         usernameModalVisible,
         settingsModalVisible,
         customAccentModalVisible,
+        paintSettingsModalVisible,
         customExtensionModalVisible,
         fontsModalVisible,
         isPlayground,
@@ -423,6 +425,7 @@ const GUIComponent = props => {
                 {customExtensionModalVisible && <TWCustomExtensionModal />}
                 {fontsModalVisible && <TWFontsModal />}
                 {customAccentModalVisible && <DMCustomAccentModal />}
+                {paintSettingsModalVisible && <DMPaintSettingsModal />}
             </React.Fragment>
         );
 
@@ -800,6 +803,7 @@ GUIComponent.propTypes = {
     settingsModalVisible: PropTypes.bool,
     customExtensionModalVisible: PropTypes.bool,
     customAccentModalVisible: PropTypes.bool,
+    paintSettingsModalVisible: PropTypes.bool,
     fontsModalVisible: PropTypes.bool,
     vm: PropTypes.instanceOf(VM).isRequired
 };

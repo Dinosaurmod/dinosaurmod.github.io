@@ -166,6 +166,7 @@ const mapStateToProps = state => {
         usernameModalVisible: state.scratchGui.modals.usernameModal,
         settingsModalVisible: state.scratchGui.modals.settingsModal,
         customExtensionModalVisible: state.scratchGui.modals.customExtensionModal,
+        paintSettingsModalVisible: state.scratchGui.modals.paintSettingsModal,
         fontsModalVisible: state.scratchGui.modals.fontsModal,
         vm: state.scratchGui.vm
     };
