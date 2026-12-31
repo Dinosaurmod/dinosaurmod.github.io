@@ -30,23 +30,23 @@ class PaintSettingsModal extends React.Component {
         return localStorage?.getItem("dm:paint:roundedRectSeparate") ?? this.scratchPaint?.addonUtil?.showRoundedRectMode ?? false;
     }
     handleRoundedRectSeparateChange (e) {
-        localStorage?.setItem("dm:paint:roundedRectSeparate", e.type.value);
+        localStorage?.setItem("dm:paint:roundedRectSeparate", e.target.checked);
         ReduxStore?.dispatch({
             type: 'scratch-paint/addon-util/TOGGLE_ROUNDED_RECT_MODE',
-            enabled: e.type.value
+            enabled: e.target.checked
         });
     }
     selectionBoxColor () {
         return localStorage?.getItem("dm:paint:selectionBoxColor") ?? this.GUIDE_GREY;
     }
     handleSelectionBoxColorChange (e) {
-        localStorage?.setItem("dm:paint:selectionBoxColor", e.type.value);
+        localStorage?.setItem("dm:paint:selectionBoxColor", e.target.value);
     }
     boundingBoxColor () {
         return localStorage?.getItem("dm:paint:boundingBoxColor") ?? this.GUIDE_BLUE;
     }
     handleBoundingBoxColorChange (e) {
-        localStorage?.setItem("dm:paint:boundingBoxColor", e.type.value);
+        localStorage?.setItem("dm:paint:boundingBoxColor", e.target.value);
     }
     handleResetBoxColorOptions () {
         if (confirm("Are you sure?")) {
