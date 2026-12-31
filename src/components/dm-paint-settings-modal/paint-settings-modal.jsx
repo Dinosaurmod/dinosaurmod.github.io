@@ -119,7 +119,7 @@ const BooleanSetting = ({ value, onChange, label, ...props }) => (
                 <FancyCheckbox
                     className={styles.checkbox}
                     checked={value}
-                    onChange={(e) => onChange(e)}
+                    onChange={onChange}
                 />
                 {label}
             </label>
@@ -142,7 +142,7 @@ const ColorSetting = ({ value, onInput, label, defaultValue, ...props }) => (
                     type={"color"}
                     className={styles.colorIcon}
                     value={value}
-                    onInput={(e) => onInput(e)}
+                    onInput={onInput}
                 />
                 {label}
             </label>
@@ -264,7 +264,7 @@ const ResetBoxColorOptions = ({ onResetBoxColorOptions }) => (
     <div className={styles.setting}>
         <div>
             <button
-                onClick={(e) => onResetBoxColorOptions(e)}
+                onClick={onResetBoxColorOptions}
                 className={styles.button}
             >
                 <FormattedMessage
