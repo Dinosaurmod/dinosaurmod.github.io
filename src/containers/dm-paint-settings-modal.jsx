@@ -27,30 +27,31 @@ class PaintSettingsModal extends React.Component {
         console.log("test")
     }
     roundedRectSeparate () {
-        return localStorage?.getItem("dm:paint:roundedRectSeparate") ?? this.scratchPaint?.addonUtil?.showRoundedRectMode ?? false
+        return localStorage?.getItem("dm:paint:roundedRectSeparate") ?? this.scratchPaint?.addonUtil?.showRoundedRectMode ?? false;
     }
     handleRoundedRectSeparateChange (e) {
+        localStorage?.setItem("dm:paint:roundedRectSeparate", e.type.value);
         ReduxStore?.dispatch({
             type: 'scratch-paint/addon-util/TOGGLE_ROUNDED_RECT_MODE',
             enabled: e.type.value
         });
     }
     selectionBoxColor () {
-        return localStorage?.getItem("dm:paint:selectionBoxColor") ?? this.GUIDE_GREY
+        return localStorage?.getItem("dm:paint:selectionBoxColor") ?? this.GUIDE_GREY;
     }
     handleSelectionBoxColorChange (e) {
-        localStorage?.setItem("dm:paint:selectionBoxColor", e.type.value)
+        localStorage?.setItem("dm:paint:selectionBoxColor", e.type.value);
     }
     boundingBoxColor () {
-        return localStorage?.getItem("dm:paint:boundingBoxColor") ?? this.GUIDE_BLUE
+        return localStorage?.getItem("dm:paint:boundingBoxColor") ?? this.GUIDE_BLUE;
     }
     handleBoundingBoxColorChange (e) {
-        localStorage?.setItem("dm:paint:boundingBoxColor", e.type.value)
+        localStorage?.setItem("dm:paint:boundingBoxColor", e.type.value);
     }
     handleResetBoxColorOptions () {
         if (confirm("Are you sure?")) {
-            localStorage?.setItem("dm:paint:selectionBoxColor", this.GUIDE_GREY)
-            localStorage?.setItem("dm:paint:boundingBoxColor", this.GUIDE_BLUE)
+            localStorage?.setItem("dm:paint:selectionBoxColor", this.GUIDE_GREY);
+            localStorage?.setItem("dm:paint:boundingBoxColor", this.GUIDE_BLUE);
         }
     }
     render () {
