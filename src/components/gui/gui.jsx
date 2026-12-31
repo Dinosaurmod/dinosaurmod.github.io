@@ -409,7 +409,7 @@ const GUIComponent = props => {
 
         ReduxStore?.dispatch({
             type: 'scratch-paint/addon-util/TOGGLE_ROUNDED_RECT_MODE',
-            enabled: localStorage?.getItem("dm:paint:roundedRectSeparate") ?? this.scratchPaint?.addonUtil?.showRoundedRectMode ?? false
+            enabled: localStorage?.getItem("dm:paint:roundedRectSeparate") ?? false
         });
 
         return () => {

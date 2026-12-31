@@ -27,31 +27,35 @@ class PaintSettingsModal extends React.Component {
         console.log("test")
     }
     roundedRectSeparate () {
-        return localStorage?.getItem("dm:paint:roundedRectSeparate") ?? this.scratchPaint?.addonUtil?.showRoundedRectMode ?? false;
+        return localStorage?.getItem("dm:paint:roundedRectSeparate") ?? false;
     }
-    handleRoundedRectSeparateChange (e) {
-        localStorage?.setItem("dm:paint:roundedRectSeparate", e.target.checked);
+    handleRoundedRectSeparateChange (e, refreshUI) {
+        localStorage?.setItem("dm:paint:roundedRectSeparate", e.currentTarget.checked);
         ReduxStore?.dispatch({
             type: 'scratch-paint/addon-util/TOGGLE_ROUNDED_RECT_MODE',
-            enabled: e.target.checked
+            enabled: e.currentTarget.checked
         });
+        if (refreshUI) refreshUI();
     }
     selectionBoxColor () {
         return localStorage?.getItem("dm:paint:selectionBoxColor") ?? this.GUIDE_GREY;
     }
-    handleSelectionBoxColorChange (e) {
-        localStorage?.setItem("dm:paint:selectionBoxColor", e.target.value);
+    handleSelectionBoxColorChange (e, refreshUI) {
+        localStorage?.setItem("dm:paint:selectionBoxColor", e.currentTarget.value);
+        if (refreshUI) refreshUI();
     }
     boundingBoxColor () {
         return localStorage?.getItem("dm:paint:boundingBoxColor") ?? this.GUIDE_BLUE;
     }
-    handleBoundingBoxColorChange (e) {
-        localStorage?.setItem("dm:paint:boundingBoxColor", e.target.value);
+    handleBoundingBoxColorChange (e, refreshUI) {
+        localStorage?.setItem("dm:paint:boundingBoxColor", e.currentTarget.value);
+        if (refreshUI) refreshUI();
     }
-    handleResetBoxColorOptions () {
+    handleResetBoxColorOptions (e, refreshUI) {
         if (confirm("Are you sure?")) {
             localStorage?.setItem("dm:paint:selectionBoxColor", this.GUIDE_GREY);
             localStorage?.setItem("dm:paint:boundingBoxColor", this.GUIDE_BLUE);
+            if (refreshUI) refreshUI();
         }
     }
     render () {
