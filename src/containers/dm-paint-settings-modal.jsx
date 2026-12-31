@@ -9,6 +9,10 @@ import PaintSettingsModalComponent from '../components/dm-paint-settings-modal/p
 class PaintSettingsModal extends React.Component {
     constructor (props) {
         super(props);
+        this.state = {
+            key: 0
+        };
+
         this.scratchPaint = ReduxStore?.getState()?.scratchPaint;
         this.GUIDE_BLUE = '#009dec';
         this.GUIDE_GREY = '#aaaaaa';
@@ -100,6 +104,8 @@ class PaintSettingsModal extends React.Component {
                 
                 guideBlueColor={this.GUIDE_BLUE}
                 guideGreyColor={this.GUIDE_GREY}
+
+                updateUI={() => this.setState({key: this.state.key + 1})}
                 {...props}
             />
         );

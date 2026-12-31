@@ -1,6 +1,6 @@
 import { defineMessages, FormattedMessage, intlShape, injectIntl } from 'react-intl';
 import PropTypes from 'prop-types';
-import React, { useState } from 'react';
+import React from 'react';
 import classNames from 'classnames';
 import bindAll from 'lodash.bindall';
 import Box from '../box/box.jsx';
@@ -286,11 +286,8 @@ ResetBoxColorOptions.propTypes = {
 };
 
 const PaintSettingsModalComponent = props => {
-    const [_, setTick] = useState(0);
+    const refreshUI = props.updateUI;
 
-    function refreshUI() {
-        setTick(e => e + 1);
-    }
     return (
         <Modal
             className={styles.modalContent}
@@ -353,7 +350,9 @@ PaintSettingsModalComponent.propTypes = {
     onResetBoxColorOptions: PropTypes.func,
 
     guideBlueColor: PropTypes.string,
-    guideGreyColor: PropTypes.string
+    guideGreyColor: PropTypes.string,
+
+    updateUI: PropTypes.func,
 };
 
 export default injectIntl(PaintSettingsModalComponent)
