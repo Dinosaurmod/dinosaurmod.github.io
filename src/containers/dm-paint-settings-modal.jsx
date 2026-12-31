@@ -49,12 +49,12 @@ class PaintSettingsModal extends React.Component {
         this.props.onBoundingBoxColorChange(value);
         // if (refreshUI) refreshUI();
     }
-    handleResetSelectionBoxColor (_, _, noConfirm) {
+    handleResetSelectionBoxColor (_, z, noConfirm) {
         if (!!noConfirm || confirm("Are you sure?")) {
             this.props.onSelectionBoxColorChange(GUIDE_GREY);
         }
     }
-    handleResetBoundingBoxColor (_, _, noConfirm) {
+    handleResetBoundingBoxColor (_, z, noConfirm) {
         if (!!noConfirm || confirm("Are you sure?")) {
             this.props.onBoundingBoxColorChange(GUIDE_BLUE);
         }
