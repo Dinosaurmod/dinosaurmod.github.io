@@ -110,7 +110,7 @@ UnwrappedSetting.propTypes = {
 };
 const Setting = injectIntl(UnwrappedSetting);
 
-const BooleanSetting = ({ value, onChange, label, refreshUI, ...props }) => (
+const BooleanSetting = ({ value, onChange, label, ...props }) => (
     <Setting
         {...props}
         active={value}
@@ -119,7 +119,7 @@ const BooleanSetting = ({ value, onChange, label, refreshUI, ...props }) => (
                 <FancyCheckbox
                     className={styles.checkbox}
                     checked={value}
-                    onChange={(e) => onChange(e, refreshUI)}
+                    onChange={(e) => onChange(e)}
                 />
                 {label}
             </label>
@@ -129,11 +129,10 @@ const BooleanSetting = ({ value, onChange, label, refreshUI, ...props }) => (
 BooleanSetting.propTypes = {
     onChange: PropTypes.func.isRequired,
     value: PropTypes.bool.isRequired,
-    label: PropTypes.node.isRequired,
-    refreshUI: PropTypes.func
+    label: PropTypes.node.isRequired
 };
 
-const ColorSetting = ({ value, onInput, label, defaultValue, refreshUI, ...props }) => (
+const ColorSetting = ({ value, onInput, label, defaultValue, ...props }) => (
     <Setting
         {...props}
         active={value !== defaultValue}
@@ -142,8 +141,8 @@ const ColorSetting = ({ value, onInput, label, defaultValue, refreshUI, ...props
                 <input
                     type={"color"}
                     className={styles.colorIcon}
-                    defaultValue={value}
-                    onInput={(e) => onInput(e, refreshUI)}
+                    value={value}
+                    onInput={(e) => onInput(e)}
                 />
                 {label}
             </label>
@@ -154,8 +153,7 @@ ColorSetting.propTypes = {
     onInput: PropTypes.func.isRequired,
     value: PropTypes.string.isRequired,
     label: PropTypes.node.isRequired,
-    defaultValue: PropTypes.string,
-    refreshUI: PropTypes.func
+    defaultValue: PropTypes.string
 };
 
 
@@ -199,7 +197,7 @@ const SelectionBoxColor = props => (
                 values={{
                     resetSelectionBoxColor: (
                         <a
-                            onClick={() => props.onResetSelectionBoxColor(null, props.refreshUI, false)}
+                            onClick={() => props.onResetSelectionBoxColor(null, null, false)}
                             tabIndex="0"
                         >
                             <FormattedMessage
@@ -218,8 +216,7 @@ SelectionBoxColor.propTypes = {
     onInput: PropTypes.func.isRequired,
     onResetSelectionBoxColor: PropTypes.func,
     value: PropTypes.string.isRequired,
-    defaultValue: PropTypes.string,
-    refreshUI: PropTypes.func
+    defaultValue: PropTypes.string
 };
 
 const BoundingBoxColor = props => (
@@ -241,7 +238,7 @@ const BoundingBoxColor = props => (
                 values={{
                     resetBoundingBoxColor: (
                         <a
-                            onClick={() => props.onResetBoundingBoxColor(null, props.refreshUI, false)}
+                            onClick={() => props.onResetBoundingBoxColor(null, null, false)}
                             tabIndex="0"
                         >
                             <FormattedMessage
@@ -260,15 +257,14 @@ BoundingBoxColor.propTypes = {
     onInput: PropTypes.func.isRequired,
     onResetBoundingBoxColor: PropTypes.func,
     value: PropTypes.string.isRequired,
-    defaultValue: PropTypes.string,
-    refreshUI: PropTypes.func
+    defaultValue: PropTypes.string
 };
 
-const ResetBoxColorOptions = ({ onResetBoxColorOptions, refreshUI }) => (
+const ResetBoxColorOptions = ({ onResetBoxColorOptions }) => (
     <div className={styles.setting}>
         <div>
             <button
-                onClick={(e) => onResetBoxColorOptions(e, refreshUI)}
+                onClick={(e) => onResetBoxColorOptions(e)}
                 className={styles.button}
             >
                 <FormattedMessage
@@ -281,56 +277,47 @@ const ResetBoxColorOptions = ({ onResetBoxColorOptions, refreshUI }) => (
     </div>
 );
 ResetBoxColorOptions.propTypes = {
-    onResetBoxColorOptions: PropTypes.func,
-    refreshUI: PropTypes.func
+    onResetBoxColorOptions: PropTypes.func
 };
 
-const PaintSettingsModalComponent = props => {
-    const refreshUI = props.updateUI;
-
-    return (
-        <Modal
-            className={styles.modalContent}
-            onRequestClose={(...args) => {
-                props.onClose(...args)
-            }}
-            contentLabel={props.intl.formatMessage(messages.title)}
-            id="paintSettingsModal"
-        >
-            <Box className={styles.body}>
-                <Header>
-                    Tools
-                </Header>
-                <RoundedRectSeparate
-                    value={props.roundedRectSeparate}
-                    onChange={props.onRoundedRectSeparateChange}
-                    refreshUI={refreshUI}
-                />
-                <Header>
-                    Colors
-                </Header>
-                <SelectionBoxColor
-                    value={props.selectionBoxColor}
-                    defaultValue={props.guideGreyColor}
-                    onInput={props.onSelectionBoxColorChange}
-                    onResetSelectionBoxColor={props.onResetSelectionBoxColor}
-                    refreshUI={refreshUI}
-                />
-                <BoundingBoxColor
-                    value={props.boundingBoxColor}
-                    defaultValue={props.guideBlueColor}
-                    onInput={props.onBoundingBoxColorChange}
-                    onResetBoundingBoxColor={props.onResetBoundingBoxColor}
-                    refreshUI={refreshUI}
-                />
-                <ResetBoxColorOptions
-                    {...props}
-                    refreshUI={refreshUI}
-                />
-            </Box>
-        </Modal>
-    );
-}
+const PaintSettingsModalComponent = props => (
+    <Modal
+        className={styles.modalContent}
+        onRequestClose={(...args) => {
+            props.onClose(...args)
+        }}
+        contentLabel={props.intl.formatMessage(messages.title)}
+        id="paintSettingsModal"
+    >
+        <Box className={styles.body}>
+            <Header>
+                Tools
+            </Header>
+            <RoundedRectSeparate
+                value={props.roundedRectSeparate === "true" ? true : false}
+                onChange={props.onRoundedRectSeparateChange}
+            />
+            <Header>
+                Colors
+            </Header>
+            <SelectionBoxColor
+                value={props.selectionBoxColor}
+                defaultValue={props.guideGreyColor}
+                onInput={props.onSelectionBoxColorChange}
+                onResetSelectionBoxColor={props.onResetSelectionBoxColor}
+            />
+            <BoundingBoxColor
+                value={props.boundingBoxColor}
+                defaultValue={props.guideBlueColor}
+                onInput={props.onBoundingBoxColorChange}
+                onResetBoundingBoxColor={props.onResetBoundingBoxColor}
+            />
+            <ResetBoxColorOptions
+                {...props}
+            />
+        </Box>
+    </Modal>
+);
 
 PaintSettingsModalComponent.propTypes = {
     intl: intlShape,
@@ -351,8 +338,6 @@ PaintSettingsModalComponent.propTypes = {
 
     guideBlueColor: PropTypes.string,
     guideGreyColor: PropTypes.string,
-
-    updateUI: PropTypes.func,
 };
 
 export default injectIntl(PaintSettingsModalComponent)

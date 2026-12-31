@@ -4,7 +4,15 @@ import {defineMessages, injectIntl, intlShape} from 'react-intl';
 import bindAll from 'lodash.bindall';
 import {connect} from 'react-redux';
 import {closePaintSettingsModal} from '../reducers/modals';
+import {setRoundedRectSeparate, setSelectionBoxColor, setBoundingBoxColor} from '../reducers/paint-settings';
 import PaintSettingsModalComponent from '../components/dm-paint-settings-modal/paint-settings-modal.jsx';
+
+const GUIDE_BLUE = '#009dec';
+const GUIDE_GREY = '#aaaaaa';
+
+const roundedRectSeparateKey = 'dm:paint:roundedRectSeparate';
+const selectionBoxColorKey = 'dm:paint:selectionBoxColor';
+const boundingBoxColorKey = 'dm:paint:boundingBoxColor';
 
 class PaintSettingsModal extends React.Component {
     constructor (props) {
@@ -13,17 +21,10 @@ class PaintSettingsModal extends React.Component {
             key: 0
         };
 
-        this.scratchPaint = ReduxStore?.getState()?.scratchPaint;
-        this.GUIDE_BLUE = '#009dec';
-        this.GUIDE_GREY = '#aaaaaa';
-
         bindAll(this, [
             'test',
-            'getRoundedRectSeparate',
             'handleRoundedRectSeparateChange',
-            'getSelectionBoxColor',
             'handleSelectionBoxColorChange',
-            'getBoundingBoxColor',
             'handleBoundingBoxColorChange',
             'handleResetSelectionBoxColor',
             'handleResetBoundingBoxColor',
@@ -33,51 +34,35 @@ class PaintSettingsModal extends React.Component {
     test () {
         console.log("test")
     }
-    getRoundedRectSeparate () {
-        return localStorage?.getItem("dm:paint:roundedRectSeparate") ?? false;
-    }
-    handleRoundedRectSeparateChange (e, refreshUI) {
+    handleRoundedRectSeparateChange (e) {
         const isChecked = e.currentTarget.checked;
-        localStorage?.setItem("dm:paint:roundedRectSeparate", isChecked);
-        ReduxStore?.dispatch({
-            type: 'scratch-paint/addon-util/TOGGLE_ROUNDED_RECT_MODE',
-            enabled: isChecked
-        });
-        if (refreshUI) refreshUI();
+        this.props.onRoundedRectSeparateChange(isChecked);
+        // if (refreshUI) refreshUI();
     }
-    getSelectionBoxColor () {
-        return localStorage?.getItem("dm:paint:selectionBoxColor") ?? this.GUIDE_GREY;
-    }
-    handleSelectionBoxColorChange (e, refreshUI) {
+    handleSelectionBoxColorChange (e) {
         const value = e.currentTarget.value;
-        localStorage?.setItem("dm:paint:selectionBoxColor", value);
-        if (refreshUI) refreshUI();
+        this.props.onSelectionBoxColorChange(value);
+        // if (refreshUI) refreshUI();
     }
-    getBoundingBoxColor () {
-        return localStorage?.getItem("dm:paint:boundingBoxColor") ?? this.GUIDE_BLUE;
-    }
-    handleBoundingBoxColorChange (e, refreshUI) {
+    handleBoundingBoxColorChange (e) {
         const value = e.currentTarget.value;
-        localStorage?.setItem("dm:paint:boundingBoxColor", value);
-        if (refreshUI) refreshUI();
+        this.props.onBoundingBoxColorChange(value);
+        // if (refreshUI) refreshUI();
     }
-    handleResetSelectionBoxColor (e, refreshUI, noConfirm) {
+    handleResetSelectionBoxColor (_, _, noConfirm) {
         if (!!noConfirm || confirm("Are you sure?")) {
-            localStorage?.setItem("dm:paint:selectionBoxColor", this.GUIDE_GREY);
-            if (refreshUI) refreshUI();
+            this.props.onSelectionBoxColorChange(GUIDE_GREY);
         }
     }
-    handleResetBoundingBoxColor (e, refreshUI, noConfirm) {
+    handleResetBoundingBoxColor (_, _, noConfirm) {
         if (!!noConfirm || confirm("Are you sure?")) {
-            localStorage?.setItem("dm:paint:boundingBoxColor", this.GUIDE_BLUE);
-            if (refreshUI) refreshUI();
+            this.props.onBoundingBoxColorChange(GUIDE_BLUE);
         }
     }
-    handleResetBoxColorOptions (e, refreshUI) {
+    handleResetBoxColorOptions () {
         if (confirm("Are you sure?")) {
             this.handleResetSelectionBoxColor(null, null, true);
             this.handleResetBoundingBoxColor(null, null, true);
-            if (refreshUI) refreshUI();
         }
     }
     render () {
@@ -90,12 +75,13 @@ class PaintSettingsModal extends React.Component {
         return (
             <PaintSettingsModalComponent
                 onClose={this.props.onClose}
-                roundedRectSeparate={this.getRoundedRectSeparate()}
+                roundedRectSeparate={this.props.roundedRectSeparate}
                 onRoundedRectSeparateChange={this.handleRoundedRectSeparateChange}
-                selectionBoxColor={this.getSelectionBoxColor()}
+
+                selectionBoxColor={this.props.selectionBoxColor}
                 onSelectionBoxColorChange={this.handleSelectionBoxColorChange}
 
-                boundingBoxColor={this.getBoundingBoxColor()}
+                boundingBoxColor={this.props.boundingBoxColor}
                 onBoundingBoxColorChange={this.handleBoundingBoxColorChange}
 
                 onResetSelectionBoxColor={this.handleResetSelectionBoxColor}
@@ -105,7 +91,6 @@ class PaintSettingsModal extends React.Component {
                 guideBlueColor={this.GUIDE_BLUE}
                 guideGreyColor={this.GUIDE_GREY}
 
-                updateUI={() => this.setState({key: this.state.key + 1})}
                 {...props}
             />
         );
@@ -115,13 +100,53 @@ class PaintSettingsModal extends React.Component {
 PaintSettingsModal.propTypes = {
     intl: intlShape,
     onClose: PropTypes.func,
+
+    showRoundedRectMode: PropTypes.bool,
+
+    roundedRectSeparate: PropTypes.bool,
+    onRoundedRectSeparateChange: PropTypes.func,
+
+    selectionBoxColor: PropTypes.string,
+    onSelectionBoxColorChange: PropTypes.func,
+
+    boundingBoxColor: PropTypes.string,
+    onBoundingBoxColorChange: PropTypes.func,
 };
 
-const mapDispatchToProps = dispatch => ({
-    onClose: () => dispatch(closePaintSettingsModal())
+const mapStateToProps = state => ({
+    showRoundedRectMode: state.scratchPaint.addonUtil.showRoundedRectMode,
+
+    roundedRectSeparate: state.scratchGui.paintSettings.roundedRectSeparate,
+    selectionBoxColor: state.scratchGui.paintSettings.selectionBoxColor,
+    boundingBoxColor: state.scratchGui.paintSettings.boundingBoxColor
+});
+
+const mapDispatchToProps = (dispatch, ownProps) => ({
+    onClose: () => dispatch(closePaintSettingsModal()),
+    onRoundedRectSeparateChange: (value) => {
+        const newValue = isNaN(value) ? false : value;
+        if (ownProps.showRoundedRectMode != newValue) {
+            dispatch({
+                type: 'scratch-paint/addon-util/TOGGLE_ROUNDED_RECT_MODE',
+                enabled: newValue
+            });
+        }
+        localStorage?.setItem(roundedRectSeparateKey, newValue);
+        dispatch(setRoundedRectSeparate(newValue))
+    },
+    onSelectionBoxColorChange: (value) => {
+        const newValue = isNaN(value) ? GUIDE_GREY : value;
+        localStorage?.setItem(selectionBoxColorKey, newValue);
+        dispatch(setSelectionBoxColor(newValue))
+    },
+    onBoundingBoxColorChange: (value) => {
+        const newValue = isNaN(value) ? GUIDE_BLUE : value;
+        localStorage?.setItem(boundingBoxColorKey, newValue);
+        dispatch(setBoundingBoxColor(newValue))
+    }
 });
 
 export default injectIntl(connect(
-    (_ => ({})),
+    mapStateToProps,
     mapDispatchToProps
 )(PaintSettingsModal));
