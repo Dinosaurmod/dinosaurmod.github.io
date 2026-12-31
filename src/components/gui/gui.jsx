@@ -407,6 +407,11 @@ const GUIComponent = props => {
 
         localStorage.setItem(CUSTOM_ACCENTS_KEY, JSON.stringify(CUSTOM_ACCENTS_ARRAY));
 
+        ReduxStore?.dispatch({
+            type: 'scratch-paint/addon-util/TOGGLE_ROUNDED_RECT_MODE',
+            enabled: localStorage?.getItem("dm:paint:roundedRectSeparate") ?? this.scratchPaint?.addonUtil?.showRoundedRectMode ?? false
+        });
+
         return () => {
             document.body.removeEventListener("RecolorEvent", handleRecolor);
         };

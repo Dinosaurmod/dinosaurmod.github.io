@@ -64,13 +64,15 @@ class PaintSettingsModal extends React.Component {
         return (
             <PaintSettingsModalComponent
                 onClose={this.props.onClose}
-                roundedRectSeparate={this.roundedRectSeparate()}
+                roundedRectSeparate={this.roundedRectSeparate}
                 onRoundedRectSeparateChange={this.handleRoundedRectSeparateChange}
-                selectionBoxColor={this.selectionBoxColor()}
+                selectionBoxColor={this.selectionBoxColor}
                 onSelectionBoxColorChange={this.handleSelectionBoxColorChange}
-                boundingBoxColor={this.boundingBoxColor()}
+                boundingBoxColor={this.boundingBoxColor}
                 onBoundingBoxColorChange={this.handleBoundingBoxColorChange}
                 onResetBoxColorOptions={this.handleResetBoxColorOptions}
+                guideBlueColor={this.GUIDE_BLUE}
+                guideGreyColor={this.GUIDE_GREY}
                 {...props}
             />
         );

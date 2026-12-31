@@ -132,17 +132,17 @@ BooleanSetting.propTypes = {
     label: PropTypes.node.isRequired
 };
 
-const ColorSetting = ({ value, onChange, label, ...props }) => (
+const ColorSetting = ({ value, onInput, label, defaultValue, ...props }) => (
     <Setting
         {...props}
-        active={value}
+        active={value !== defaultValue}
         primary={
             <label className={styles.label}>
                 <input
                     type={"color"}
                     className={styles.colorIcon}
                     defaultValue={value}
-                    onChange={onChange}
+                    onInput={onInput}
                 />
                 {label}
             </label>
@@ -150,7 +150,7 @@ const ColorSetting = ({ value, onChange, label, ...props }) => (
     />
 );
 ColorSetting.propTypes = {
-    onChange: PropTypes.func.isRequired,
+    onInput: PropTypes.func.isRequired,
     value: PropTypes.string.isRequired,
     label: PropTypes.node.isRequired,
     defaultValue: PropTypes.string
@@ -254,19 +254,21 @@ const PaintSettingsModalComponent = props => (
                 Tools
             </Header>
             <RoundedRectSeparate
-                value={props.roundedRectSeparate}
+                value={props.roundedRectSeparate()}
                 onChange={props.onRoundedRectSeparateChange}
             />
             <Header>
                 Colors
             </Header>
             <SelectionBoxColor
-                value={props.selectionBoxColor}
-                onChange={props.onSelectionBoxColorChange}
+                value={props.selectionBoxColor()}
+                defaultValue={this.guideGreyColor}
+                onInput={props.onSelectionBoxColorChange}
             />
             <BoundingBoxColor
-                value={props.boundingBoxColor}
-                onChange={props.onBoundingBoxColorChange}
+                value={props.boundingBoxColor()}
+                defaultValue={this.guideBlueColor}
+                onInput={props.onBoundingBoxColorChange}
             />
             <ResetBoxColorOptions
                 {...props}
@@ -278,13 +280,15 @@ const PaintSettingsModalComponent = props => (
 PaintSettingsModalComponent.propTypes = {
     intl: intlShape,
     onClose: PropTypes.func,
-    roundedRectSeparate: PropTypes.bool,
+    roundedRectSeparate: PropTypes.func,
     onRoundedRectSeparateChange: PropTypes.func,
-    selectionBoxColor: PropTypes.bool,
+    selectionBoxColor: PropTypes.func,
     onSelectionBoxColorChange: PropTypes.func,
-    boundingBoxColor: PropTypes.bool,
+    boundingBoxColor: PropTypes.func,
     onBoundingBoxColorChange: PropTypes.func,
-    onResetBoxColorOptions: PropTypes.func
+    onResetBoxColorOptions: PropTypes.func,
+    guideBlueColor: PropTypes.string,
+    guideGreyColor: PropTypes.string
 };
 
 export default injectIntl(PaintSettingsModalComponent)
