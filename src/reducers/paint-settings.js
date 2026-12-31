@@ -10,7 +10,7 @@ const SET_SELECTION_BOX_COLOR = 'scratch-gui/paintSettings/SET_SELECTION_BOX_COL
 const SET_BOUNDING_BOX_COLOR = 'scratch-gui/paintSettings/SET_BOUNDING_BOX_COLOR';
 
 const initialState = {
-    roundedRectSeparate: localStorage?.getItem(roundedRectSeparateKey) ?? false,
+    roundedRectSeparate: localStorage?.getItem(roundedRectSeparateKey) === "true" ? true : false,
     selectionBoxColor: localStorage?.getItem(selectionBoxColorKey) ?? GUIDE_GREY,
     boundingBoxColor: localStorage?.getItem(boundingBoxColorKey) ?? GUIDE_BLUE
 };

@@ -288,7 +288,7 @@ class SB3Downloader extends React.Component {
         return children(
             this.props.className,
             this.downloadProject,
-            FileSystemAPI.available() ? {
+            FileSystemAPI.available() ? { // todo: get this thing to work for once?
                 available: true,
                 name: this.props.fileHandle ? this.props.fileHandle.name : null,
                 saveAsNew: (this.props.showSaveFilePicker != null) ? this.saveAsNew : null,

@@ -294,7 +294,7 @@ const PaintSettingsModalComponent = props => (
                 Tools
             </Header>
             <RoundedRectSeparate
-                value={props.roundedRectSeparate === "true" ? true : false}
+                value={typeof props.roundedRectSeparate == "Boolean" ? props.roundedRectSeparate : (props.roundedRectSeparate === "true" ? true : false)}
                 onChange={props.onRoundedRectSeparateChange}
             />
             <Header>
