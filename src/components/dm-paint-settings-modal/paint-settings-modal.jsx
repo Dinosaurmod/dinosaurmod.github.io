@@ -262,12 +262,12 @@ const PaintSettingsModalComponent = props => (
             </Header>
             <SelectionBoxColor
                 value={props.selectionBoxColor()}
-                defaultValue={this.guideGreyColor}
+                defaultValue={props.guideGreyColor}
                 onInput={props.onSelectionBoxColorChange}
             />
             <BoundingBoxColor
                 value={props.boundingBoxColor()}
-                defaultValue={this.guideBlueColor}
+                defaultValue={props.guideBlueColor}
                 onInput={props.onBoundingBoxColorChange}
             />
             <ResetBoxColorOptions
