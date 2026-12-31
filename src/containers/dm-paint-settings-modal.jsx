@@ -124,7 +124,7 @@ const mapStateToProps = state => ({
 const mapDispatchToProps = (dispatch, ownProps) => ({
     onClose: () => dispatch(closePaintSettingsModal()),
     onRoundedRectSeparateChange: (value) => {
-        const newValue = isNaN(value) ? false : value;
+        const newValue = value == null ? false : value;
         if (ownProps.showRoundedRectMode != newValue) {
             dispatch({
                 type: 'scratch-paint/addon-util/TOGGLE_ROUNDED_RECT_MODE',
@@ -135,12 +135,12 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
         dispatch(setRoundedRectSeparate(newValue))
     },
     onSelectionBoxColorChange: (value) => {
-        const newValue = isNaN(value) ? GUIDE_GREY : value;
+        const newValue = value == null ? GUIDE_GREY : value;
         localStorage?.setItem(selectionBoxColorKey, newValue);
         dispatch(setSelectionBoxColor(newValue))
     },
     onBoundingBoxColorChange: (value) => {
-        const newValue = isNaN(value) ? GUIDE_BLUE : value;
+        const newValue = value == null ? GUIDE_BLUE : value;
         localStorage?.setItem(boundingBoxColorKey, newValue);
         dispatch(setBoundingBoxColor(newValue))
     }

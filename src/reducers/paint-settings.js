@@ -18,15 +18,15 @@ const initialState = {
 const reducer = (state = initialState, action) => {
     switch (action.type) {
     case SET_ROUNDED_RECT_SEPARATE: {
-        const rrs = isNaN(action.roundedRectSeparate) ? false : action.roundedRectSeparate;
+        const rrs = action.roundedRectSeparate == null ? false : action.roundedRectSeparate;
         return {...state, roundedRectSeparate: rrs};
     }
     case SET_SELECTION_BOX_COLOR: {
-        const sbc = isNaN(action.selectionBoxColor) ? false : action.selectionBoxColor;
+        const sbc = action.selectionBoxColor == null ? GUIDE_GREY : action.selectionBoxColor;
         return {...state, selectionBoxColor: sbc};
     }
     case SET_BOUNDING_BOX_COLOR: {
-        const bbc = isNaN(action.boundingBoxColor) ? false : action.boundingBoxColor;
+        const bbc = action.boundingBoxColor == null ? GUIDE_BLUE : action.boundingBoxColor;
         return {...state, boundingBoxColor: bbc};
     }
     default:
