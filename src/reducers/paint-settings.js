@@ -19,7 +19,7 @@ const reducer = (state = initialState, action) => {
     switch (action.type) {
     case SET_ROUNDED_RECT_SEPARATE: {
         const rrs = action.roundedRectSeparate == null ? false : action.roundedRectSeparate;
-        return {...state, roundedRectSeparate: rrs};
+        return Object.assign({}, state, {}) {...state, roundedRectSeparate: rrs};
     }
     case SET_SELECTION_BOX_COLOR: {
         const sbc = action.selectionBoxColor == null ? GUIDE_GREY : action.selectionBoxColor;
@@ -36,17 +36,17 @@ const reducer = (state = initialState, action) => {
 
 const setRoundedRectSeparate = value => ({
     type: SET_ROUNDED_RECT_SEPARATE,
-    value
+    roundedRectSeparate: value
 });
 
 const setSelectionBoxColor = value => ({
     type: SET_SELECTION_BOX_COLOR,
-    value
+    selectionBoxColor: value
 });
 
 const setBoundingBoxColor = value => ({
     type: SET_BOUNDING_BOX_COLOR,
-    value
+    boundingBoxColor: value
 });
 
 export {

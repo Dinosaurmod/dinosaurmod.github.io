@@ -36,19 +36,16 @@ class PaintSettingsModal extends React.Component {
     }
     handleRoundedRectSeparateChange (e) {
         const isChecked = e.currentTarget.checked;
-        console.log("hrect", isChecked)
         this.props.onRoundedRectSeparateChangee(isChecked);
         // if (refreshUI) refreshUI();
     }
     handleSelectionBoxColorChange (e) {
         const value = e.currentTarget.value;
-        console.log("hselectbox", value)
         this.props.onSelectionBoxColorChangee(value);
         // if (refreshUI) refreshUI();
     }
     handleBoundingBoxColorChange (e) {
         const value = e.currentTarget.value;
-        console.log("hboundbox", value)
         this.props.onBoundingBoxColorChangee(value);
         // if (refreshUI) refreshUI();
     }
@@ -128,7 +125,6 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
     onClose: () => dispatch(closePaintSettingsModal()),
     onRoundedRectSeparateChangee: (value) => {
         const newValue = value == null ? false : value;
-        console.log("rect", newValue)
         if (ownProps.showRoundedRectMode != newValue) {
             dispatch({
                 type: 'scratch-paint/addon-util/TOGGLE_ROUNDED_RECT_MODE',
@@ -136,19 +132,17 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
             });
         }
         localStorage?.setItem(roundedRectSeparateKey, newValue);
-        dispatch(setRoundedRectSeparate(newValue))
+        dispatch(setRoundedRectSeparate(newValue));
     },
     onSelectionBoxColorChangee: (value) => {
         const newValue = value == null ? GUIDE_GREY : value;
-        console.log("selectbox", newValue)
         localStorage?.setItem(selectionBoxColorKey, newValue);
-        dispatch(setSelectionBoxColor(newValue))
+        dispatch(setSelectionBoxColor(newValue));
     },
     onBoundingBoxColorChangee: (value) => {
         const newValue = value == null ? GUIDE_BLUE : value;
-        console.log("boundbox", newValue)
         localStorage?.setItem(boundingBoxColorKey, newValue);
-        dispatch(setBoundingBoxColor(newValue))
+        dispatch(setBoundingBoxColor(newValue));
     }
 });
 
