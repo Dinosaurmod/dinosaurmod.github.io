@@ -38,3 +38,107 @@
     margin-left: 1rem;
     border-top: 1px dashed $ui-tertiary;
 }
+
+.setting {
+    display: flex;
+    flex-direction: column;
+    padding: 0.5rem 1rem;
+    margin: 0.25rem 0;
+    border-radius: 4px;
+}
+.setting.active {
+    background: #dbebff;
+}
+.setting:hover,
+.setting:focus-within {
+    background: #cadef5;
+}
+[theme="dark"] .setting.active {
+    background: #16202c;
+}
+[theme="dark"] .setting:hover,
+[theme="dark"] .setting:focus-within {
+    background: #202f41;
+}
+
+.label {
+    height: 32px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+.label-unset-height {
+    height: initial;
+}
+
+.setting table {
+    border-collapse: collapse;
+}
+.setting tr,
+.setting td,
+.setting th {
+    padding: 0;
+    margin: 0;
+    border: 1px solid $ui-tertiary;
+}
+
+.checkbox {
+    margin-right: 0.5rem;
+}
+
+.help-icon {
+    border: 0;
+    background-color: transparent;
+    background-image: url("./help-black.svg");
+    width: 20px;
+    height: 20px;
+    background-size: 100%;
+    margin-left: 0.5rem;
+    cursor: pointer;
+}
+[theme="dark"] .help-icon {
+    background-image: url("./help-white.svg");
+}
+
+.button {
+    font-family: inherit;
+    font-size: 14px;
+    background-color: $motion-primary;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    margin: 0;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: bold;
+}
+.button:active, .button:focus-within {
+    box-shadow: 0 0 0 3px $motion-transparent;
+}
+
+.color-icon {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background: transparent;
+    border: 3px solid #fff;
+    border-radius: 100%;
+    box-sizing: border-box;
+    transform-origin: center;
+    transform: scale(90%);
+}
+
+.color-icon::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+.color-icon::-webkit-color-swatch {
+    border: none;
+    border-radius: 100%;
+}
+
+.color-icon::-moz-color-swatch {
+    border: none;
+    border-radius: 100%;
+}
