@@ -12,49 +12,64 @@ class PaintSettingsModal extends React.Component {
         this.scratchPaint = ReduxStore?.getState()?.scratchPaint;
         this.GUIDE_BLUE = '#009dec';
         this.GUIDE_GREY = '#aaaaaa';
+
         bindAll(this, [
             'test',
-            'roundedRectSeparate',
+            'getRoundedRectSeparate',
             'handleRoundedRectSeparateChange',
-            'selectionBoxColor',
+            'getSelectionBoxColor',
             'handleSelectionBoxColorChange',
-            'boundingBoxColor',
+            'getBoundingBoxColor',
             'handleBoundingBoxColorChange',
+            'handleResetSelectionBoxColor',
+            'handleResetBoundingBoxColor',
             'handleResetBoxColorOptions'
         ]);
     }
     test () {
         console.log("test")
     }
-    roundedRectSeparate () {
+    getRoundedRectSeparate () {
         return localStorage?.getItem("dm:paint:roundedRectSeparate") ?? false;
     }
     handleRoundedRectSeparateChange (e, refreshUI) {
-        localStorage?.setItem("dm:paint:roundedRectSeparate", e.currentTarget.checked);
+        localStorage?.setItem("dm:paint:roundedRectSeparate", e.target.checked);
         ReduxStore?.dispatch({
             type: 'scratch-paint/addon-util/TOGGLE_ROUNDED_RECT_MODE',
-            enabled: e.currentTarget.checked
+            enabled: e.target.checked
         });
         if (refreshUI) refreshUI();
     }
-    selectionBoxColor () {
+    getSelectionBoxColor () {
         return localStorage?.getItem("dm:paint:selectionBoxColor") ?? this.GUIDE_GREY;
     }
     handleSelectionBoxColorChange (e, refreshUI) {
-        localStorage?.setItem("dm:paint:selectionBoxColor", e.currentTarget.value);
+        localStorage?.setItem("dm:paint:selectionBoxColor", e.target.value);
         if (refreshUI) refreshUI();
     }
-    boundingBoxColor () {
+    getBoundingBoxColor () {
         return localStorage?.getItem("dm:paint:boundingBoxColor") ?? this.GUIDE_BLUE;
     }
     handleBoundingBoxColorChange (e, refreshUI) {
-        localStorage?.setItem("dm:paint:boundingBoxColor", e.currentTarget.value);
+        localStorage?.setItem("dm:paint:boundingBoxColor", e.target.value);
         if (refreshUI) refreshUI();
+    }
+    handleResetSelectionBoxColor (e, refreshUI, doConfirm) {
+        if (!doConfirm || confirm("Are you sure?")) {
+            localStorage?.setItem("dm:paint:selectionBoxColor", this.GUIDE_GREY);
+            if (refreshUI) refreshUI();
+        }
+    }
+    handleResetBoundingBoxColor (e, refreshUI, doConfirm) {
+        if (!doConfirm || confirm("Are you sure?")) {
+            localStorage?.setItem("dm:paint:boundingBoxColor", this.GUIDE_BLUE);
+            if (refreshUI) refreshUI();
+        }
     }
     handleResetBoxColorOptions (e, refreshUI) {
         if (confirm("Are you sure?")) {
-            localStorage?.setItem("dm:paint:selectionBoxColor", this.GUIDE_GREY);
-            localStorage?.setItem("dm:paint:boundingBoxColor", this.GUIDE_BLUE);
+            this.handleResetSelectionBoxColor(null, null, false);
+            this.handleResetBoundingBoxColor(null, null, false);
             if (refreshUI) refreshUI();
         }
     }
@@ -68,13 +83,18 @@ class PaintSettingsModal extends React.Component {
         return (
             <PaintSettingsModalComponent
                 onClose={this.props.onClose}
-                roundedRectSeparate={this.roundedRectSeparate}
+                roundedRectSeparate={this.getRoundedRectSeparate()}
                 onRoundedRectSeparateChange={this.handleRoundedRectSeparateChange}
-                selectionBoxColor={this.selectionBoxColor}
+                selectionBoxColor={this.getSelectionBoxColor()}
                 onSelectionBoxColorChange={this.handleSelectionBoxColorChange}
-                boundingBoxColor={this.boundingBoxColor}
+
+                boundingBoxColor={this.getBoundingBoxColor()}
                 onBoundingBoxColorChange={this.handleBoundingBoxColorChange}
+
+                onResetSelectionBoxColor={this.handleResetSelectionBoxColor}
+                onResetBoundingBoxColor={this.handleResetBoundingBoxColor}
                 onResetBoxColorOptions={this.handleResetBoxColorOptions}
+                
                 guideBlueColor={this.GUIDE_BLUE}
                 guideGreyColor={this.GUIDE_GREY}
                 {...props}

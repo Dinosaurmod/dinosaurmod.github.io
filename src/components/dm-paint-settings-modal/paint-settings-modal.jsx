@@ -164,7 +164,7 @@ const RoundedRectSeparate = props => (
         {...props}
         label={
             <FormattedMessage
-                defaultMessage="Seperate Rectangle and Rounded Rectangle tool"
+                defaultMessage="Separate Rectangle and Rounded Rectangle tool"
                 description="Rectangle tool setting"
                 id="dm.paintSettingsModal.roundedRectSeparate"
             />
@@ -185,7 +185,7 @@ const SelectionBoxColor = props => (
         {...props}
         label={
             <FormattedMessage
-                defaultMessage="Selection box color"
+                defaultMessage="Selection box guide color"
                 description="Selection box color setting"
                 id="dm.paintSettingsModal.selectionBoxColor"
             />
@@ -193,20 +193,41 @@ const SelectionBoxColor = props => (
         help={
             <FormattedMessage
                 // eslint-disable-next-line max-len
-                defaultMessage="Changes the color of the gray selection box"
+                defaultMessage="Changes the color of the gray selection box {resetSelectionBoxColor}"
                 description="Selection box color help"
                 id="dm.paintSettingsModal.selectionBoxColorHelp"
+                values={{
+                    resetSelectionBoxColor: (
+                        <a
+                            onClick={props.onResetSelectionBoxColor}
+                            tabIndex="0"
+                        >
+                            <FormattedMessage
+                                defaultMessage="Click to reset the selection box color"
+                                description="Selection box color help"
+                                id="dm.paintSettingsModal.selectionBoxColorHelp.reset"
+                            />
+                        </a>
+                    )
+                }}
             />
         }
     />
 );
+SelectionBoxColor.propTypes = {
+    onInput: PropTypes.func.isRequired,
+    onResetSelectionBoxColor: PropTypes.func,
+    value: PropTypes.string.isRequired,
+    defaultValue: PropTypes.string,
+    refreshUI: PropTypes.func
+};
 
 const BoundingBoxColor = props => (
     <ColorSetting
         {...props}
         label={
             <FormattedMessage
-                defaultMessage="Bounding box color"
+                defaultMessage="Bounding box guide color"
                 description="Bounding box color setting"
                 id="dm.paintSettingsModal.boundingBoxColor"
             />
@@ -214,13 +235,34 @@ const BoundingBoxColor = props => (
         help={
             <FormattedMessage
                 // eslint-disable-next-line max-len
-                defaultMessage="Changes the color of the blue bounding box"
+                defaultMessage="Changes the color of the blue bounding box {resetBoundingBoxColor}"
                 description="Bounding box color help"
                 id="dm.paintSettingsModal.boundingBoxColorHelp"
+                values={{
+                    resetBoundingBoxColor: (
+                        <a
+                            onClick={props.onResetBoundingBoxColor}
+                            tabIndex="0"
+                        >
+                            <FormattedMessage
+                                defaultMessage="Click to reset the bounding box color"
+                                description="Bounding box color help"
+                                id="dm.paintSettingsModal.boundingBoxColorHelp.reset"
+                            />
+                        </a>
+                    )
+                }}
             />
         }
     />
 );
+BoundingBoxColor.propTypes = {
+    onInput: PropTypes.func.isRequired,
+    onResetBoundingBoxColor: PropTypes.func,
+    value: PropTypes.string.isRequired,
+    defaultValue: PropTypes.string,
+    refreshUI: PropTypes.func
+};
 
 const ResetBoxColorOptions = ({ onResetBoxColorOptions, refreshUI }) => (
     <div className={styles.setting}>
@@ -244,7 +286,7 @@ ResetBoxColorOptions.propTypes = {
 };
 
 const PaintSettingsModalComponent = props => {
-    const [_, setTick] = useState(false);
+    const [_, setTick] = useState(0);
 
     function refreshUI() {
         setTick(e => e + 1);
@@ -263,7 +305,7 @@ const PaintSettingsModalComponent = props => {
                     Tools
                 </Header>
                 <RoundedRectSeparate
-                    value={props.roundedRectSeparate()}
+                    value={props.roundedRectSeparate}
                     onChange={props.onRoundedRectSeparateChange}
                     refreshUI={refreshUI}
                 />
@@ -271,15 +313,17 @@ const PaintSettingsModalComponent = props => {
                     Colors
                 </Header>
                 <SelectionBoxColor
-                    value={props.selectionBoxColor()}
+                    value={props.selectionBoxColor}
                     defaultValue={props.guideGreyColor}
                     onInput={props.onSelectionBoxColorChange}
+                    onResetSelectionBoxColor={props.onResetSelectionBoxColor}
                     refreshUI={refreshUI}
                 />
                 <BoundingBoxColor
-                    value={props.boundingBoxColor()}
+                    value={props.boundingBoxColor}
                     defaultValue={props.guideBlueColor}
                     onInput={props.onBoundingBoxColorChange}
+                    onResetBoundingBoxColor={props.onResetBoundingBoxColor}
                     refreshUI={refreshUI}
                 />
                 <ResetBoxColorOptions
@@ -294,13 +338,20 @@ const PaintSettingsModalComponent = props => {
 PaintSettingsModalComponent.propTypes = {
     intl: intlShape,
     onClose: PropTypes.func,
-    roundedRectSeparate: PropTypes.func,
+
+    roundedRectSeparate: PropTypes.bool,
     onRoundedRectSeparateChange: PropTypes.func,
-    selectionBoxColor: PropTypes.func,
+
+    selectionBoxColor: PropTypes.bool,
     onSelectionBoxColorChange: PropTypes.func,
-    boundingBoxColor: PropTypes.func,
+    onResetSelectionBoxColor: PropTypes.func,
+
+    boundingBoxColor: PropTypes.bool,
     onBoundingBoxColorChange: PropTypes.func,
+    onResetBoundingBoxColor: PropTypes.func,
+
     onResetBoxColorOptions: PropTypes.func,
+
     guideBlueColor: PropTypes.string,
     guideGreyColor: PropTypes.string
 };
