@@ -199,7 +199,7 @@ const SelectionBoxColor = props => (
                 values={{
                     resetSelectionBoxColor: (
                         <a
-                            onClick={props.onResetSelectionBoxColor}
+                            onClick={() => props.onResetSelectionBoxColor(null, props.refreshUI, false)}
                             tabIndex="0"
                         >
                             <FormattedMessage
@@ -241,7 +241,7 @@ const BoundingBoxColor = props => (
                 values={{
                     resetBoundingBoxColor: (
                         <a
-                            onClick={props.onResetBoundingBoxColor}
+                            onClick={() => props.onResetBoundingBoxColor(null, props.refreshUI, false)}
                             tabIndex="0"
                         >
                             <FormattedMessage
