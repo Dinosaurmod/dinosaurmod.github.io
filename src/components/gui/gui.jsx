@@ -429,11 +429,6 @@ const GUIComponent = props => {
             </React.Fragment>
         );
 
-        ReduxStore?.dispatch({
-            type: 'scratch-paint/addon-util/TOGGLE_ROUNDED_RECT_MODE',
-            enabled: localStorage?.getItem("dm:paint:roundedRectSeparate") ?? false
-        });
-
         return isPlayerOnly ? (
             <React.Fragment>
                 {/* TW: When the window is fullscreen, use an element to display the background color */}
