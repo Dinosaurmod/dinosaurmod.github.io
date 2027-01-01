@@ -135,7 +135,7 @@ BooleanSetting.propTypes = {
 const ColorSetting = ({ value, onInput, label, defaultValue, ...props }) => (
     <Setting
         {...props}
-        active={value !== defaultValue}
+        active={value != defaultValue}
         primary={
             <label className={styles.label}>
                 <input
@@ -170,7 +170,7 @@ const RoundedRectSeparate = props => (
         help={
             <FormattedMessage
                 // eslint-disable-next-line max-len
-                defaultMessage="(Credits: JeremyGamer13) Adds a seperate Rounded Rectangle tool like in earlier versions of PenguinMod and DinosaurMod. Does not remove the rounding option from the current rectangle tool."
+                defaultMessage="(Credits: JeremyGamer13) Adds a separate Rounded Rectangle tool like in earlier versions of PenguinMod and DinosaurMod. Does not remove the rounding option from the current rectangle tool."
                 description="Rectangle tool setting help"
                 id="dm.paintSettingsModal.roundedRectSeparateHelp"
             />
