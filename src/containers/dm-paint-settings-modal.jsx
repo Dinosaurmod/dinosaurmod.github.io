@@ -13,6 +13,7 @@ const GUIDE_GREY = '#aaaaaa';
 const roundedRectSeparateKey = 'dm:paint:roundedRectSeparate';
 const selectionBoxColorKey = 'dm:paint:selectionBoxColor';
 const boundingBoxColorKey = 'dm:paint:boundingBoxColor';
+const colorPaletteKey = 'dm:paint:colorPalette';
 
 class PaintSettingsModal extends React.Component {
     constructor (props) {
@@ -28,7 +29,10 @@ class PaintSettingsModal extends React.Component {
             'handleBoundingBoxColorChange',
             'handleResetSelectionBoxColor',
             'handleResetBoundingBoxColor',
-            'handleResetBoxColorOptions'
+            'handleResetBoxColorOptions',
+            'getRandomColor',
+            'handleAddColor',
+            'handleRemoveColor'
         ]);
     }
     test () {
@@ -65,6 +69,20 @@ class PaintSettingsModal extends React.Component {
             this.handleResetBoundingBoxColor(null, null, true);
         }
     }
+
+    getRandomColor () {
+        const r = Math.max(parseInt(random() * 100, 10) % 256, 1);
+        const g = Math.max(parseInt(random() * 100, 10) % 256, 1);
+        const b = Math.max(parseInt(random() * 100, 10) % 256, 1);
+        return `rgb(${r},${g},${b})`;
+    };
+    handleAddColor () {
+        let randomColor = this.getRandomColor();
+        this.props.onAddColorToPalette(randomColor);
+    }
+    handleRemoveColor () {
+        alert("This does not do anything yet!")
+    }
     render () {
         const {
             /* eslint-disable no-unused-vars */
@@ -87,9 +105,13 @@ class PaintSettingsModal extends React.Component {
                 onResetSelectionBoxColor={this.handleResetSelectionBoxColor}
                 onResetBoundingBoxColor={this.handleResetBoundingBoxColor}
                 onResetBoxColorOptions={this.handleResetBoxColorOptions}
+
+                colorPalette={this.props.colorPalette}
+                onAddColor={this.handleAddColor}
+                onRemoveColor={this.handleRemoveColor}
                 
-                guideBlueColor={this.GUIDE_BLUE}
-                guideGreyColor={this.GUIDE_GREY}
+                guideBlueColor={GUIDE_BLUE}
+                guideGreyColor={GUIDE_GREY}
 
                 {...props}
             />
@@ -100,6 +122,8 @@ class PaintSettingsModal extends React.Component {
 PaintSettingsModal.propTypes = {
     intl: intlShape,
     onClose: PropTypes.func,
+    
+    onUpdateImage: PropTypes.func,
 
     showRoundedRectMode: PropTypes.bool,
 
@@ -111,14 +135,20 @@ PaintSettingsModal.propTypes = {
 
     boundingBoxColor: PropTypes.string,
     onBoundingBoxColorChangee: PropTypes.func,
+
+    colorPalette: PropTypes.object,
+    onAddColorToPalette: PropTypes.func,
 };
 
 const mapStateToProps = state => ({
     showRoundedRectMode: state.scratchPaint.addonUtil.showRoundedRectMode,
 
+    onUpdateImage: state.scratchGui.paintSettings.onUpdateImage,
     roundedRectSeparate: state.scratchGui.paintSettings.roundedRectSeparate,
     selectionBoxColor: state.scratchGui.paintSettings.selectionBoxColor,
-    boundingBoxColor: state.scratchGui.paintSettings.boundingBoxColor
+    boundingBoxColor: state.scratchGui.paintSettings.boundingBoxColor,
+    
+    colorPalette: state.scratchPaint.addonUtil.colorPalette,
 });
 
 const mapDispatchToProps = (dispatch, ownProps) => ({
@@ -138,11 +168,29 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
         const newValue = value == null ? GUIDE_GREY : value;
         localStorage?.setItem(selectionBoxColorKey, newValue);
         dispatch(setSelectionBoxColor(newValue));
+        if (ownProps.onUpdateImage) ownProps.onUpdateImage();
     },
     onBoundingBoxColorChangee: (value) => {
         const newValue = value == null ? GUIDE_BLUE : value;
         localStorage?.setItem(boundingBoxColorKey, newValue);
         dispatch(setBoundingBoxColor(newValue));
+        if (ownProps.onUpdateImage) ownProps.onUpdateImage();
+    },
+    onAddColorToPalette: (color) => {
+        const colorStyle = {
+            primary: color, // do this since gradient color swatches are not supported (yet?)
+            secondary: null,
+            gradientType: 1
+        }
+        let colorPalette = JSON.parse(localStorage.getItem(colorPaletteKey) || '[]');
+        colorPalette.push(colorStyle);
+        localStorage?.setItem(colorPaletteKey, JSON.stringify(colorPalette));
+        if (ownProps.colorPalette != colorPalette) {
+            dispatch({
+                type: 'scratch-paint/addon-util/ADD_COLOR_TO_PALETTE',
+                color: colorStyle
+            });
+        }
     }
 });
 

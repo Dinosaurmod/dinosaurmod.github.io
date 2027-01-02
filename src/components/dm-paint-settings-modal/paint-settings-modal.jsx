@@ -27,6 +27,24 @@ const messages = defineMessages({
     }
 });
 
+function createArrow(direction, callback) {
+    const path = direction === "left" ? "M 17 13 L 9 21 L 17 30" : "M 9 13 L 17 21 L 9 30";
+
+    Blockly.WidgetDiv.DIV.insertAdjacentHTML(
+      "beforeend",
+      `
+            <svg width="20px" height="40px" 
+                 style="left: ${direction === "left" ? "calc(50% - 20px)" : "calc(50% + 20px)"}" 
+                 class="blocklyTextShiftArrow">
+                <path d="${path}" fill="none" stroke="#FF661A" stroke-width="2"></path>
+            </svg>`
+    );
+
+    Blockly.WidgetDiv.DIV.lastChild.addEventListener("click", callback);
+
+    return svg;
+  }
+
 const Header = props => (
     <div className={styles.header}>
         {props.children}
@@ -135,7 +153,7 @@ BooleanSetting.propTypes = {
 const ColorSetting = ({ value, onInput, label, defaultValue, ...props }) => (
     <Setting
         {...props}
-        active={value != defaultValue}
+        active={value.toLowerCase() != defaultValue.toLowerCase()}
         primary={
             <label className={styles.label}>
                 <input
@@ -280,44 +298,124 @@ ResetBoxColorOptions.propTypes = {
     onResetBoxColorOptions: PropTypes.func
 };
 
-const PaintSettingsModalComponent = props => (
-    <Modal
-        className={styles.modalContent}
-        onRequestClose={(...args) => {
-            props.onClose(...args)
-        }}
-        contentLabel={props.intl.formatMessage(messages.title)}
-        id="paintSettingsModal"
-    >
-        <Box className={styles.body}>
-            <Header>
-                Tools
-            </Header>
-            <RoundedRectSeparate
-                value={!!props.roundedRectSeparate}
-                onChange={props.onRoundedRectSeparateChange}
-            />
-            <Header>
-                Colors
-            </Header>
-            <SelectionBoxColor
-                value={props.selectionBoxColor}
-                defaultValue={props.guideGreyColor}
-                onInput={props.onSelectionBoxColorChange}
-                onResetSelectionBoxColor={props.onResetSelectionBoxColor}
-            />
-            <BoundingBoxColor
-                value={props.boundingBoxColor}
-                defaultValue={props.guideBlueColor}
-                onInput={props.onBoundingBoxColorChange}
-                onResetBoundingBoxColor={props.onResetBoundingBoxColor}
-            />
-            <ResetBoxColorOptions
-                {...props}
-            />
-        </Box>
-    </Modal>
+const AddColor = ({ onAddColor }) => (
+    <div className={styles.setting}>
+        <div>
+            <button
+                onClick={onAddColor}
+                className={styles.button}
+            >
+                <FormattedMessage
+                    defaultMessage="Add a new color"
+                    description="First color palette button in paint settings modal"
+                    id="dm.paintSettingsModal.addColor"
+                />
+            </button>
+        </div>
+    </div>
 );
+AddColor.propTypes = {
+    onAddColor: PropTypes.func
+};
+
+const RemoveColor = ({ onRemoveColor }) => (
+    <div className={styles.setting}>
+        <div>
+            <button
+                onClick={onRemoveColor}
+                className={styles.button}
+            >
+                <FormattedMessage
+                    defaultMessage="Remove a color"
+                    description="Second color palette button in paint settings modal"
+                    id="dm.paintSettingsModal.removeColor"
+                />
+            </button>
+        </div>
+    </div>
+);
+RemoveColor.propTypes = {
+    onRemoveColor: PropTypes.func
+};
+
+const PaintSettingsModalComponent = props => {
+    let colorPaletteIcons = [];
+    props.colorPalette.forEach(color => {
+        if (typeof color.primary !== "undefined") {
+            colorPaletteIcons.push(
+                <div className={styles.colorPaletteSwatch}>
+                    <input
+                        type={"color"}
+                        className={styles.colorPaletteButton}
+                        defaultValue={color.primary}
+                        onInput={onInput}
+                    />
+                </div>
+            );
+        }
+    });
+    return (
+        <Modal
+            className={styles.modalContent}
+            onRequestClose={(...args) => {
+                props.onClose(...args)
+            }}
+            contentLabel={props.intl.formatMessage(messages.title)}
+            id="paintSettingsModal"
+        >
+            <Box className={styles.body}>
+                <Header>
+                    Tools
+                </Header>
+                <RoundedRectSeparate
+                    value={!!props.roundedRectSeparate}
+                    onChange={props.onRoundedRectSeparateChange}
+                />
+                <Header>
+                    Colors
+                </Header>
+                <SelectionBoxColor
+                    value={props.selectionBoxColor}
+                    defaultValue={props.guideGreyColor}
+                    onInput={props.onSelectionBoxColorChange}
+                    onResetSelectionBoxColor={props.onResetSelectionBoxColor}
+                />
+                <BoundingBoxColor
+                    value={props.boundingBoxColor}
+                    defaultValue={props.guideBlueColor}
+                    onInput={props.onBoundingBoxColorChange}
+                    onResetBoundingBoxColor={props.onResetBoundingBoxColor}
+                />
+                <ResetBoxColorOptions
+                    {...props}
+                />
+                {new URLSearchParams(location.search).has('livetests') && (
+                    <React.Fragment>
+                        <Header>
+                            Color Palette
+                        </Header>
+                        <div
+                            className={styles.colorPaletteButtonsRow}
+                        >
+                            <AddColor
+                                {...props}
+                            />
+                            <RemoveColor
+                                {...props}
+                            />
+                        </div>
+                        <div id="gap" style={{ height: "1rem" }} />
+                        <div
+                            className={styles.colorPalette}
+                        >
+                            {colorPaletteIcons}
+                        </div>
+                    </React.Fragment>
+                )}
+            </Box>
+        </Modal>
+    );
+};
 
 PaintSettingsModalComponent.propTypes = {
     intl: intlShape,
@@ -335,6 +433,10 @@ PaintSettingsModalComponent.propTypes = {
     onResetBoundingBoxColor: PropTypes.func,
 
     onResetBoxColorOptions: PropTypes.func,
+
+    colorPalette: PropTypes.object,
+    onAddColor: PropTypes.func,
+    onRemoveColor: PropTypes.func,
 
     guideBlueColor: PropTypes.string,
     guideGreyColor: PropTypes.string,

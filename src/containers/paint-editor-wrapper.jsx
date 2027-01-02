@@ -6,6 +6,7 @@ import PaintEditor from '../lib/tw-scratch-paint';
 import {inlineSvgFonts} from 'scratch-svg-renderer';
 import ErrorBoundaryHOC from '../lib/error-boundary-hoc.jsx';
 import {openFontsModal, openPaintSettingsModal} from '../reducers/modals';
+import {_setOnUpdateImage} from '../reducers/paint-settings';
 
 import {connect} from 'react-redux';
 
@@ -126,7 +127,10 @@ const mapStateToProps = (state, {selectedCostumeIndex}) => {
 
 const mapDispatchToProps = dispatch => ({
     onManageFonts: () => dispatch(openFontsModal()),
-    onOpenSettingsModal: () => dispatch(openPaintSettingsModal())
+    onOpenSettingsModal: (onUpdateImage) => {
+        dispatch(openPaintSettingsModal())
+        if (onUpdateImage) dispatch(_setOnUpdateImage(onUpdateImage));
+    }
 });
 
 export default ErrorBoundaryHOC('paint')(connect(

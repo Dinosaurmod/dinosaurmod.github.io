@@ -5,11 +5,13 @@ const roundedRectSeparateKey = 'dm:paint:roundedRectSeparate';
 const selectionBoxColorKey = 'dm:paint:selectionBoxColor';
 const boundingBoxColorKey = 'dm:paint:boundingBoxColor';
 
+const SET_ON_UPDATE_IMAGE = 'scratch-gui/paintSettings/SET_ON_UPDATE_IMAGE';
 const SET_ROUNDED_RECT_SEPARATE = 'scratch-gui/paintSettings/SET_ROUNDED_RECT_SEPARATE';
 const SET_SELECTION_BOX_COLOR = 'scratch-gui/paintSettings/SET_SELECTION_BOX_COLOR';
 const SET_BOUNDING_BOX_COLOR = 'scratch-gui/paintSettings/SET_BOUNDING_BOX_COLOR';
 
 const initialState = {
+    onUpdateImage: () => {},
     roundedRectSeparate: localStorage?.getItem(roundedRectSeparateKey) === "true" ? true : false,
     selectionBoxColor: localStorage?.getItem(selectionBoxColorKey) ?? GUIDE_GREY,
     boundingBoxColor: localStorage?.getItem(boundingBoxColorKey) ?? GUIDE_BLUE
@@ -17,6 +19,12 @@ const initialState = {
 
 const reducer = (state = initialState, action) => {
     switch (action.type) {
+    case SET_ON_UPDATE_IMAGE: {
+        if (typeof action.onUpdateImage === 'undefined') {
+            return state;
+        }
+        return {...state, onUpdateImage: action.onUpdateImage};
+    }
     case SET_ROUNDED_RECT_SEPARATE: {
         const rrs = action.roundedRectSeparate == null ? false : action.roundedRectSeparate;
         return {...state, roundedRectSeparate: rrs};
@@ -33,6 +41,11 @@ const reducer = (state = initialState, action) => {
         return state;
     }
 };
+
+const _setOnUpdateImage = value => ({
+    type: SET_ON_UPDATE_IMAGE,
+    onUpdateImage: value
+});
 
 const setRoundedRectSeparate = value => ({
     type: SET_ROUNDED_RECT_SEPARATE,
@@ -52,6 +65,7 @@ const setBoundingBoxColor = value => ({
 export {
     reducer as default,
     initialState as paintSettingsInitialState,
+    _setOnUpdateImage,
     setRoundedRectSeparate,
     setSelectionBoxColor,
     setBoundingBoxColor
