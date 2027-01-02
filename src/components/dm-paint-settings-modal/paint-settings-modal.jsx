@@ -321,21 +321,25 @@ RemoveColor.propTypes = {
 };
 
 const PaintSettingsModalComponent = props => {
-    let colorPaletteIcons = [];
-    props.colorPalette.forEach(color => {
-        if (typeof color.primary !== "undefined") {
-            colorPaletteIcons.push(
-                <div className={styles.colorPaletteSwatch}>
-                    <input
-                        type={"color"}
-                        className={styles.colorPaletteButton}
-                        defaultValue={color.primary}
-                        onInput={onInput}
-                    />
-                </div>
-            );
-        }
-    });
+    function generateColorSwatches() {
+        let colorPaletteIcons = [];
+        props.colorPalette.forEach(color => {
+            if (typeof color.primary !== "undefined") {
+                colorPaletteIcons.push(
+                    <div className={styles.colorPaletteSwatch}>
+                        <input
+                            type={"color"}
+                            className={styles.colorPaletteButton}
+                            defaultValue={color.primary}
+                            onInput={(e) => props.onEditColor(color.primary, e.currentTarget.value)}
+                        />
+                    </div>
+                );
+            }
+        });
+        return colorPaletteIcons;
+    }
+    
     return (
         <Modal
             className={styles.modalContent}
@@ -382,16 +386,22 @@ const PaintSettingsModalComponent = props => {
                             <AddColor
                                 {...props}
                             />
-                            <RemoveColor
-                                {...props}
-                            />
+                            {generateColorSwatches().length > 0 && (
+                                <RemoveColor
+                                    {...props}
+                                />
+                            )}
                         </div>
-                        <div id="gap" style={{ height: "1rem" }} />
-                        <div
-                            className={styles.colorPalette}
-                        >
-                            {colorPaletteIcons}
-                        </div>
+                        {generateColorSwatches().length > 0 && (
+                            <React.Fragment>
+                                <div id="gap" style={{ height: "1rem" }} />
+                                <div
+                                    className={styles.colorPalette}
+                                >
+                                    {generateColorSwatches()}
+                                </div>
+                            </React.Fragment>
+                        )}
                     </React.Fragment>
                 )}
             </Box>
@@ -418,6 +428,7 @@ PaintSettingsModalComponent.propTypes = {
 
     colorPalette: PropTypes.object,
     onAddColor: PropTypes.func,
+    onEditColor: PropTypes.func,
     onRemoveColor: PropTypes.func,
 
     guideBlueColor: PropTypes.string,

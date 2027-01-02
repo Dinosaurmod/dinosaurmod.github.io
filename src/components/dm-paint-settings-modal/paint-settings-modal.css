@@ -137,7 +137,9 @@
 }
 
 .color-icon::-moz-color-swatch,
-.color-icon::-webkit-color-swatch {
+.color-icon::-webkit-color-swatch,
+[theme="dark"] .color-icon::-moz-color-swatch,
+[theme="dark"] .color-icon::-webkit-color-swatch {
     border: none;
     border-radius: 100%;
 }
@@ -146,7 +148,6 @@
     display: flex;
     flex-direction: row;
     justify-content: left;
-    gap: 8px;
 }
 
 .color-palette {

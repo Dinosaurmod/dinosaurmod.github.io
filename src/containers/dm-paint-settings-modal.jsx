@@ -121,6 +121,7 @@ class PaintSettingsModal extends React.Component {
 
                 colorPalette={this.props.colorPalette}
                 onAddColor={this.handleAddColor}
+                onEditColor={this.props.onEditColorFromPalette}
                 onRemoveColor={this.handleRemoveColor}
                 
                 guideBlueColor={GUIDE_BLUE}
@@ -151,6 +152,7 @@ PaintSettingsModal.propTypes = {
 
     colorPalette: PropTypes.object,
     onAddColorToPalette: PropTypes.func,
+    onEditColorFromPalette: PropTypes.func,
 };
 
 const mapStateToProps = state => ({
@@ -194,7 +196,7 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
             primary: color, // do this since gradient color swatches are not supported (yet?)
             secondary: null,
             gradientType: 1
-        }
+        };
         let colorPalette = JSON.parse(localStorage.getItem(colorPaletteKey) || '[]');
         colorPalette.push(colorStyle);
         localStorage?.setItem(colorPaletteKey, JSON.stringify(colorPalette));
@@ -202,6 +204,38 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
             dispatch({
                 type: 'scratch-paint/addon-util/ADD_COLOR_TO_PALETTE',
                 color: colorStyle
+            });
+        }
+    },
+    onEditColorFromPalette: (oldColor, newColor) => {
+        const colorStyle = {
+            primary: oldColor, // do this since gradient color swatches are not supported (yet?)
+            secondary: null,
+            gradientType: 1
+        };
+        
+        const newColorStyle = {
+            primary: newColor, // do this since gradient color swatches are not supported (yet?)
+            secondary: null,
+            gradientType: 1
+        };
+
+        let colorPalette = JSON.parse(localStorage.getItem(colorPaletteKey) || '[]');
+        let newColorPalette = [];
+        colorPalette.forEach((color) => {
+            if ((color.primary).toLowerCase() == oldColor.toLowerCase()) {
+                newColorPalette.push(newColorStyle);
+            } else {
+                newColorPalette.push(color);
+            }
+        });
+        localStorage?.setItem(colorPaletteKey, JSON.stringify(newColorPalette));
+
+        if (ownProps.colorPalette != newColorPalette) {
+            dispatch({
+                type: 'scratch-paint/addon-util/EDIT_COLOR_FROM_PALETTE',
+                color: colorStyle,
+                newColor: newColorStyle
             });
         }
     }
