@@ -394,10 +394,7 @@ const PaintSettingsModalComponent = props => {
                         </div>
                         {generateColorSwatches().length > 0 && (
                             <React.Fragment>
-                                <div id="gap" style={{ height: "1rem" }} />
-                                <div
-                                    className={styles.colorPalette}
-                                >
+                                <div className={styles.colorPalette}>
                                     {generateColorSwatches()}
                                 </div>
                             </React.Fragment>

@@ -83,7 +83,7 @@ class PaintSettingsModal extends React.Component {
                 result /= 4294967296;
                 return result + 1;
             };
-        }(601));
+        }(Math.round(Math.random() * 100000)));
         const r = Math.max(parseInt(random() * 100, 10) % 256, 1);
         const g = Math.max(parseInt(random() * 100, 10) % 256, 1);
         const b = Math.max(parseInt(random() * 100, 10) % 256, 1);
@@ -92,6 +92,7 @@ class PaintSettingsModal extends React.Component {
     handleAddColor () {
         let randomColor = this.getRandomColor();
         this.props.onAddColorToPalette(randomColor);
+        this.forceUpdate();
     }
     handleRemoveColor () {
         alert("This does not do anything yet!")
@@ -121,7 +122,7 @@ class PaintSettingsModal extends React.Component {
 
                 colorPalette={this.props.colorPalette}
                 onAddColor={this.handleAddColor}
-                onEditColor={this.props.onEditColorFromPalette}
+                onEditColor={(oldColor, newColor) => this.props.onEditColorFromPalette(oldColor, newColor, this.forceUpdate())}
                 onRemoveColor={this.handleRemoveColor}
                 
                 guideBlueColor={GUIDE_BLUE}
@@ -207,7 +208,7 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
             });
         }
     },
-    onEditColorFromPalette: (oldColor, newColor) => {
+    onEditColorFromPalette: (oldColor, newColor, update) => {
         const colorStyle = {
             primary: oldColor, // do this since gradient color swatches are not supported (yet?)
             secondary: null,
@@ -237,7 +238,9 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
                 color: colorStyle,
                 newColor: newColorStyle
             });
-        }
+        };
+
+        update();
     }
 });
 
